@@ -1,9 +1,9 @@
 // Set Character Limit for PDF Form Field
 //
-// Shows how to load a PDF, apply a character limit to a specific form field using FormEditor, and
-// save the modified document.
+// Shows how to load a PDF form, apply a character limit to a specific text field using
+// Aspose.Pdf.Facades.FormEditor, and save the modified PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,10 +13,10 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "feedback_form_v4.pdf";
+        const string inputPath  = "feedback_form_v4.pdf";
         const string outputPath = "summary_limited.pdf";
-        const string fieldName = "Summary";
-        const int charLimit = 30;
+        const string fieldName  = "Summary";
+        const int    charLimit  = 30;
 
         if (!File.Exists(inputPath))
         {
@@ -24,23 +24,18 @@ class Program
             return;
         }
 
-        try
-        {
-            // Load the PDF into FormEditor
-            FormEditor formEditor = new FormEditor();
-            formEditor.BindPdf(inputPath);
+        // Create FormEditor instance (Facades API)
+        FormEditor formEditor = new FormEditor();
 
-            // Apply a character limit to the "Summary" field
-            formEditor.SetFieldLimit(fieldName, charLimit);
+        // Load the PDF document into the editor
+        formEditor.BindPdf(inputPath);
 
-            // Save the updated PDF
-            formEditor.Save(outputPath);
+        // Apply a character limit of 30 to the "Summary" field
+        formEditor.SetFieldLimit(fieldName, charLimit);
 
-            Console.WriteLine($"Field limit applied and saved to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        // Save the updated PDF
+        formEditor.Save(outputPath);
+
+        Console.WriteLine($"Field '{fieldName}' limited to {charLimit} characters. Saved as '{outputPath}'.");
     }
 }

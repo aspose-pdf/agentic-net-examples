@@ -1,9 +1,10 @@
-// Import XML Data and Set TextBox Justification in PDF
+// Import XML Data into PDF Form and Set Textbox Justification
 //
-// Shows how to load a PDF, import form data from an XML file using the Form facade, adjust the
-// horizontal alignment of a textbox field, and save the modified PDF.
+// Demonstrates loading a PDF form, importing field values from an XML file using
+// Aspose.Pdf.Facades.Form, adjusting the horizontal alignment of a specific textbox field, and
+// saving the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -11,58 +12,57 @@ using System.Linq;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 using Aspose.Pdf.Forms;
-
-// Alias the Facade Form to avoid conflict with Aspose.Pdf.Forms.Form
-using PdfFormFacade = Aspose.Pdf.Facades.Form;
+using System.Drawing; // for System.Drawing.Color if needed
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "template.pdf";
-        const string xmlData = "data.xml";
-        const string outputPdf = "filled.pdf";
-        const string targetField = "TextBox1"; // change to your actual field name
+        const string pdfPath = "template.pdf";   // source PDF with form fields
+        const string xmlDataPath = "data.xml";   // XML containing field values
+        const string outputPath = "output.pdf"; // result PDF
+        const string textboxName = "TextBox1";   // name of the textbox to modify
 
-        if (!File.Exists(inputPdf))
+        // Verify input files exist
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
+            Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
-
-        if (!File.Exists(xmlData))
+        if (!File.Exists(xmlDataPath))
         {
-            Console.Error.WriteLine($"XML data file not found: {xmlData}");
+            Console.Error.WriteLine($"XML data not found: {xmlDataPath}");
             return;
         }
 
         // Load the PDF document
-        using (Document doc = new Document(inputPdf))
-        // Bind the document to the Facade Form (Aspose.Pdf.Facades.Form)
-        using (PdfFormFacade form = new PdfFormFacade(doc))
+        using (Document doc = new Document(pdfPath))
         {
-            // Import XML data (ImportXml expects a Stream)
-            using (FileStream xmlStream = new FileStream(xmlData, FileMode.Open, FileAccess.Read))
+            // Use the Form facade (Aspose.Pdf.Facades.Form) to import XML data.
+            // Fully qualify the type to avoid the ambiguity with Aspose.Pdf.Forms.Form.
+            using (Aspose.Pdf.Facades.Form formFacade = new Aspose.Pdf.Facades.Form(doc))
+            using (FileStream xmlStream = File.OpenRead(xmlDataPath))
             {
-                form.ImportXml(xmlStream);
-            }
+                formFacade.ImportXml(xmlStream);
 
-            // Locate the textbox field in the document's form collection
-            var textbox = doc.Form?.Fields?.FirstOrDefault(f => f.FullName == targetField) as TextBoxField;
-            if (textbox != null)
-            {
-                // Set horizontal justification – use TextHorizontalAlignment with Aspose.Pdf.HorizontalAlignment
-                textbox.TextHorizontalAlignment = Aspose.Pdf.HorizontalAlignment.Center;
-            }
-            else
-            {
-                Console.Error.WriteLine($"Field '{targetField}' not found or is not a TextBoxField.");
-            }
+                // After importing the data, adjust the justification of the desired textbox.
+                var textBox = doc.Form?.Fields?.FirstOrDefault(f => f.FullName == textboxName) as TextBoxField;
+                if (textBox != null)
+                {
+                    // Text alignment for a TextBoxField is controlled via TextHorizontalAlignment.
+                    // Aspose.Pdf.HorizontalAlignment enum: Left = 0, Center = 1, Right = 2.
+                    textBox.TextHorizontalAlignment = HorizontalAlignment.Center; // center the text
+                }
+                else
+                {
+                    Console.Error.WriteLine($"Textbox field '{textboxName}' not found.");
+                }
 
-            // Save the modified PDF via the facade
-            form.Save(outputPdf);
+                // Save the modified PDF via the facade.
+                formFacade.Save(outputPath);
+            }
         }
 
-        Console.WriteLine($"Modified PDF saved to '{outputPdf}'.");
+        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
     }
 }

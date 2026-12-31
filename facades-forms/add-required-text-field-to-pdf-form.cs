@@ -1,15 +1,14 @@
 // Add Required Text Field to PDF Form
 //
-// Shows how to bind an existing PDF, add a required text field named "Feedback" on page 1 using
-// FormEditor, and save the modified document.
+// Shows how to load a PDF, bind it to FormEditor, add a required single‑line text field named
+// "Feedback" on the first page, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Annotations; // for PropertyFlag
 
 class Program
 {
@@ -24,20 +23,33 @@ class Program
             return;
         }
 
-        // Create FormEditor and bind the existing PDF.
-        using (var formEditor = new FormEditor())
+        // Load the PDF document
+        using (Document doc = new Document(inputPath))
         {
-            formEditor.BindPdf(inputPath);
+            // Bind the document to FormEditor for form manipulation
+            using (FormEditor editor = new FormEditor())
+            {
+                editor.BindPdf(doc);
 
-            // Add a required text field named "Feedback" on page 1.
-            // Parameters: field type, name, page (1‑based), llx, lly, urx, ury.
-            formEditor.AddField(FieldType.Text, "Feedback", 1, 100, 600, 300, 630);
+                // Define the rectangle for the text field (lower‑left x/y, upper‑right x/y)
+                // (llx, lly, urx, ury)
+                float llx = 100f;
+                float lly = 600f;
+                float urx = 300f;
+                float ury = 630f;
 
-            // Mark the field as required.
-            formEditor.SetFieldAttribute("Feedback", PropertyFlag.Required);
+                // Add a single‑line text field named "Feedback" on page 1
+                editor.AddField(FieldType.Text, "Feedback", 1, llx, lly, urx, ury);
 
-            // Save the modified PDF.
-            formEditor.Save(outputPath);
+                // Mark the field as required using the PropertyFlag enum
+                editor.SetFieldAttribute("Feedback", PropertyFlag.Required);
+
+                // Save the changes made by FormEditor
+                editor.Save();
+            }
+
+            // Persist the modified PDF to disk
+            doc.Save(outputPath);
         }
 
         Console.WriteLine($"Saved required feedback form to '{outputPath}'.");

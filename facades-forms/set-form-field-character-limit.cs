@@ -1,12 +1,13 @@
-// Set Form Field Character Limit in PDF
+// Set Maximum Character Limit for a PDF Form Field
 //
-// Demonstrates how to load a PDF, set a maximum character limit of 100 for a specific form field
-// using FormEditor.SetFieldLimit, and save the updated document.
+// Shows how to load a PDF, bind it to FormEditor, set a character limit on a specific form field,
+// and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -15,26 +16,29 @@ class Program
     {
         const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
-        const string fieldName  = "feedback"; // name of the form field to limit
+        const string fieldName  = "feedback";   // name of the form field to limit
+        const int    maxLength  = 100;          // maximum characters allowed
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // FormEditor does not implement IDisposable, so a plain instance is sufficient.
-        FormEditor editor = new FormEditor();
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
+        {
+            // FormEditor works with the PDF document via BindPdf
+            FormEditor formEditor = new FormEditor();
+            formEditor.BindPdf(doc);
 
-        // Load the PDF into the editor.
-        editor.BindPdf(inputPath);
+            // Set the maximum character limit for the specified field
+            formEditor.SetFieldLimit(fieldName, maxLength);
 
-        // Set the maximum character limit for the specified field to 100.
-        editor.SetFieldLimit(fieldName, 100);
+            // Save the modified PDF
+            doc.Save(outputPath);
+        }
 
-        // Save the updated PDF.
-        editor.Save(outputPath);
-
-        Console.WriteLine($"Field '{fieldName}' limit set to 100 characters. Saved to '{outputPath}'.");
+        Console.WriteLine($"Field '{fieldName}' limited to {maxLength} characters. Saved to '{outputPath}'.");
     }
 }

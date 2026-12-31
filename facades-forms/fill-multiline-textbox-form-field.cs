@@ -1,9 +1,9 @@
-// Fill Multiline TextBox Form Field in PDF
+// Fill Multiline Text into PDF Form Field
 //
-// Demonstrates loading a PDF, accessing the 'Description' form field, assigning multiline text, and
-// saving the updated document as Multiline.pdf.
+// Loads a PDF, retrieves the 'Description' form field, assigns a multiline string to it, and saves
+// the updated document as Multiline.pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,22 +16,24 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "Multiline.pdf";
-        const string multilineText = "First line\r\nSecond line\r\nThird line";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
         // Load the PDF document.
         Document pdfDocument = new Document(inputPath);
 
+        // Multiline text to insert into the "Description" textbox.
+        string multilineText = "Line 1\r\nLine 2\r\nLine 3\r\nThis is a longer paragraph that spans multiple lines.";
+
         // The Form indexer returns a WidgetAnnotation; cast it to Field (or a concrete field type).
         Field descriptionField = pdfDocument.Form["Description"] as Field;
         if (descriptionField != null)
         {
-            descriptionField.Value = multilineText; // multiline text is respected for a TextBoxField
+            descriptionField.Value = multilineText;
         }
         else
         {

@@ -1,13 +1,13 @@
-// Update PDF Form Field Border and Background Color
+// Update PDF Form Field Appearance with FormEditor
 //
-// Shows how to open a PDF with Aspose.Pdf's FormEditor, change the border and background colors of
-// a specific form field, and save the modified document.
+// Shows how to open an existing PDF, change the border, background, and text colors of a specific
+// form field using FormEditor and FormFieldFacade, and then save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing;
+using System.Drawing; // needed for System.Drawing.Color
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
@@ -27,25 +27,34 @@ class Program
 
         try
         {
-            // Create a FormEditor and bind the source PDF.
-            var editor = new FormEditor();
-            editor.BindPdf(inputPath);
+            // FormEditor implements IDisposable, so wrap it in a using block
+            using (FormEditor editor = new FormEditor())
+            {
+                // Load the existing PDF
+                editor.BindPdf(inputPath);
 
-            // Configure the appearance that will be applied to fields.
-            editor.Facade.BorderColor = System.Drawing.Color.Blue;                 // border colour
-            editor.Facade.BackgroundColor = System.Drawing.Color.LightGray;        // background colour
-            // Optional: fine‑tune other visual aspects.
-            editor.Facade.BorderWidth = FormFieldFacade.BorderWidthThin;
-            editor.Facade.BorderStyle = FormFieldFacade.BorderStyleSolid;
+                // Configure the appearance that will be applied to the field
+                editor.Facade = new FormFieldFacade
+                {
+                    // Border color – blue
+                    BorderColor = System.Drawing.Color.Blue,
+                    // Background color – light gray
+                    BackgroundColor = System.Drawing.Color.LightGray,
+                    // Text (font) color – a darker shade of blue
+                    TextColor = System.Drawing.Color.FromArgb(0, 0, 128),
+                    // Optional: keep default border width and style
+                    BorderWidth = FormFieldFacade.BorderWidthThin,
+                    BorderStyle = FormFieldFacade.BorderStyleSolid
+                };
 
-            // Apply the decoration to the specific field.
-            editor.DecorateField(fieldName);
+                // Apply the facade to the existing field "Address"
+                editor.DecorateField(fieldName);
 
-            // Save the modified PDF.
-            editor.Save(outputPath);
-            editor.Close();
+                // Save the modified PDF
+                editor.Save(outputPath);
+            }
 
-            Console.WriteLine($"Field \"{fieldName}\" updated and saved to '{outputPath}'.");
+            Console.WriteLine($"Updated PDF saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {

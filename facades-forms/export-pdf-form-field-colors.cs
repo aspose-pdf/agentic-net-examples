@@ -1,99 +1,66 @@
 // Export PDF Form Field Colors to Text File
 //
-// Binds a PDF to the Aspose.Pdf.Facades.Form facade, iterates through all form fields, extracts
-// each field's color information, and writes the results to a text file.
+// Demonstrates how to bind a PDF with Aspose.Pdf.Facades.Form, enumerate its form fields, retrieve
+// each field's text color, and write the color information to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Drawing;                     // Needed for System.Drawing.Color
+using System.Drawing;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;               // for the Form facade
-using Aspose.Pdf.Forms;                // for field types (TextBoxField, CheckboxField, RadioButtonField)
-
-// Alias the ambiguous Form class to avoid CS0104 errors.
-using PdfFormFacade = Aspose.Pdf.Facades.Form;
+using Aspose.Pdf.Facades;
+using Aspose.Pdf.Forms;
+using Aspose.Pdf.Annotations; // needed for DefaultAppearance
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "colors.txt";
+        const string pdfPath = "input.pdf";
+        const string outputPath = "colors.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
-        // Load the PDF document.
-        Document doc = new Document(inputPdfPath);
+        // Use the Facade Form class (fully qualified to avoid ambiguity with Aspose.Pdf.Forms.Form)
+        using var formFacade = new Aspose.Pdf.Facades.Form();
+        formFacade.BindPdf(pdfPath);
+        string[] fieldNames = formFacade.FieldNames; // correct property
 
-        // Bind the document to the Form facade (Aspose.Pdf.Facades.Form).
-        using (PdfFormFacade formFacade = new PdfFormFacade(doc))
+        // Load the PDF as a Document to access form fields
+        using var doc = new Document(pdfPath);
+        using var writer = new StreamWriter(outputPath);
+
+        foreach (var fieldName in fieldNames)
         {
-            // Get all field names from the facade.
-            string[] fieldNames = formFacade.FieldNames;
+            // Find the concrete Field that matches the name
+            Field field = doc.Form?.Fields?.FirstOrDefault(f =>
+                string.Equals(f.PartialName, fieldName, StringComparison.Ordinal) ||
+                string.Equals(f.Name, fieldName, StringComparison.Ordinal));
 
-            var lines = new List<string>();
+            // Default colour – black
+            System.Drawing.Color sysColor = System.Drawing.Color.Black;
 
-            foreach (string name in fieldNames)
+            if (field is TextBoxField txtField)
             {
-                // Find the corresponding Field object in the document's Form collection.
-                Field field = doc.Form?.Fields?.FirstOrDefault(f => f.Name == name);
-                string colorInfo = "None";
-
-                if (field != null)
-                {
-                    System.Drawing.Color? sysColor = null;
-
-                    // Try to obtain a colour depending on the concrete field type.
-                    switch (field)
-                    {
-                        case TextBoxField txt:
-                            // Text colour is stored in DefaultAppearance.TextColor (System.Drawing.Color).
-                            if (txt.DefaultAppearance != null)
-                                sysColor = txt.DefaultAppearance.TextColor;
-                            break;
-
-                        case CheckboxField chk:
-                            // Border colour is stored in Characteristics.Border (System.Drawing.Color).
-                            sysColor = chk.Characteristics?.Border;
-                            break;
-
-                        case RadioButtonField rad:
-                            sysColor = rad.Characteristics?.Border;
-                            break;
-
-                        default:
-                            // Fallback: some fields expose an Aspose.Pdf.Color directly.
-                            if (field.Color != null)
-                            {
-                                // Convert Aspose.Pdf.Color to System.Drawing.Color via ToRgb().
-                                System.Drawing.Color rgb = field.Color.ToRgb();
-                                colorInfo = $"{rgb.R},{rgb.G},{rgb.B}";
-                            }
-                            break;
-                    }
-
-                    if (sysColor.HasValue)
-                    {
-                        var c = sysColor.Value;
-                        colorInfo = $"{c.R},{c.G},{c.B}";
-                    }
-                }
-
-                lines.Add($"{name}: {colorInfo}");
+                // Font colour is stored in DefaultAppearance.TextColor (System.Drawing.Color)
+                sysColor = txtField.DefaultAppearance?.TextColor ?? System.Drawing.Color.Black;
             }
+            else if (field is ComboBoxField comboField)
+            {
+                sysColor = comboField.DefaultAppearance?.TextColor ?? System.Drawing.Color.Black;
+            }
+            // Add more field‑type checks here if other types need colour extraction
 
-            // Write the collected field colour information to the text file.
-            File.WriteAllLines(outputTxtPath, lines);
+            string colorInfo = $"A={sysColor.A}, R={sysColor.R}, G={sysColor.G}, B={sysColor.B}";
+            writer.WriteLine($"{fieldName}: {colorInfo}");
         }
 
-        Console.WriteLine($"Field colours exported to '{outputTxtPath}'.");
+        Console.WriteLine($"Field colors have been exported to '{outputPath}'.");
     }
 }

@@ -1,9 +1,9 @@
-// Add Required Text Field to PDF with FormEditor
+// Add Required Text Field to PDF Form
 //
-// Shows how to load an existing PDF, add a required text form field on page one using FormEditor,
-// and save the modified document.
+// Shows how to bind an existing PDF, add a required text field on page one, and save the modified
+// document using Aspose.Pdf's FormEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "application_form_v4.pdf";
+        const string inputPath  = "application_form_v4.pdf";
         const string outputPath = "required_project.pdf";
 
         if (!File.Exists(inputPath))
@@ -23,29 +23,33 @@ class Program
             return;
         }
 
-        // FormEditor implements IDisposable, so wrap it in a using block.
-        using (FormEditor editor = new FormEditor())
-        {
-            // Bind the existing PDF document.
-            editor.BindPdf(inputPath);
+        // FormEditor does not implement IDisposable, so we instantiate it directly.
+        FormEditor formEditor = new FormEditor();
 
-            // Add a required text field named "ProjectName" on page 1.
-            // Coordinates are in points (1/72 inch). Adjust as needed.
-            float llx = 100f; // lower‑left X
-            float lly = 600f; // lower‑left Y
-            float urx = 300f; // upper‑right X
-            float ury = 620f; // upper‑right Y
+        // Bind the existing PDF file.
+        formEditor.BindPdf(inputPath);
 
-            // Add the text field using the correct FormEditor API.
-            editor.AddField(FieldType.Text, "ProjectName", 1, llx, lly, urx, ury);
+        // Define the rectangle where the text field will be placed (llx, lly, urx, ury).
+        // Adjust coordinates as needed for your specific form layout.
+        float llx = 100f;
+        float lly = 700f;
+        float urx = 300f;
+        float ury = 730f;
 
-            // Mark the field as required.
-            editor.SetFieldAttribute("ProjectName", PropertyFlag.Required);
+        // Add a text field named "ProjectName" on page 1.
+        // The correct method is AddField(FieldType, name, page, llx, lly, urx, ury).
+        formEditor.AddField(FieldType.Text, "ProjectName", 1, llx, lly, urx, ury);
 
-            // Save the modified PDF.
-            editor.Save(outputPath);
-        }
+        // Mark the newly added field as required.
+        // Use SetFieldAttribute with PropertyFlag.Required.
+        formEditor.SetFieldAttribute("ProjectName", PropertyFlag.Required);
 
-        Console.WriteLine($"Saved required PDF to '{outputPath}'.");
+        // Save the modified PDF.
+        formEditor.Save(outputPath);
+
+        // Optionally close the editor (not strictly required but good practice).
+        formEditor.Close();
+
+        Console.WriteLine($"Required text field added and saved to '{outputPath}'.");
     }
 }

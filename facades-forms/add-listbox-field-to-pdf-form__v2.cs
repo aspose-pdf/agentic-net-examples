@@ -1,9 +1,9 @@
 // Add ListBox Field to PDF Form
 //
-// Shows how to open an existing PDF, add an empty ListBox form field on a specific page using
+// Shows how to open an existing PDF, insert a ListBox form field on a specific page using
 // FormEditor, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,29 +23,30 @@ class Program
             return;
         }
 
-        // FormEditor implements IDisposable; use using for deterministic disposal
+        // FormEditor implements IDisposable, so wrap it in a using block.
         using (FormEditor editor = new FormEditor())
         {
-            // Load the source PDF
+            // Load the existing PDF document.
             editor.BindPdf(inputPath);
 
-            // Define the rectangle for the ListBox (lower‑left x, lower‑left y, upper‑right x, upper‑right y)
+            // Define the rectangle for the ListBox field (lower‑left X/Y, upper‑right X/Y).
+            // Coordinates are expressed as floats.
             float llx = 100f;
             float lly = 500f;
             float urx = 300f;
             float ury = 550f;
 
-            // Add an empty ListBox field named "Signatories" on page 4
-            // Use AddField with FieldType.ListBox – there is no AddListBox method.
+            // Prepare an empty items collection – required before adding a ListBox or ComboBox.
+            editor.Items = new string[0];
+
+            // Add a ListBox field named "Signatories" on page 4.
+            // Use AddField with FieldType.ListBox (no AddListBoxField method exists).
             editor.AddField(FieldType.ListBox, "Signatories", 4, llx, lly, urx, ury);
 
-            // If you need to pre‑populate items, call editor.AddListItem("Signatories", "Item");
-            // In this task we keep the list box empty, so no AddListItem calls.
-
-            // Save the modified document
+            // Save the modified PDF.
             editor.Save(outputPath);
         }
 
-        Console.WriteLine($"ListBox added and saved to '{outputPath}'.");
+        Console.WriteLine($"ListBox field added and saved to '{outputPath}'.");
     }
 }

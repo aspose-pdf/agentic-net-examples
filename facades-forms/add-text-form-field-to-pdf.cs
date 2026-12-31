@@ -1,9 +1,9 @@
-// Add Text Form Field to PDF using FormEditor
+// Add Text Field to PDF Using FormEditor
 //
-// Shows how to load a PDF, bind it with the FormEditor facade, add a text field named
-// "CustomerName" on page 1, and save the modified document.
+// Demonstrates how to bind an existing PDF, add a single‑line text form field named "CustomerName"
+// on page 1, and save the modified document using Aspose.Pdf's FormEditor facade.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,17 +23,19 @@ class Program
             return;
         }
 
-        // Create a FormEditor facade and bind the source PDF
-        var formEditor = new FormEditor();
-        formEditor.BindPdf(inputPath);
+        // Use FormEditor to add a text field. The correct API is AddField(FieldType, name, page, llx, lly, urx, ury).
+        using (FormEditor editor = new FormEditor())
+        {
+            editor.BindPdf(inputPath);
 
-        // Add a text field named "CustomerName" on page 1
-        // AddField signature: AddField(FieldType fieldType, string name, int page, double llx, double lly, double urx, double ury)
-        formEditor.AddField(FieldType.Text, "CustomerName", 1, 100, 150, 200, 170);
+            // Rectangle coordinates: lower‑left x, lower‑left y, upper‑right x, upper‑right y
+            // Add a single‑line text field named "CustomerName" on page 1.
+            editor.AddField(FieldType.Text, "CustomerName", 1, 100, 150, 200, 170);
 
-        // Save the modified PDF to the destination file
-        formEditor.Save(outputPath);
+            // Save the modified PDF.
+            editor.Save(outputPath);
+        }
 
-        Console.WriteLine($"Form field added and saved to '{outputPath}'.");
+        Console.WriteLine($"Saved output PDF to '{outputPath}'.");
     }
 }

@@ -1,9 +1,9 @@
-// Set Maximum Character Limit for a PDF Form Field
+// Set Maximum Character Limit on PDF Form Field
 //
-// Shows how to open a PDF form, limit the number of characters allowed in a specific text field
-// using FormEditor, and save the modified PDF.
+// Shows how to open a PDF form, apply a 50‑character limit to a specific text field using
+// FormEditor, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,30 +13,35 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "survey.pdf";
+        const string inputPath  = "survey.pdf";
         const string outputPath = "limited.pdf";
-        const string fieldName = "comment"; // name of the form field to limit
+        const string fieldName  = "comment"; // name of the form field to limit
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // FormEditor works directly on PDF files; it implements IDisposable, so use a using block.
-        using (FormEditor editor = new FormEditor())
+        try
         {
-            // Load the PDF into the editor.
-            editor.BindPdf(inputPath);
+            // FormEditor implements IDisposable – using ensures resources are released.
+            using (FormEditor editor = new FormEditor())
+            {
+                // Load the PDF.
+                editor.BindPdf(inputPath);
 
-            // Set the maximum number of characters allowed in the specified field.
-            // The correct FormEditor method is SetFieldLimit(name, maxLength).
-            editor.SetFieldLimit(fieldName, 50);
+                // Set maximum character limit of 50 for the specified field.
+                // The correct API member is SetFieldLimit(string fieldName, int maxLength).
+                editor.SetFieldLimit(fieldName, 50);
 
-            // Save the modified PDF.
-            editor.Save(outputPath);
+                // Save the updated PDF.
+                editor.Save(outputPath);
+            }
         }
-
-        Console.WriteLine($"Limited PDF saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

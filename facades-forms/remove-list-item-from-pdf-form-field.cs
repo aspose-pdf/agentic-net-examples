@@ -1,9 +1,9 @@
 // Remove List Item from PDF Form Field
 //
-// Shows how to bind a PDF, delete a specific entry (e.g., "Finance") from a list-type form field,
-// and save the updated document using Aspose.Pdf's FormEditor facade.
+// Demonstrates how to bind an existing PDF with FormEditor, delete a specific option (e.g.,
+// "Finance") from a list/combobox form field, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -20,24 +20,30 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // FormEditor is the correct facade for editing form structure.
-        using (FormEditor editor = new FormEditor())
+        try
         {
-            // Bind the source PDF.
-            editor.BindPdf(inputPath);
+            using (var editor = new FormEditor())
+            {
+                // Bind the existing PDF. No Document instance is required.
+                editor.BindPdf(inputPath);
 
-            // Remove the specified list item from the list field.
-            // DelListItem removes a single entry; if the item does not exist the call is ignored.
-            editor.DelListItem(fieldName, itemToRemove);
+                // Remove the specified option from the list/combobox field.
+                // DelListItem does nothing if the option is not present, so no extra check is needed.
+                editor.DelListItem(fieldName, itemToRemove);
+                Console.WriteLine($"Attempted to remove item '{itemToRemove}' from field '{fieldName}'.");
 
-            // Save the modified PDF.
-            editor.Save(outputPath);
+                // Save the modified PDF.
+                editor.Save(outputPath);
+                Console.WriteLine($"Saved modified PDF to '{outputPath}'.");
+            }
         }
-
-        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

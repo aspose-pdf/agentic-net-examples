@@ -1,13 +1,12 @@
-// Set JavaScript for PDF Form Field using FormEditor
+// Add JavaScript to a PDF Form Field
 //
-// Demonstrates how to bind a PDF to FormEditor, assign a JavaScript snippet to a specific form
-// field, and save the modified document.
+// Demonstrates how to load a PDF, bind it with FormEditor, assign a JavaScript action to a specific
+// form field, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -21,17 +20,29 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Bind the PDF to a FormEditor, set the JavaScript for the specified field, and save.
-        FormEditor formEditor = new FormEditor();
-        formEditor.BindPdf(inputPath);
-        formEditor.SetFieldScript(fieldName, script);
-        formEditor.Save(outputPath);
-        // If FormEditor implements IDisposable you could call formEditor.Dispose() here.
+        try
+        {
+            // FormEditor does not implement IDisposable, so no using block.
+            FormEditor formEditor = new FormEditor();
 
-        Console.WriteLine($"Field script applied and saved to '{outputPath}'.");
+            // Load the PDF document.
+            formEditor.BindPdf(inputPath);
+
+            // Set JavaScript for the specified form field.
+            formEditor.SetFieldScript(fieldName, script);
+
+            // Save the modified PDF.
+            formEditor.Save(outputPath);
+
+            Console.WriteLine($"Saved output to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

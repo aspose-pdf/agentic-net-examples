@@ -1,22 +1,20 @@
-// Configure PDF Form Field Appearance with FormEditor
+// Set Font Size for PDF Form Field Using FormEditor Facade
 //
-// Demonstrates how to bind a PDF to FormEditor, set font size and other visual properties via the
-// Facade, apply the appearance to a specific form field, and save the result.
+// Demonstrates how to bind a PDF to a FormEditor, configure the Facade font size, apply it to a
+// specific form field, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output14.pdf";
-        const string fieldName = "CustomerName";
 
         if (!File.Exists(inputPath))
         {
@@ -24,24 +22,19 @@ class Program
             return;
         }
 
-        // Bind the PDF to FormEditor, configure the facade, decorate the field and save.
-        using (FormEditor editor = new FormEditor())
-        {
-            // Bind the existing PDF file.
-            editor.BindPdf(inputPath);
+        // Bind the PDF to a FormEditor instance
+        FormEditor editor = new FormEditor();
+        editor.BindPdf(inputPath);
 
-            // Configure appearance on the editor's Facade (System.Drawing.Color is required).
-            editor.Facade.FontSize = 12F;
-            editor.Facade.BorderColor = Color.Black;
-            editor.Facade.BackgroundColor = Color.LightGray;
+        // Set the desired appearance on the facade (applies to subsequent decorations)
+        editor.Facade.FontSize = 12; // Font size in points
 
-            // Apply the appearance to the specific field.
-            editor.DecorateField(fieldName);
+        // Apply the facade settings to the specific field named "CustomerName"
+        editor.DecorateField("CustomerName");
 
-            // Save the modified PDF.
-            editor.Save(outputPath);
-        }
+        // Save the modified PDF
+        editor.Save(outputPath);
 
-        Console.WriteLine($"Saved modified PDF to '{outputPath}'.");
+        Console.WriteLine($"Decorated PDF saved to '{outputPath}'.");
     }
 }

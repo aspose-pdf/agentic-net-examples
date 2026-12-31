@@ -1,14 +1,13 @@
-// Remove ListBox Option from PDF Form
+// Delete ListBox Item from PDF Form
 //
-// Shows how to load a PDF, locate a ListBox form field, delete a specific option, and save the
-// cleaned document.
+// Shows how to load a PDF, bind a FormEditor, remove a specific item from a ListBox field, and save
+// the cleaned PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
-using Aspose.Pdf.Forms;
+using Aspose.Pdf.Facades;
 
 class Program
 {
@@ -16,8 +15,8 @@ class Program
     {
         const string inputPath = "contract_template.pdf";
         const string outputPath = "cleaned_template.pdf";
-        const string fieldName = "Options";
-        const string itemToRemove = "OldOption";
+        const string listBoxName = "Options";
+        const string itemToDelete = "OldOption";
 
         if (!File.Exists(inputPath))
         {
@@ -25,24 +24,27 @@ class Program
             return;
         }
 
-        // Load the PDF document
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Access the ListBox field via the document's Form collection
-            if (doc.Form.HasField(fieldName) && doc.Form[fieldName] is ListBoxField listBox)
+            // FormEditor implements IDisposable, so we use a using block.
+            using (var editor = new FormEditor())
             {
-                // Remove the specified option if it exists
-                listBox.DeleteOption(itemToRemove);
-            }
-            else
-            {
-                Console.Error.WriteLine($"ListBox field '{fieldName}' not found.");
+                // Bind the source PDF.
+                editor.BindPdf(inputPath);
+
+                // Remove the specified item from the ListBox field.
+                // The correct method name is DelListItem (not DeleteListBoxItem).
+                editor.DelListItem(listBoxName, itemToDelete);
+
+                // Save the modified PDF.
+                editor.Save(outputPath);
             }
 
-            // Save the modified PDF
-            doc.Save(outputPath);
+            Console.WriteLine($"Cleaned PDF saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Cleaned PDF saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

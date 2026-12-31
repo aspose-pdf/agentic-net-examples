@@ -1,9 +1,9 @@
-// Limit TaxID Field Length in PDF Form
+// Set Character Limit for PDF Form Field
 //
-// Demonstrates loading a PDF form, binding it with FormEditor, setting a maximum character limit
-// for the "TaxID" field, and saving the updated PDF.
+// Shows how to bind a PDF form, apply a maximum character length to a specific form field, and save
+// the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -20,22 +20,27 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // FormEditor does not implement IDisposable; instantiate directly.
-        FormEditor formEditor = new FormEditor();
+        try
+        {
+            // Bind the PDF to the FormEditor facade
+            FormEditor formEditor = new FormEditor();
+            formEditor.BindPdf(inputPath);
 
-        // Load the PDF into the editor.
-        formEditor.BindPdf(inputPath);
+            // Set a character limit of 8 for the "TaxID" field
+            formEditor.SetFieldLimit(fieldName, maxLength);
 
-        // Set a character limit of 8 for the "TaxID" field.
-        formEditor.SetFieldLimit(fieldName, maxLength);
+            // Save the modified PDF
+            formEditor.Save(outputPath);
 
-        // Save the modified PDF.
-        formEditor.Save(outputPath);
-
-        Console.WriteLine($"PDF saved with field limit to '{outputPath}'.");
+            Console.WriteLine($"Field limit applied and saved to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

@@ -1,9 +1,9 @@
-// Fill PDF AcroForm Using DataTable with Column Mapping
+// Rename DataTable Columns to Match AcroForm Fields and Fill PDF
 //
-// Demonstrates how to rename DataTable columns to match AcroForm field names and populate a PDF
-// form using Aspose.Pdf's AutoFiller.
+// Demonstrates how to rename a DataTable's columns to exactly match the case‑sensitive field names
+// of an AcroForm PDF, import the table with AutoFiller, and save the filled document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.Data;
@@ -19,33 +19,38 @@ class Program
         const string templatePath = "template.pdf";
         const string outputPath   = "filled.pdf";
 
-        // Verify that the template exists
         if (!File.Exists(templatePath))
         {
             Console.Error.WriteLine($"Template not found: {templatePath}");
             return;
         }
 
-        // Create a synthetic DataTable with sample data
-        DataTable data = new DataTable();
-        data.Columns.Add("FirstName");
-        data.Columns.Add("LastName");
-        data.Columns.Add("EmailAddress");
-        data.Rows.Add("John", "Doe", "john.doe@example.com");
+        // --------------------------------------------------------------------
+        // 1. Create a DataTable with source column names (could be any names)
+        // --------------------------------------------------------------------
+        DataTable sourceTable = new DataTable();
+        sourceTable.Columns.Add("First"); // original column name
+        sourceTable.Columns.Add("Last");  // original column name
+        sourceTable.Rows.Add("John", "Doe");
 
-        // Rename columns to exactly match the AcroForm field names (case‑sensitive)
-        // Example field names in the PDF: "first_name", "last_name", "email"
-        data.Columns["FirstName"].ColumnName = "first_name";
-        data.Columns["LastName"].ColumnName  = "last_name";
-        data.Columns["EmailAddress"].ColumnName = "email";
+        // ---------------------------------------------------------------
+        // 2. Rename columns to EXACTLY match the AcroForm field names.
+        //    Field names are case‑sensitive, e.g. "FirstName" and "LastName".
+        // ---------------------------------------------------------------
+        sourceTable.Columns["First"].ColumnName = "FirstName";
+        sourceTable.Columns["Last"].ColumnName  = "LastName";
 
-        // Fill the PDF form using AutoFiller
-        using (AutoFiller filler = new AutoFiller())
-        {
-            filler.BindPdf(templatePath);          // Load the template
-            filler.ImportDataTable(data);          // Import the DataTable values
-            filler.Save(outputPath);               // Save the filled PDF
-        }
+        // ---------------------------------------------------------------
+        // 3. Use AutoFiller (Aspose.Pdf.Facades) to bind the template,
+        //    import the DataTable, and save the filled PDF.
+        // ---------------------------------------------------------------
+        AutoFiller filler = new AutoFiller();
+        filler.BindPdf(templatePath);          // load the AcroForm template
+        filler.ImportDataTable(sourceTable);   // map DataTable columns to form fields
+        filler.Save(outputPath);               // write the result
+
+        // If AutoFiller implements IDisposable, dispose it explicitly.
+        if (filler is IDisposable disposable) disposable.Dispose();
 
         Console.WriteLine($"Form filled and saved to '{outputPath}'.");
     }

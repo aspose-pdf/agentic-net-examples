@@ -1,9 +1,9 @@
-// Count PDF Form Fields and Save to Text File
+// Count PDF Form Fields and Write to Text File
 //
-// Demonstrates how to bind a PDF to the Aspose.Pdf.Facades.Form facade, count the number of form
-// fields, and write the count to a text file.
+// Demonstrates how to bind a PDF using Aspose.Pdf.Facades.Form, count the interactive form fields,
+// and save the count to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,22 +13,24 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
+        const string pdfPath = "input.pdf";
         const string outputTxt = "fieldcount.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
         try
         {
-            // Bind the PDF to a Form facade and count its fields
-            using (Form form = new Form())
+            // Bind the PDF to the Form facade
+            using (var form = new Form())
             {
-                form.BindPdf(inputPdf);                     // Load the PDF
-                int fieldCount = form.FieldNames?.Length ?? 0; // Count fields via FieldNames property
+                form.BindPdf(pdfPath);
+
+                // Retrieve the field names collection and count them
+                int fieldCount = form.FieldNames?.Length ?? 0;
 
                 // Write the count to a text file
                 File.WriteAllText(outputTxt, fieldCount.ToString());

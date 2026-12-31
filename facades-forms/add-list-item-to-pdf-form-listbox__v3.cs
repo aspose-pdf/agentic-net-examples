@@ -1,9 +1,9 @@
 // Add List Item to PDF Form ListBox
 //
-// Demonstrates loading a PDF, binding a FormEditor, adding a new item to a ListBox form field, and
-// saving the updated document.
+// Shows how to bind a PDF form with FormEditor, add a new entry to a ListBox field, and save the
+// modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,30 +13,38 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "schedule_form_v2.pdf";
+        const string inputPath  = "schedule_form_v2.pdf";
         const string outputPath = "shift_night.pdf";
-        const string listBoxName = "Shift";
-        const string newItem = "Night";
+        const string fieldName  = "Shift";
+        const string newItem    = "Night";
 
+        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // FormEditor implements IDisposable, so use a using block for deterministic disposal
-        using (FormEditor formEditor = new FormEditor())
+        // FormEditor does not implement IDisposable, so we instantiate it normally
+        FormEditor formEditor = new FormEditor();
+
+        try
         {
-            // Load the PDF into the editor
+            // Bind the PDF document to the FormEditor
             formEditor.BindPdf(inputPath);
 
             // Add the new list item to the specified ListBox field
-            formEditor.AddListItem(listBoxName, newItem);
+            formEditor.AddListItem(fieldName, newItem);
 
-            // Save the updated PDF
+            // Save the modified PDF to the output path
             formEditor.Save(outputPath);
         }
+        finally
+        {
+            // Release any resources held by FormEditor
+            formEditor.Dispose(); // FormEditor implements IDisposable in newer versions; safe to call
+        }
 
-        Console.WriteLine($"PDF saved as '{outputPath}'.");
+        Console.WriteLine($"List item \"{newItem}\" added to field \"{fieldName}\" and saved as \"{outputPath}\".");
     }
 }

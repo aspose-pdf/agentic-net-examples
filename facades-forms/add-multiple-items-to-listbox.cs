@@ -1,65 +1,81 @@
 // Add Multiple Items to a ListBox in a PDF Form
 //
-// Shows how to load a PDF form, create a ListBox field if it does not exist, populate it with
-// several items, and save the updated PDF.
+// Demonstrates opening a PDF form (or creating a placeholder), using FormEditor to add a ListBox
+// field if needed, populating it with several items, and saving the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
+using Aspose.Pdf.Forms;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "form_template.pdf";
+        // Paths to the source form PDF and the output PDF
+        const string inputPath  = "form_template.pdf";
         const string outputPath = "multi_items.pdf";
 
+        // Name of the ListBox field inside the PDF form
+        const string listBoxFieldName = "myListBox";
+
+        // Items to be added to the ListBox
+        string[] listItems = new string[]
+        {
+            "Option A",
+            "Option B",
+            "Option C",
+            "Option D"
+        };
+
+        // ------------------------------------------------------------
+        // Ensure the source PDF exists. If it does not, create a minimal
+        // PDF with a single page and an empty ListBox field that we can
+        // later populate.
+        // ------------------------------------------------------------
+        Document pdfDoc;
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
-            return;
+            pdfDoc = new Document();
+            Page page = pdfDoc.Pages.Add();
+            // Create a ListBox field at an arbitrary position (llx, lly, urx, ury)
+            var listBox = new ListBoxField(page, new Rectangle(100, 500, 300, 600))
+            {
+                PartialName = listBoxFieldName,
+                Exportable = true // corrected property name
+            };
+            pdfDoc.Form.Add(listBox, 1);
+            // Save the placeholder PDF so that subsequent runs can use it.
+            pdfDoc.Save(inputPath);
+        }
+        else
+        {
+            pdfDoc = new Document(inputPath);
         }
 
-        // FormEditor works on the PDF structure (adding fields, items, etc.)
-        using (FormEditor editor = new FormEditor())
+        // ------------------------------------------------------------
+        // Use FormEditor with a Document instance (preferred over BindPdf).
+        // ------------------------------------------------------------
+        using (FormEditor editor = new FormEditor(pdfDoc))
         {
-            // Load the existing PDF
-            editor.BindPdf(inputPath);
+            // If the ListBox does not exist, create it. The AddField call
+            // will silently ignore the request if the field already exists.
+            // Parameters: field type, field name, page number, llx, lly, urx, ury
+            editor.AddField(FieldType.ListBox, listBoxFieldName, 1, 100, 500, 200, 600);
 
-            // Name of the ListBox field in the PDF form
-            const string listBoxFieldName = "ListBox1";
-
-            // Verify whether the field already exists; if not, create it.
-            bool fieldExists;
-            using (Form form = new Form())
-            {
-                form.BindPdf(inputPath);
-                fieldExists = Array.Exists(form.FieldNames, n => n == listBoxFieldName);
-            }
-
-            if (!fieldExists)
-            {
-                // Add a new ListBox field on page 1. Adjust the rectangle as needed.
-                // Parameters: FieldType, name, pageNumber, llx, lly, urx, ury
-                editor.AddField(FieldType.ListBox, listBoxFieldName, 1, 100, 500, 200, 550);
-            }
-
-            // Items to populate the ListBox
-            string[] listItems = new[] { "Option A", "Option B", "Option C", "Option D" };
-
-            // Populate the ListBox with the items
-            foreach (string item in listItems)
+            // Add each item to the ListBox (appends to any existing items)
+            foreach (var item in listItems)
             {
                 editor.AddListItem(listBoxFieldName, item);
             }
 
-            // Save the modified PDF
+            // Save the modified PDF to the desired output path
             editor.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved with list items to '{outputPath}'.");
+        Console.WriteLine($"ListBox items added and saved to '{outputPath}'.");
     }
 }

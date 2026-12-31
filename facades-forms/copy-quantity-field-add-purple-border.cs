@@ -1,12 +1,11 @@
-// Copy Quantity Field and Add Purple Border with FormEditor
+// Copy and Style a PDF Form Field with FormEditor
 //
-// Shows how to bind a PDF, duplicate a form field, move it to a specific location, apply a purple
-// border using FormEditor, and save the modified document.
+// Shows how to bind an existing PDF, copy a form field definition to a specific page and
+// coordinates, apply a purple border, and save the modified document using Aspose.Pdf FormEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
-using System.IO;
 using System.Drawing;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
@@ -15,46 +14,36 @@ class Program
 {
     static void Main()
     {
-        const string sourcePath = "source.pdf";
-        const string outputPath = "output112.pdf";
-        const string sourceFieldName = "Quantity";
-        const string copiedFieldName = "QuantityCopy"; // new name for the duplicated field
+        const string sourcePdf = "source.pdf";
+        const string outputPdf = "output112.pdf";
+        const string fieldName = "Quantity";
 
-        if (!File.Exists(sourcePath))
+        // Verify source exists
+        if (!System.IO.File.Exists(sourcePdf))
         {
-            Console.Error.WriteLine($"Source file not found: {sourcePath}");
+            Console.Error.WriteLine($"Source file not found: {sourcePdf}");
             return;
         }
 
-        // FormEditor is a Facade class used for form field manipulation.
-        // It implements IDisposable, so wrap it in a using block.
+        // FormEditor implements IDisposable – use a using block
         using (FormEditor editor = new FormEditor())
         {
-            // Bind the existing PDF document.
-            editor.BindPdf(sourcePath);
+            // Bind the existing PDF document
+            editor.BindPdf(sourcePdf);
 
-            // Duplicate the definition of the field "Quantity".
-            // CopyOuterField copies the whole field definition (including its widget).
-            // The new field must have a distinct name.
-            editor.CopyOuterField(sourceFieldName, copiedFieldName);
+            // Copy the field definition (without value) to page 1 at (200,200)
+            // The overload requires a page name (string) before the page number.
+            editor.CopyOuterField(fieldName, null, 1, 200f, 200f);
 
-            // Move the newly created field to page 1 at the desired location.
-            // MoveField takes the lower‑left (llx,lly) and upper‑right (urx,ury) coordinates.
-            // Here we place the lower‑left corner at (200,200) and give the field a width of 100 and height of 30.
-            editor.MoveField(copiedFieldName, 200f, 200f, 300f, 230f);
+            // Decorate the copied field's border with a purple colour.
+            // Fully qualify the colour to avoid ambiguity between System.Drawing.Color and Aspose.Pdf.Color.
+            editor.Facade.BorderColor = System.Drawing.Color.Purple;
+            editor.DecorateField(fieldName);
 
-            // Configure the facade to paint a purple border.
-            editor.Facade.BorderColor = System.Drawing.Color.Purple; // fully qualified to avoid ambiguity
-            editor.Facade.BorderWidth = FormFieldFacade.BorderWidthThin; // thin border
-            editor.Facade.BorderStyle = FormFieldFacade.BorderStyleSolid;
-
-            // Apply the decoration to the copied field.
-            editor.DecorateField(copiedFieldName);
-
-            // Save the modified PDF to the desired output file.
-            editor.Save(outputPath);
+            // Save the modified PDF
+            editor.Save(outputPdf);
         }
 
-        Console.WriteLine($"Field '{sourceFieldName}' copied to '{copiedFieldName}' and styled. Output saved to '{outputPath}'.");
+        Console.WriteLine($"Field '{fieldName}' copied and styled. Output saved to '{outputPdf}'.");
     }
 }

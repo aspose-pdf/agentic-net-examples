@@ -1,9 +1,9 @@
-// Fill PDF AcroForm from DataTable using AutoFiller
+// Fill PDF Form from DataTable Using AutoFiller
 //
-// Demonstrates binding a PDF template to Aspose.Pdf.Facades.AutoFiller, importing field values from
-// a DataTable, and saving the populated PDF.
+// Shows how to bind a local AcroForm PDF template, import a synthetic DataTable whose column names
+// match the form fields, and save the filled PDF using Aspose.Pdf's AutoFiller.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.Data;
@@ -19,43 +19,36 @@ class Program
 
         if (!File.Exists(templatePath))
         {
-            Console.Error.WriteLine($"Template PDF not found: {templatePath}");
+            Console.Error.WriteLine($"Template not found: {templatePath}");
             return;
         }
 
-        // Build a DataTable whose column names exactly match the PDF field PartialName values.
-        DataTable formData = new DataTable();
-        formData.Columns.Add("FirstName", typeof(string));
-        formData.Columns.Add("LastName",  typeof(string));
-        formData.Columns.Add("Email",     typeof(string));
-        // AutoFiller expects string values; convert numbers to string beforehand.
-        formData.Columns.Add("Age", typeof(string));
+        // Create a synthetic DataTable whose column names match the AcroForm field names
+        DataTable data = new DataTable();
+        data.Columns.Add("FirstName", typeof(string));
+        data.Columns.Add("LastName",  typeof(string));
+        data.Columns.Add("Email",     typeof(string));
 
-        DataRow row = formData.NewRow();
+        // Populate the table with a single row of sample data
+        DataRow row = data.NewRow();
         row["FirstName"] = "John";
         row["LastName"]  = "Doe";
         row["Email"]     = "john.doe@example.com";
-        row["Age"]       = "30"; // numeric values should be formatted as strings
-        formData.Rows.Add(row);
+        data.Rows.Add(row);
 
-        // AutoFiller workflow: BindPdf -> ImportDataTable -> Save -> Close.
-        AutoFiller filler = new AutoFiller();
-
-        // Bind the template PDF. The stream can be disposed after binding because AutoFiller copies the content.
-        using (FileStream templateStream = File.OpenRead(templatePath))
+        // AutoFiller handles the PDF form filling
+        using (AutoFiller filler = new AutoFiller())
         {
-            filler.BindPdf(templateStream);
+            // Bind the PDF template – use the overload that accepts a file path (or a stream that stays open)
+            filler.BindPdf(templatePath);
+
+            // Import the DataTable; each column name must match a field PartialName in the PDF
+            filler.ImportDataTable(data);
+
+            // Save the filled PDF to a file
+            filler.Save(outputPath);
         }
 
-        // Import the DataTable. Each column name must match a field name in the PDF.
-        filler.ImportDataTable(formData);
-
-        // Save the filled PDF to disk.
-        filler.Save(outputPath);
-
-        // Release any resources held by the filler.
-        filler.Close();
-
-        Console.WriteLine($"Form filled and saved to '{outputPath}'.");
+        Console.WriteLine($"Filled PDF saved to '{outputPath}'.");
     }
 }

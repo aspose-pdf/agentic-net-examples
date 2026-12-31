@@ -1,40 +1,39 @@
 // Add Push Button with JavaScript Alert to PDF using FormEditor
 //
-// Demonstrates how to bind an existing PDF, add a push‑button form field, attach a JavaScript alert
-// action, and save the modified document using Aspose.Pdf's FormEditor facade.
+// Demonstrates how to bind an existing PDF, add a push‑button field on the first page, attach a
+// JavaScript alert to it, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;
 using Aspose.Pdf;
+using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "source.pdf";
+        const string sourcePath = "source.pdf";
         const string outputPath = "output025.pdf";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(sourcePath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"Source file not found: {sourcePath}");
             return;
         }
 
-        // FormEditor is a facade for editing form fields.
+        // FormEditor implements IDisposable, so wrap it in a using block.
         using (FormEditor editor = new FormEditor())
         {
             // Bind the existing PDF document.
-            editor.BindPdf(inputPath);
+            editor.BindPdf(sourcePath);
 
-            // Add a push‑button field named "AlertBtn" on page 1.
-            // Coordinates are in points (1/72 inch). Lower‑left (100,100), upper‑right (200,150).
-            editor.AddField(FieldType.PushButton, "AlertBtn", 1, 100, 100, 200, 150);
+            // Add a push button named "AlertBtn" on page 1.
+            // Parameters: FieldType, name, pageNumber (1‑based), llx, lly, urx, ury.
+            editor.AddField(FieldType.PushButton, "AlertBtn", 1, 100f, 100f, 200f, 130f);
 
             // Attach JavaScript that shows an alert when the button is pressed.
-            // Use SetFieldScript (or AddFieldScript) – both work for attaching a script to a field.
             editor.SetFieldScript("AlertBtn", "app.alert('Hello');");
 
             // Save the modified PDF.

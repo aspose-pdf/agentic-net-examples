@@ -1,9 +1,9 @@
-// Remove Form Field from PDF using FormEditor
+// Remove a Form Field from a PDF using FormEditor
 //
-// Shows how to bind a PDF with Aspose.Pdf.Facades.FormEditor, delete a specific form field, and
-// save the updated document.
+// Demonstrates how to load a PDF, bind it to a FormEditor, delete a specific form field, and save
+// the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -17,26 +17,25 @@ class Program
         const string outputPath = "output3.pdf";
         const string fieldName = "CustomerName";
 
-        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Error: File not found – {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // FormEditor implements IDisposable; use a using block for proper cleanup
-        using (FormEditor editor = new FormEditor())
+        // FormEditor implements IDisposable, so wrap it in a using block.
+        using (FormEditor formEditor = new FormEditor())
         {
-            // Bind the PDF file to the editor
-            editor.BindPdf(inputPath);
+            // Load the PDF document into the editor.
+            formEditor.BindPdf(inputPath);
 
-            // Remove the specified form field if it exists
-            editor.RemoveField(fieldName);
+            // Remove the form field named "CustomerName" if it exists.
+            formEditor.RemoveField(fieldName);
 
-            // Save the modified PDF to the output file
-            editor.Save(outputPath);
+            // Save the modified PDF to the specified output file.
+            formEditor.Save(outputPath);
         }
 
-        Console.WriteLine($"Field \"{fieldName}\" removed. Output saved to \"{outputPath}\".");
+        Console.WriteLine($"Field '{fieldName}' removed and saved to '{outputPath}'.");
     }
 }

@@ -1,13 +1,13 @@
-// Align and Decorate Text Form Fields in PDF
+// Align and Style Text Fields with FormEditor
 //
-// Shows how to load a PDF with FormEditor, set left alignment and visual styling via
-// FormFieldFacade, decorate all text box fields, and save the modified document.
+// Loads a PDF, binds it to a FormEditor, configures the FormFieldFacade for left alignment and
+// visual styling, decorates all text box fields, and saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing;
+using System.Drawing; // for System.Drawing.Color
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 using Aspose.Pdf.Forms;
@@ -16,7 +16,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "output33.pdf";
 
         if (!File.Exists(inputPath))
@@ -25,34 +25,34 @@ class Program
             return;
         }
 
-        // Load the PDF with FormEditor (no IDisposable implementation needed)
+        // FormEditor does not implement IDisposable, so we just instantiate it.
         FormEditor editor = new FormEditor();
         editor.BindPdf(inputPath);
 
-        // Configure the default appearance for text fields via the Facade
-        editor.Facade.Alignment        = FormFieldFacade.AlignLeft;          // left alignment (int constant)
-        editor.Facade.BorderColor      = System.Drawing.Color.Black;          // fully qualified to avoid ambiguity
-        editor.Facade.BackgroundColor  = System.Drawing.Color.LightGray;      // fully qualified to avoid ambiguity
-        editor.Facade.BorderWidth      = FormFieldFacade.BorderWidthThin;    // float constant
-        editor.Facade.BorderStyle      = FormFieldFacade.BorderStyleSolid;   // int constant
+        // Configure the default appearance for text fields via the Facade.
+        editor.Facade.Alignment = FormFieldFacade.AlignLeft;               // left alignment (int constant)
+        editor.Facade.BorderColor = System.Drawing.Color.LightGray;        // System.Drawing.Color required
+        editor.Facade.BackgroundColor = System.Drawing.Color.FromArgb(230, 230, 230); // light gray background
+        editor.Facade.FontSize = 12f;                                      // float value
+        editor.Facade.BorderStyle = FormFieldFacade.BorderStyleSolid;      // int constant
+        editor.Facade.BorderWidth = FormFieldFacade.BorderWidthThin;       // float constant
 
-        // Enumerate all form fields using the high‑level Document API and decorate only text boxes
-        Document doc = new Document(inputPath);
-        if (doc.Form != null && doc.Form.Fields != null)
+        // Iterate over the document's form fields and decorate only text fields.
+        Document doc = editor.Document; // the Document bound to the editor
+        if (doc?.Form?.Fields != null)
         {
             foreach (var field in doc.Form.Fields)
             {
-                // TextBoxField is the class representing a text form field
-                if (field is TextBoxField)
+                if (field is TextBoxField) // text field type
                 {
-                    // Decorate the field by its fully qualified name
-                    editor.DecorateField(field.FullName);
+                    // Apply the facade settings to this field.
+                    editor.DecorateField(field.Name);
                 }
             }
         }
 
-        // Save the modified PDF
+        // Save the modified PDF.
         editor.Save(outputPath);
-        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Processed PDF saved to '{outputPath}'.");
     }
 }

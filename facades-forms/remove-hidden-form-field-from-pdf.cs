@@ -1,9 +1,9 @@
-// Remove Hidden Form Field from PDF using FormEditor
+// Remove Hidden Form Field from PDF
 //
-// Demonstrates how to delete a hidden form field from a PDF document with
-// Aspose.Pdf.Facades.FormEditor and save the updated file.
+// Demonstrates how to load a PDF, remove a hidden form field using FormEditor, and save the updated
+// document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,32 +13,25 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";      // source PDF containing the hidden field
-        const string outputPath = "output.pdf";     // PDF after the field is removed
-        const string hiddenFieldName = "HiddenField"; // name of the hidden form field to delete
+        const string inputPath  = "input.pdf";
+        const string outputPath = "output.pdf";
+        const string fieldName  = "hiddenField"; // name of the hidden form field to remove
 
-        // Verify the source file exists
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Error: File not found – {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
         try
         {
-            // FormEditor works directly on PDF files; no Document object is needed.
-            FormEditor formEditor = new FormEditor();
+            // FormEditor does not implement IDisposable, so no using block is needed
+            FormEditor editor = new FormEditor();
+            editor.BindPdf(inputPath);          // Load the PDF
+            editor.RemoveField(fieldName);      // Remove the hidden field
+            editor.Save(outputPath);            // Save the modified PDF
 
-            // Load the PDF into the editor
-            formEditor.BindPdf(inputPath);
-
-            // Remove the specified hidden field (if it exists)
-            formEditor.RemoveField(hiddenFieldName);
-
-            // Save the modified PDF
-            formEditor.Save(outputPath);
-
-            Console.WriteLine($"Hidden field \"{hiddenFieldName}\" removed. Saved to \"{outputPath}\".");
+            Console.WriteLine($"Field '{fieldName}' removed and PDF saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {

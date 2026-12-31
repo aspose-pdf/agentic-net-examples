@@ -1,16 +1,14 @@
-// Apply Green Border to ListBox Form Fields with FormEditor
+// Apply Green Border to ListBox Fields
 //
-// Demonstrates loading a PDF, binding it to a FormEditor, setting the FormFieldFacade border color
-// to green, and decorating only ListBox fields before saving the result.
+// Demonstrates how to bind a PDF with FormEditor, configure a FormFieldFacade to use a green
+// border, and decorate all ListBox form fields before saving the document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing;
-using Aspose.Pdf;
+using System.Drawing; // for Color
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Forms;
 
 class Program
 {
@@ -25,39 +23,24 @@ class Program
             return;
         }
 
-        // Load the PDF so we can enumerate its form fields.
-        Document pdfDoc = new Document(inputPath);
-
-        // FormEditor does not implement IDisposable in older versions, but using it with a
-        // using‑statement is safe for newer releases and guarantees proper release.
+        // Use FormEditor inside a using block to ensure resources are released
         using (FormEditor editor = new FormEditor())
         {
-            // Bind the loaded document to the editor.
-            editor.BindPdf(pdfDoc);
+            // Bind the PDF document to the editor
+            editor.BindPdf(inputPath);
 
-            // Configure the appearance that will be applied to ListBox fields.
-            editor.Facade.BorderColor = System.Drawing.Color.Green; // System.Drawing.Color, not Aspose.Pdf.Color
-            // Optional: set other appearance defaults if desired.
-            // editor.Facade.BorderWidth = FormFieldFacade.BorderWidthThin;
-            // editor.Facade.BorderStyle = FormFieldFacade.BorderStyleSolid;
+            // Configure the appearance that will be applied to ListBox fields
+            editor.Facade.BorderColor = Color.Green;                     // System.Drawing.Color
+            editor.Facade.BorderWidth = FormFieldFacade.BorderWidthThin; // optional, thin border
+            editor.Facade.BorderStyle = FormFieldFacade.BorderStyleSolid; // optional, solid line
 
-            // Iterate over all form fields and decorate only ListBox fields.
-            if (pdfDoc.Form != null && pdfDoc.Form.Fields != null)
-            {
-                foreach (var field in pdfDoc.Form.Fields)
-                {
-                    if (field is ListBoxField)
-                    {
-                        // Apply the facade settings to this specific field.
-                        editor.DecorateField(field.Name);
-                    }
-                }
-            }
+            // Apply the configured facade to every ListBox field in the document
+            editor.DecorateField(FieldType.ListBox);
 
-            // Save the modified PDF.
+            // Save the modified PDF
             editor.Save(outputPath);
         }
 
-        Console.WriteLine($"Processed PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Saved decorated PDF to '{outputPath}'.");
     }
 }

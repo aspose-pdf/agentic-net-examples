@@ -1,61 +1,71 @@
-// Copy Form Field and Apply Pink Background with FormEditor
+// Copy DiscountCode Field to Page 2 with Pink Background
 //
-// Shows how to bind a PDF, duplicate a form field onto a specific page, reposition it, set a pink
-// background, and save the modified document using Aspose.Pdf FormEditor.
+// Shows how to bind a PDF, copy an existing form field definition to another page, apply a pink
+// background to the new field, and save the modified document using FormEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing;
+using System.Drawing; // needed for System.Drawing.Color
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string sourcePath = "source.pdf";
+        const string inputPath = "source.pdf";
         const string outputPath = "output113.pdf";
-        const string fieldName = "DiscountCode";
-        const string copiedFieldName = "DiscountCodeCopy"; // new name to avoid conflict
-        const int targetPage = 2;
-        const float posX = 210f; // lower‑left X coordinate
-        const float posY = 210f; // lower‑left Y coordinate
-        // Width/height – using a reasonable default (e.g., 100x20). Adjust as needed.
-        const float width = 100f;
-        const float height = 20f;
 
-        if (!File.Exists(sourcePath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Source file not found: {sourcePath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // FormEditor implements IDisposable – wrap it in a using block.
+        // Bind the source PDF to a FormEditor instance.
         using (FormEditor editor = new FormEditor())
         {
-            // Bind the source PDF document.
-            editor.BindPdf(sourcePath);
+            editor.BindPdf(inputPath);
 
-            // Duplicate the field definition on the target page.
-            // CopyInnerField copies the field within the same document.
-            editor.CopyInnerField(fieldName, copiedFieldName, targetPage);
-
-            // Re‑position the copied field to the desired coordinates.
-            // MoveField expects lower‑left (llx,lly) and upper‑right (urx,ury) coordinates.
-            editor.MoveField(copiedFieldName, posX, posY, posX + width, posY + height);
-
-            // Set the background colour of the copied field to pink via the Facade.
-            editor.Facade = new FormFieldFacade
+            // ------------------------------------------------------------
+            // 1. Determine the field type of the existing "DiscountCode".
+            // ------------------------------------------------------------
+            using (Form formFacade = new Form())
             {
-                BackgroundColor = Color.Pink
-            };
-            editor.DecorateField(copiedFieldName);
+                formFacade.BindPdf(inputPath);
+                FieldType discountFieldType = formFacade.GetFieldType("DiscountCode");
+
+                // ------------------------------------------------------------
+                // 2. Add a new field on page 2 using the same definition.
+                //    The rectangle is defined by lower‑left (210,210) and an
+                //    arbitrary size (e.g., 100×50). Adjust as needed.
+                // ------------------------------------------------------------
+                float llx = 210f;
+                float lly = 210f;
+                float urx = 310f; // llx + 100
+                float ury = 260f; // lly + 50
+                string newFieldName = "DiscountCodeCopy";
+                editor.AddField(discountFieldType, newFieldName, 2, llx, lly, urx, ury);
+
+                // ------------------------------------------------------------
+                // 3. Decorate the newly added field – set a pink background.
+                //    Decoration is performed via the editor's Facade. The
+                //    Facade must be configured *before* calling DecorateField.
+                // ------------------------------------------------------------
+                editor.Facade = new FormFieldFacade
+                {
+                    // Fully qualify the colour to avoid the System.Drawing vs Aspose.Pdf ambiguity.
+                    BackgroundColor = System.Drawing.Color.Pink
+                };
+                editor.DecorateField(newFieldName);
+            }
 
             // Save the modified PDF.
             editor.Save(outputPath);
         }
 
-        Console.WriteLine($"Field '{fieldName}' copied to page {targetPage} as '{copiedFieldName}' with pink background and saved as '{outputPath}'.");
+        Console.WriteLine($"Saved modified PDF to '{outputPath}'.");
     }
 }

@@ -1,17 +1,15 @@
 // Export PDF Form Field Coordinates to JSON
 //
 // Loads a PDF, iterates through its form fields, extracts each field's rectangle coordinates, and
-// writes the data to a JSON file.
+// writes them to a formatted JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Text.Json;
 using Aspose.Pdf;
-using Aspose.Pdf.Forms;
 
 class Program
 {
@@ -22,26 +20,25 @@ class Program
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        // Load the PDF document
+        // Load the PDF document (no need for the Form facade to read field rectangles)
         Document doc = new Document(pdfPath);
 
-        // Prepare a dictionary to hold field name -> rectangle coordinates
-        var fieldRectangles = new Dictionary<string, object>();
+        // Prepare a dictionary to hold field name -> rectangle DTO
+        var fieldCoordinates = new Dictionary<string, RectangleDto>();
 
         // Iterate over all form fields in the document
-        foreach (var field in doc.Form?.Fields ?? Enumerable.Empty<Field>())
+        foreach (var field in doc.Form.Fields)
         {
-            // Use the field's Rect property to get its position
-            var rect = field.Rect;
+            // Some fields may not have a rectangle (unlikely for form fields, but guard anyway)
+            if (field?.Rect == null)
+                continue;
 
-            // Use FullName if available, otherwise Name
-            string fieldName = field.FullName ?? field.Name;
-
-            fieldRectangles[fieldName] = new
+            var rect = field.Rect; // Aspose.Pdf.Rectangle
+            fieldCoordinates[field.FullName ?? field.Name] = new RectangleDto
             {
                 LowerLeftX = rect.LLX,
                 LowerLeftY = rect.LLY,
@@ -50,13 +47,20 @@ class Program
             };
         }
 
-        // Serialize the dictionary to JSON with indentation for readability
+        // Serialize the dictionary to formatted JSON
         var jsonOptions = new JsonSerializerOptions { WriteIndented = true };
-        string json = JsonSerializer.Serialize(fieldRectangles, jsonOptions);
-
-        // Write JSON to the output file
+        string json = JsonSerializer.Serialize(fieldCoordinates, jsonOptions);
         File.WriteAllText(jsonPath, json);
 
         Console.WriteLine($"Field coordinates exported to '{jsonPath}'.");
+    }
+
+    // DTO representing rectangle coordinates for JSON output
+    private class RectangleDto
+    {
+        public double LowerLeftX { get; set; }
+        public double LowerLeftY { get; set; }
+        public double UpperRightX { get; set; }
+        public double UpperRightY { get; set; }
     }
 }

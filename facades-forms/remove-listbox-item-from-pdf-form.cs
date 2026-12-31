@@ -1,9 +1,9 @@
-// Remove ListBox Item from PDF Form
+// Delete List Item from PDF ListBox using FormEditor
 //
-// Shows how to open a PDF form with Aspose.Pdf.Facades.FormEditor, delete a specific list item from
-// a ListBox field, and save the updated document.
+// Shows how to load a PDF, remove a specific list item from a ListBox form field, and save the
+// updated document using Aspose.Pdf.Facades.FormEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,26 +22,26 @@ class Program
             return;
         }
 
+        // FormEditor does not implement IDisposable in older versions, so we use a plain instance.
+        FormEditor editor = new FormEditor();
         try
         {
-            // Use FormEditor to modify the PDF
-            using (FormEditor editor = new FormEditor())
-            {
-                // Bind the source PDF
-                editor.BindPdf(inputPath);
+            // Load the PDF document.
+            editor.BindPdf(inputPath);
 
-                // Remove the list item "Deprecated" from the ListBox named "Options"
-                editor.DelListItem("Options", "Deprecated");
+            // Delete the list item "Deprecated" from the ListBox named "Options".
+            // The correct method name is DelListItem (not DeleteListItem).
+            editor.DelListItem("Options", "Deprecated");
 
-                // Save the cleaned PDF
-                editor.Save(outputPath);
-            }
-
-            Console.WriteLine($"Cleaned PDF saved to '{outputPath}'.");
+            // Save the modified PDF.
+            editor.Save(outputPath);
         }
-        catch (Exception ex)
+        finally
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            // Ensure resources are released.
+            editor.Close();
         }
+
+        Console.WriteLine($"Saved cleaned PDF to '{outputPath}'.");
     }
 }

@@ -1,9 +1,9 @@
-// Add ListBox Form Field to PDF Using FormEditor
+// Add ListBox Field to PDF Form
 //
-// Shows how to load an existing PDF, create a ListBox form field on a specific page with predefined
-// items using FormEditor, and save the modified document.
+// Shows how to load an existing PDF with FormEditor, insert a ListBox form field on page two, and
+// save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,30 +23,25 @@ class Program
             return;
         }
 
-        // Load the PDF and edit its form fields using FormEditor
+        // Load the PDF with FormEditor.
         using (FormEditor editor = new FormEditor())
         {
             editor.BindPdf(inputPath);
 
-            // Define the rectangle for the ListBox on page 2 (llx, lly, urx, ury)
-            float llx = 100f;
-            float lly = 500f;
-            float urx = 200f;
-            float ury = 550f;
+            // Rectangle where the ListBox will be placed on page 2.
+            // Coordinates are in points: lower‑left X, lower‑left Y, upper‑right X, upper‑right Y.
+            float llx = 100f, lly = 500f, urx = 250f, ury = 550f;
 
-            // Items to display in the ListBox – set before adding the field
-            editor.Items = new[] { "HR", "Finance", "IT", "Marketing" };
+            // Items to display in the ListBox.
+            string[] departments = { "HR", "Finance", "IT", "Marketing", "Sales" };
 
-            // Add a ListBox field named "Departments" on page 2
+            // For ListBox (and ComboBox) the Items collection must be set before adding the field.
+            editor.Items = departments;
+
+            // Add a ListBox field named "Departments" on page 2.
             editor.AddField(FieldType.ListBox, "Departments", 2, llx, lly, urx, ury);
 
-            // If you prefer adding items after the field is created, use AddListItem:
-            // editor.AddListItem("Departments", "HR");
-            // editor.AddListItem("Departments", "Finance");
-            // editor.AddListItem("Departments", "IT");
-            // editor.AddListItem("Departments", "Marketing");
-
-            // Save the modified PDF
+            // Save the modified PDF.
             editor.Save(outputPath);
         }
 

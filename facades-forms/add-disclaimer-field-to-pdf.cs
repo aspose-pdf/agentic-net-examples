@@ -1,14 +1,16 @@
-// Add Disclaimer TextBox Field to PDF
+// Add Justified Disclaimer Field to PDF
 //
-// Shows how to load a PDF with Aspose.Pdf, create a TextBoxField at the top of the first page, set
-// justified alignment, add it to the form, and save the updated document.
+// Loads an existing PDF, creates a multiline TextBox form field named "Disclaimer" at the top of
+// the first page, sets its text alignment to justified, and saves the modified document as
+// Disclaimer.pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;
+using Aspose.Pdf.Annotations; // for HorizontalAlignment enum
 
 class Program
 {
@@ -19,32 +21,30 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
         // Load the PDF document
         Document doc = new Document(inputPath);
 
-        // Define a rectangle at the top of the first page (A4 size assumed)
-        // Coordinates: lower‑left X, lower‑left Y, upper‑right X, upper‑right Y
-        Rectangle rect = new Rectangle(0, 750, 595, 800);
+        // Define the rectangle for the disclaimer field (top of the first page)
+        // Rectangle(llx, lly, urx, ury) – coordinates are in points
+        Rectangle rect = new Rectangle(50, 750, 550, 800);
 
-        // Create a TextBoxField for the disclaimer
-        TextBoxField disclaimer = new TextBoxField(doc.Pages[1], rect)
-        {
-            PartialName = "Disclaimer",
-            Value = string.Empty,
-            // Set justified alignment
-            TextHorizontalAlignment = HorizontalAlignment.Justify
-        };
+        // Create a multiline text box field named "Disclaimer"
+        TextBoxField disclaimerField = new TextBoxField(doc.Pages[1], rect);
+        disclaimerField.PartialName = "Disclaimer";
+        disclaimerField.Multiline = true;
+        // Set full justification using the correct alignment property
+        disclaimerField.TextHorizontalAlignment = HorizontalAlignment.Justify;
 
-        // Add the field to the PDF form (page numbers are 1‑based)
-        doc.Form.Add(disclaimer, 1);
+        // Add the field to the document's form on page 1 (page numbers are 1‑based)
+        doc.Form.Add(disclaimerField, 1);
 
         // Save the modified PDF
         doc.Save(outputPath);
 
-        Console.WriteLine($"Disclaimer field added and saved to '{outputPath}'.");
+        Console.WriteLine($"Disclaimer PDF saved to '{outputPath}'.");
     }
 }

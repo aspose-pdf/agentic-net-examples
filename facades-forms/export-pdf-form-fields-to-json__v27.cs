@@ -1,9 +1,9 @@
-// Export PDF Form Fields to JSON
+// Export PDF Form Fields to JSON using Aspose.Pdf.Facades.Form
 //
-// Shows how to bind a PDF containing form fields and export all field values to a JSON file using
-// Aspose.Pdf.Facades.Form's ExportJson method.
+// Demonstrates how to bind a PDF containing form fields and export all field values to a JSON file
+// using the Form facade's ExportJson method.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,29 +13,32 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath  = "JsonInput.pdf";
-        const string jsonPath = "FieldsOutput.json";
+        const string inputPdf = "JsonInput.pdf";
+        const string outputJson = "FieldsOutput.json";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
-        // Form implements IDisposable; using ensures proper closure
+        // Form implements IDisposable, so wrap it in a using block for deterministic cleanup.
         using (Form form = new Form())
         {
-            // Load the PDF document containing form fields
-            form.BindPdf(pdfPath);
+            // Bind the PDF document that contains form fields.
+            form.BindPdf(inputPdf);
 
-            // Export all form field values to a JSON file using the Stream overload
-            using (FileStream jsonStream = File.Create(jsonPath))
+            // Export all form field values to a JSON file using the Stream overload.
+            using (FileStream jsonStream = new FileStream(outputJson, FileMode.Create, FileAccess.Write))
             {
-                // The second parameter (true) formats the JSON with indentation – optional
+                // The second argument controls indentation (true = indented output).
                 form.ExportJson(jsonStream, true);
             }
+
+            // Explicit close is optional because the using statement will dispose the object.
+            form.Close();
         }
 
-        Console.WriteLine($"Form fields exported to '{jsonPath}'.");
+        Console.WriteLine($"Form fields exported to '{outputJson}'.");
     }
 }

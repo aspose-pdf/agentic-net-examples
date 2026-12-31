@@ -1,9 +1,9 @@
-// Add ListBox Field to PDF Using FormEditor
+// Add ListBox Field to PDF Form
 //
-// Shows how to open an existing PDF, add a ListBox form field on page three, and save the modified
-// document using Aspose.Pdf Facades.
+// Shows how to use Aspose.Pdf.Facades.FormEditor to insert a ListBox form field on a specific page
+// of an existing PDF and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,36 +23,27 @@ class Program
             return;
         }
 
-        // Instantiate the FormEditor facade
-        using (FormEditor formEditor = new FormEditor())
+        // Items to display in the ListBox
+        string[] categories = new[] { "Category A", "Category B", "Category C" };
+
+        // Position of the ListBox on page 3 (coordinates in points)
+        Rectangle rect = new Rectangle(100, 500, 250, 550);
+
+        // FormEditor works with PDF files directly
+        using (FormEditor editor = new FormEditor())
         {
-            // Bind the existing PDF document
-            formEditor.BindPdf(inputPath);
+            editor.BindPdf(inputPath);
 
-            // Define the rectangle where the ListBox will appear (llx, lly, urx, ury)
-            // Page coordinates are measured from the bottom‑left corner.
-            Rectangle listBoxRect = new Rectangle(100, 500, 250, 550);
+            // Items must be assigned before adding a ListBox/ComboBox/Radio field
+            editor.Items = categories;
 
-            // Items to display in the ListBox
-            string[] items = new[] { "Category A", "Category B", "Category C" };
+            // Add a ListBox field named "Categories" on page 3
+            editor.AddField(FieldType.ListBox, "Categories", 3,
+                (float)rect.LLX, (float)rect.LLY, (float)rect.URX, (float)rect.URY);
 
-            // Set the items collection before adding a ListBox/ComboBox/Radio field
-            formEditor.Items = items;
-
-            // Add the ListBox field named "Categories" on page 3 (pages are 1‑based)
-            formEditor.AddField(
-                FieldType.ListBox,
-                "Categories",
-                3,
-                (float)listBoxRect.LLX,
-                (float)listBoxRect.LLY,
-                (float)listBoxRect.URX,
-                (float)listBoxRect.URY);
-
-            // Save the modified PDF
-            formEditor.Save(outputPath);
+            editor.Save(outputPath);
         }
 
-        Console.WriteLine($"ListBox added and saved to '{outputPath}'.");
+        Console.WriteLine($"ListBox field added and saved to '{outputPath}'.");
     }
 }

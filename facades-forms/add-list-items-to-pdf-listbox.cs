@@ -1,9 +1,9 @@
-// Add List Items to PDF ListBox using FormEditor
+// Add List Items to a PDF ListBox using FormEditor
 //
-// Shows how to open an existing PDF form, bind it to a FormEditor, add multiple items to a ListBox
-// field named "Quality", and save the modified PDF.
+// Shows how to load a PDF form, add multiple options to an existing ListBox field named "Quality",
+// and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,30 +23,24 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF and create a FormEditor to manipulate form fields
+        using (FormEditor formEditor = new FormEditor())
         {
-            using (Document doc = new Document(inputPath))
-            using (FormEditor editor = new FormEditor())
+            formEditor.BindPdf(inputPath);
+
+            // Items to add to the ListBox named "Quality"
+            string[] items = { "Good", "Average", "Poor" };
+
+            foreach (string item in items)
             {
-                // Bind the existing PDF document to the FormEditor facade
-                editor.BindPdf(doc);
-
-                // Add the desired items to the existing ListBox named "Quality"
-                string[] items = { "Good", "Average", "Poor" };
-                foreach (var item in items)
-                {
-                    editor.AddListItem("Quality", item);
-                }
-
-                // Persist the changes to a new file
-                editor.Save(outputPath);
+                // Use AddListItem (the correct FormEditor method) to add options to an existing ListBox
+                formEditor.AddListItem("Quality", item);
             }
 
-            Console.WriteLine($"Saved modified PDF to '{outputPath}'.");
+            // Save the updated PDF
+            formEditor.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Modified PDF saved as '{outputPath}'.");
     }
 }

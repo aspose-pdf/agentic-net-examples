@@ -1,9 +1,9 @@
 // Add List Item to PDF Form ListBox
 //
-// Shows how to open an existing PDF, bind a FormEditor, add a new list item to a ListBox form
-// field, and save the updated PDF.
+// Demonstrates loading a PDF, binding a FormEditor, adding a new option to a ListBox form field,
+// and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,7 +13,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "feedback.pdf";
+        const string inputPath = "feedback.pdf";
         const string outputPath = "updated.pdf";
 
         if (!File.Exists(inputPath))
@@ -22,19 +22,17 @@ class Program
             return;
         }
 
-        // FormEditor implements IDisposable, so wrap it in a using block.
-        using (FormEditor formEditor = new FormEditor())
-        {
-            // Bind the existing PDF document.
-            formEditor.BindPdf(inputPath);
+        // Create a FormEditor, bind the source PDF and add the new list item.
+        FormEditor editor = new FormEditor();
+        editor.BindPdf(inputPath);
 
-            // Add a new list item "Excellent" to the ListBox field named "Rating".
-            // The correct method on FormEditor is AddListItem (not AddListBoxItem).
-            formEditor.AddListItem("Rating", "Excellent");
+        // Add the "Excellent" option to the ListBox field named "Rating".
+        // FormEditor works with the facade API – use AddListItem instead of trying to
+        // retrieve a ListBoxField object.
+        editor.AddListItem("Rating", "Excellent");
 
-            // Save the modified PDF.
-            formEditor.Save(outputPath);
-        }
+        // Save the modified PDF.
+        editor.Save(outputPath);
 
         Console.WriteLine($"Updated PDF saved to '{outputPath}'.");
     }

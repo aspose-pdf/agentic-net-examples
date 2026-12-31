@@ -1,14 +1,14 @@
-// Add ListBox Form Field to PDF
+// Add ListBox Form Field to PDF Page
 //
-// Demonstrates how to bind a PDF with FormEditor, add a ListBox form field on a specific page,
-// populate it with items, and save the modified document.
+// Demonstrates loading an existing PDF, creating a ListBox form field on page 2, populating it with
+// country options, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf.Forms;
 
 class Program
 {
@@ -23,25 +23,35 @@ class Program
             return;
         }
 
-        // Bind the PDF to FormEditor and add a ListBox field
-        using (FormEditor formEditor = new FormEditor())
+        // Load the existing PDF document
+        Document doc = new Document(inputPath);
+
+        // Define the rectangle for the ListBox on page 2 (llx, lly, urx, ury)
+        // Aspose.Pdf.Rectangle expects coordinates: lower‑left X, lower‑left Y, upper‑right X, upper‑right Y
+        Rectangle rect = new Rectangle(50, 400, 150, 450);
+
+        // Create the ListBox field on page 2
+        ListBoxField listBox = new ListBoxField(doc.Pages[2], rect)
         {
-            formEditor.BindPdf(inputPath);
+            PartialName = "CountryList"
+        };
 
-            // Add ListBox named "CountryList" on page 2 with rectangle (50,400)-(150,450)
-            formEditor.AddField(FieldType.ListBox, "CountryList", 2, 50, 400, 150, 450);
-
-            // Populate the ListBox with items
-            string[] countries = { "USA", "Canada", "Mexico", "UK", "Germany" };
-            foreach (var c in countries)
-            {
-                formEditor.AddListItem("CountryList", c);
-            }
-
-            // Save the modified PDF
-            formEditor.Save(outputPath);
+        // Populate the ListBox items using AddOption (export value = display name)
+        string[] countries = { "USA", "Canada", "Mexico", "Germany", "France" };
+        foreach (string c in countries)
+        {
+            listBox.AddOption(c);
         }
 
-        Console.WriteLine($"Saved output to '{outputPath}'.");
+        // Select the first item by default – indices are 1‑based
+        listBox.SelectedItems = new int[] { 1 };
+
+        // Add the field to the document's form on page 2 (page numbers are 1‑based)
+        doc.Form.Add(listBox, 2);
+
+        // Save the modified PDF
+        doc.Save(outputPath);
+
+        Console.WriteLine($"ListBox added and saved to '{outputPath}'.");
     }
 }

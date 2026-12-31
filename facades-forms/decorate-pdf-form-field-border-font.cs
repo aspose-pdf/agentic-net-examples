@@ -1,12 +1,13 @@
-// Add Blue Border and Font Size to PDF Form Field
+// Decorate PDF Form Field with Border and Font Size
 //
-// Demonstrates binding a PDF with FormEditor, applying a blue border and setting the font size of
-// an existing form field named CustomerName, and saving the modified document.
+// Shows how to bind a PDF, set a blue border and a 12‑point font for a specific form field, and
+// save the modified document using Aspose.Pdf.Facades.FormEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
@@ -20,40 +21,27 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        try
+        // FormEditor implements IDisposable, so wrap it in a using block.
+        using (FormEditor editor = new FormEditor())
         {
-            // FormEditor does not implement IDisposable, so we instantiate it directly.
-            FormEditor editor = new FormEditor();
-
-            // Bind the source PDF.
+            // Bind the source PDF document.
             editor.BindPdf(inputPath);
 
-            // Configure the facade that will be applied to the field.
-            editor.Facade = new FormFieldFacade
-            {
-                // FormFieldFacade.BorderColor expects System.Drawing.Color, not Aspose.Pdf.Color.
-                BorderColor = System.Drawing.Color.Blue,
-                FontSize    = 12F
-            };
+            // Configure the appearance facade – colors are System.Drawing.Color.
+            editor.Facade.BorderColor = System.Drawing.Color.Blue; // blue border (fully qualified)
+            editor.Facade.FontSize = 12F;                           // font size 12
 
-            // Apply the decoration to the existing field.
+            // Apply the facade settings to the specific field.
             editor.DecorateField(fieldName);
 
             // Save the modified PDF.
             editor.Save(outputPath);
-
-            // Release resources.
-            editor.Close();
-
-            Console.WriteLine($"PDF saved as '{outputPath}'.");
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Decorated PDF saved to '{outputPath}'.");
     }
 }

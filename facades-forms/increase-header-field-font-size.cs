@@ -1,14 +1,15 @@
-// Increase Header Field Font Size and Decorate PDF Form
+// Increase Header Font Size and Decorate PDF Form Field
 //
-// Shows how to bind a PDF with FormEditor, configure a facade to enlarge and style the Header form
-// field, apply the decoration, and save the modified document.
+// Demonstrates how to bind a PDF, enlarge the font of a specific form field, apply border and
+// background styling, and save the result using Aspose.Pdf facades.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing; // System.Drawing.Color, System.Drawing.FontStyle
-using Aspose.Pdf.Facades; // FormEditor, FormFieldFacade, FontStyle
+using System.Drawing;
+using Aspose.Pdf;
+using Aspose.Pdf.Facades;
 
 class Program
 {
@@ -16,42 +17,63 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "HeaderLarge.pdf";
-        const string fieldName = "Header"; // name of the form field to modify
+        const string fieldName = "Header";
+        const string tempPath = "temp_header.pdf";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        try
+        // -------------------------------------------------------------------
+        // 1. Change the font size of the field using the Form facade (reading API).
+        // -------------------------------------------------------------------
+        using (Form form = new Form())
         {
-            // Bind the PDF with FormEditor.
-            using (FormEditor editor = new FormEditor())
+            form.BindPdf(inputPath);
+            // Get a facade for the specific field.
+            FormFieldFacade facade = form.GetFieldFacade(fieldName);
+            if (facade == null)
             {
-                editor.BindPdf(inputPath);
-
-                // Configure appearance via the Facade (not the field itself).
-                editor.Facade.FontSize = 20F; // increase font size
-                editor.Facade.Font = Aspose.Pdf.Facades.FontStyle.TimesBold; // make text bold
-                editor.Facade.TextColor = System.Drawing.Color.Black;
-                editor.Facade.BorderColor = System.Drawing.Color.Black;
-                editor.Facade.BorderWidth = FormFieldFacade.BorderWidthThin; // float constant
-                editor.Facade.BorderStyle = FormFieldFacade.BorderStyleSolid; // int constant
-                editor.Facade.BackgroundColor = System.Drawing.Color.LightGray;
-
-                // Apply the configured facade to the specific field.
-                editor.DecorateField(fieldName);
-
-                // Save the modified PDF.
-                editor.Save(outputPath);
+                Console.Error.WriteLine($"Field '{fieldName}' not found.");
+                return;
             }
 
-            Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
+            // Increase the font size.
+            facade.FontSize = 24; // points
+
+            // Save to a temporary file – the Form facade does not expose a direct
+            // method to update a single field, so we persist the whole document.
+            form.Save(tempPath);
         }
-        catch (Exception ex)
+
+        // -------------------------------------------------------------------
+        // 2. Decorate the field (border & background) using FormEditor.
+        // -------------------------------------------------------------------
+        using (FormEditor editor = new FormEditor())
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            editor.BindPdf(tempPath);
+
+            // Configure appearance that will be applied to the existing field.
+            editor.Facade = new FormFieldFacade
+            {
+                BorderColor = System.Drawing.Color.Blue,
+                BackgroundColor = System.Drawing.Color.LightGray,
+                BorderWidth = 2f,
+                BorderStyle = FormFieldFacade.BorderStyleSolid
+            };
+
+            // Apply the appearance to the field.
+            editor.DecorateField(fieldName);
+
+            // Save the final result.
+            editor.Save(outputPath);
         }
+
+        // Clean up the temporary file.
+        try { File.Delete(tempPath); } catch { /* ignore */ }
+
+        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
     }
 }

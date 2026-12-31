@@ -1,9 +1,9 @@
-// Copy 'Comments' Field to Page 5
+// Copy Outer Form Field to Specific Page
 //
-// Shows how to bind a PDF with FormEditor, copy an outer form field from a template PDF onto a
-// specific page, and save the modified document.
+// Shows how to bind a PDF with FormEditor, copy an outer form field from a template PDF to a chosen
+// page, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,13 +14,10 @@ class Program
 {
     static void Main()
     {
-        // Paths for the source PDF, the template PDF containing the field,
-        // and the output PDF that will contain the copied field.
         const string sourcePath   = "source.pdf";
         const string templatePath = "template.pdf";
         const string outputPath   = "comments.pdf";
 
-        // Verify that the required files exist.
         if (!File.Exists(sourcePath))
         {
             Console.Error.WriteLine($"Source file not found: {sourcePath}");
@@ -32,29 +29,19 @@ class Program
             return;
         }
 
-        try
-        {
-            // Create a FormEditor instance (it does NOT implement IDisposable).
-            FormEditor formEditor = new FormEditor();
+        // FormEditor does not implement IDisposable, so no using block is needed.
+        FormEditor formEditor = new FormEditor();
 
-            // Bind the FormEditor to the source PDF.
-            formEditor.BindPdf(sourcePath);
+        // Bind the source PDF to the editor.
+        formEditor.BindPdf(sourcePath);
 
-            // Copy the outer form field named "Comments" from the template PDF
-            // onto page 5 of the bound document.
-            // The correct FormEditor method is CopyOuterField, not CopyFields.
-            formEditor.CopyOuterField(templatePath, "Comments", 5);
+        // Copy the outer field named "Comments" from the template PDF to page 5 of the bound document.
+        // Use CopyOuterField – the correct FormEditor method for copying an outer (top‑level) field.
+        formEditor.CopyOuterField(templatePath, "Comments", 5);
 
-            // Save the modified document.
-            formEditor.Save(outputPath);
-            // Optionally close the editor (not strictly required for saving).
-            formEditor.Close();
+        // Save the modified PDF.
+        formEditor.Save(outputPath);
 
-            Console.WriteLine($"Field \"Comments\" copied to page 5 and saved as '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Field copied and saved to '{outputPath}'.");
     }
 }

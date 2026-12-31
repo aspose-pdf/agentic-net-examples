@@ -1,9 +1,9 @@
-// Set Maximum Character Limit for PDF Textbox Field
+// Set Text Box Character Limit in PDF Form
 //
-// Demonstrates loading a PDF with Aspose.Pdf.Facades.FormEditor, setting a maximum character limit
-// on a textbox form field, and saving the updated document.
+// Demonstrates how to load a PDF, set a maximum character limit for a text box form field using
+// FormEditor.SetFieldLimit, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,10 +13,10 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "output.pdf";
-        const string fieldName  = "textbox1";
-        const int    maxChars   = 15;
+        const string fieldName = "textbox1";
+        const int maxChars = 15;
 
         if (!File.Exists(inputPath))
         {
@@ -24,26 +24,18 @@ class Program
             return;
         }
 
-        try
-        {
-            // FormEditor implements IDisposable, so wrap it in a using block
-            using (FormEditor editor = new FormEditor())
-            {
-                // Load the PDF document
-                editor.BindPdf(inputPath);
+        // FormEditor operates directly on PDF files.
+        FormEditor formEditor = new FormEditor();
 
-                // Set the maximum character limit for the specified textbox field
-                editor.SetFieldLimit(fieldName, maxChars);
+        // Load the PDF.
+        formEditor.BindPdf(inputPath);
 
-                // Save the modified PDF
-                editor.Save(outputPath);
-            }
+        // Set the maximum character limit for the text box field.
+        formEditor.SetFieldLimit(fieldName, maxChars);
 
-            Console.WriteLine($"PDF saved with field limit to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        // Save the updated PDF.
+        formEditor.Save(outputPath);
+
+        Console.WriteLine($"PDF saved with field limit to '{outputPath}'.");
     }
 }

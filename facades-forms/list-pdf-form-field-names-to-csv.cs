@@ -1,9 +1,9 @@
 // List PDF Form Field Names and Export to CSV
 //
-// Demonstrates how to bind a PDF to Aspose.Pdf.Facades.Form, retrieve all form field names, and
-// save them into a CSV file.
+// Demonstrates how to bind a PDF to the Aspose.Pdf.Facades.Form facade, retrieve all form field
+// names, and write them to a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,39 +14,39 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputCsvPath = "fieldslist.csv";
+        const string inputPdf = "input.pdf";
+        const string outputCsv = "fieldslist.csv";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
-        // Load the PDF document first, then bind it to the Form facade.
-        // The Form facade provides the FieldNames property to enumerate form fields.
-        using (Document doc = new Document(inputPdfPath))
-        using (Form pdfForm = new Form(doc))
+        try
         {
-            // Retrieve all field names from the form.
-            // FieldNames returns a string[] containing the names of the form fields.
-            string[] fieldNames = pdfForm.FieldNames ?? Array.Empty<string>();
-
-            // Write the field names to a CSV file (one name per line).
-            using (StreamWriter writer = new StreamWriter(outputCsvPath, false))
+            // Load the PDF document and bind it to the Form facade
+            using (Document doc = new Document(inputPdf))
+            using (Form form = new Form(doc))
             {
-                // Optional header row.
-                writer.WriteLine("FieldName");
+                // Retrieve all form field names via the Form facade
+                var fieldNames = form.FieldNames; // IEnumerable<string>
 
-                foreach (string name in fieldNames)
+                // Write the field names to a CSV file
+                using (StreamWriter writer = new StreamWriter(outputCsv))
                 {
-                    // Escape double quotes if they appear in the field name.
-                    string escaped = name.Replace("\"", "\"\"");
-                    writer.WriteLine($"\"{escaped}\"");
+                    foreach (var name in fieldNames)
+                    {
+                        writer.WriteLine(name);
+                    }
                 }
             }
 
-            Console.WriteLine($"Field list saved to '{outputCsvPath}'.");
+            Console.WriteLine($"Field names saved to '{outputCsv}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

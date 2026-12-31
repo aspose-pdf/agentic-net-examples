@@ -1,9 +1,9 @@
-// Add ListBox Form Field to PDF
+// Add ListBox Field to Existing PDF
 //
-// Shows how to open an existing PDF, insert a ListBox form field on page 1, populate it with
-// options, and save the modified document.
+// Shows how to open an existing PDF, insert a ListBox form field on page one, and save the modified
+// document using Aspose.Pdf.Facades.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,39 +23,27 @@ class Program
             return;
         }
 
-        try
+        // Rectangle coordinates for the ListBox (llx, lly, urx, ury)
+        float llx = 100f, lly = 500f, urx = 250f, ury = 600f;
+
+        // Items to display in the ListBox
+        string[] items = { "Option A", "Option B", "Option C" };
+
+        using (FormEditor editor = new FormEditor())
         {
-            // FormEditor implements IDisposable, so wrap it in a using block.
-            using (FormEditor editor = new FormEditor())
-            {
-                // Bind the existing PDF document.
-                editor.BindPdf(inputPath);
+            // Bind the existing PDF document
+            editor.BindPdf(inputPath);
 
-                // Define the rectangle where the ListBox will appear (llx, lly, urx, ury).
-                float llx = 100f;
-                float lly = 500f;
-                float urx = 200f;
-                float ury = 550f;
+            // Provide the items that will be used for ListBox (or ComboBox) fields
+            editor.Items = items;
 
-                // Add a ListBox field named "Choices" on page 1.
-                editor.AddField(FieldType.ListBox, "Choices", 1, llx, lly, urx, ury);
+            // Add a ListBox field named "Choices" on page 1
+            editor.AddField(FieldType.ListBox, "Choices", 1, llx, lly, urx, ury);
 
-                // Populate the ListBox with items.
-                string[] items = { "Option 1", "Option 2", "Option 3" };
-                foreach (var item in items)
-                {
-                    editor.AddListItem("Choices", item);
-                }
-
-                // Save the modified PDF.
-                editor.Save(outputPath);
-            }
-
-            Console.WriteLine($"ListBox field added and saved to '{outputPath}'.");
+            // Save the modified PDF
+            editor.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"ListBox field added and saved to '{outputPath}'.");
     }
 }

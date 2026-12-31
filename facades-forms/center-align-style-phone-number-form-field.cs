@@ -1,10 +1,9 @@
-// Center Align and Style PhoneNumber Form Field in PDF
+// Center Align and Style PDF Form Field
 //
-// The example loads a PDF, binds a FormEditor facade, sets the facade to center alignment with a
-// gray background and light gray border, decorates the "PhoneNumber" field, and saves the modified
-// document.
+// Shows how to load a PDF, configure the FormFieldFacade to center‑align a field, apply border and
+// background colors, decorate the "PhoneNumber" form field, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -21,25 +20,39 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Create a FormEditor facade to work with form fields
-        FormEditor editor = new FormEditor();
-        editor.BindPdf(inputPath);
+        try
+        {
+            // FormEditor implements IDisposable – use a using block.
+            using (FormEditor editor = new FormEditor())
+            {
+                // Bind the source PDF.
+                editor.BindPdf(inputPath);
 
-        // Configure the appearance on the editor's Facade (not on the field itself)
-        editor.Facade.Alignment = FormFieldFacade.AlignCenter; // int constant, not enum
-        editor.Facade.BorderColor = System.Drawing.Color.LightGray; // fully qualified to avoid ambiguity
-        // Approximate 0.9 (90%) gray background using System.Drawing.Color
-        editor.Facade.BackgroundColor = System.Drawing.Color.FromArgb(230, 230, 230);
+                // Configure appearance on the editor's Facade.
+                // Use fully‑qualified System.Drawing.Color to avoid the ambiguous Color between
+                // System.Drawing and Aspose.Pdf namespaces.
+                editor.Facade.BorderColor = System.Drawing.Color.LightGray;
+                editor.Facade.BackgroundColor = System.Drawing.Color.FromArgb(230, 230, 230);
+                editor.Facade.FontSize = 12F;
+                // Alignment is an int constant, not an enum.
+                editor.Facade.Alignment = FormFieldFacade.AlignCenter;
 
-        // Apply the configured appearance to the specific field "PhoneNumber"
-        editor.DecorateField("PhoneNumber");
+                // Apply the configured appearance to the specific field.
+                editor.DecorateField("PhoneNumber");
 
-        // Save the modified PDF
-        editor.Save(outputPath);
-        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
+                // Save the modified PDF.
+                editor.Save(outputPath);
+            }
+
+            Console.WriteLine($"Successfully saved: {outputPath}");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

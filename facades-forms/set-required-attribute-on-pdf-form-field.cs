@@ -1,19 +1,20 @@
-// Set Required Attribute on PDF Form Field
+// Set Email Field as Required in PDF Form
 //
-// Demonstrates how to bind a PDF with FormEditor, set the Required flag on a form field, and save
-// the updated document.
+// Loads a PDF form, marks the "Email" field as required using the FormEditor facade, and saves the
+// updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;
+using Aspose.Pdf.Annotations; // for PropertyFlag
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "survey_form.pdf";
+        const string inputPath  = "survey_form.pdf";
         const string outputPath = "required_email.pdf";
 
         if (!File.Exists(inputPath))
@@ -22,16 +23,19 @@ class Program
             return;
         }
 
-        // FormEditor is a facade for editing form structure; it does not implement IDisposable.
-        var formEditor = new FormEditor();
-        formEditor.BindPdf(inputPath);
+        // Initialize the FormEditor facade
+        using (FormEditor formEditor = new FormEditor())
+        {
+            // Load the PDF into the editor
+            formEditor.BindPdf(inputPath);
 
-        // Set the Required attribute on the field named "Email".
-        // The correct API member is SetFieldAttribute, not SetFieldProperty.
-        formEditor.SetFieldAttribute("Email", PropertyFlag.Required);
+            // Mark the "Email" field as required using SetFieldAttribute
+            formEditor.SetFieldAttribute("Email", PropertyFlag.Required);
 
-        // Save the modified PDF.
-        formEditor.Save(outputPath);
-        Console.WriteLine($"Saved PDF with required Email field to '{outputPath}'.");
+            // Save the updated PDF
+            formEditor.Save(outputPath);
+        }
+
+        Console.WriteLine($"PDF saved with required Email field: {outputPath}");
     }
 }

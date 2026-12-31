@@ -1,14 +1,16 @@
-// Apply Font Size and Styling to All PDF Text Fields
+// Decorate PDF Text Fields with Font Size Using FormEditor
 //
-// The example loads a PDF, uses the FormEditor facade to set font size, border, and background for
-// text fields, decorates every text field, and saves the result.
+// Loads a PDF, binds a FormEditor, sets the FormFieldFacade font size to 14 points (and other
+// appearance options), decorates all text box fields, and saves the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
+using System.Drawing;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
+using Aspose.Pdf.Forms;
 
 class Program
 {
@@ -23,26 +25,36 @@ class Program
             return;
         }
 
-        // FormEditor implements IDisposable – use a using block
+        // Load the document to enumerate its form fields.
+        Document doc = new Document(inputPath);
+
+        // Create FormEditor, bind the PDF and decorate text fields.
         using (FormEditor editor = new FormEditor())
         {
-            // Bind the source PDF
             editor.BindPdf(inputPath);
 
-            // Configure the appearance that will be applied to the fields via the Facade
-            editor.Facade.FontSize = 14F;
-            editor.Facade.BorderColor = System.Drawing.Color.Black;          // fully qualified System.Drawing.Color
-            editor.Facade.BackgroundColor = System.Drawing.Color.LightGray; // fully qualified System.Drawing.Color
-            editor.Facade.BorderWidth = FormFieldFacade.BorderWidthThin; // float constant
-            editor.Facade.BorderStyle = FormFieldFacade.BorderStyleSolid; // int constant
+            // Configure the appearance that will be applied to each text field.
+            editor.Facade.FontSize = 14f;                     // 14 points
+            editor.Facade.BorderColor = System.Drawing.Color.Black;   // fully qualified to avoid ambiguity
+            editor.Facade.BackgroundColor = System.Drawing.Color.LightGray; // fully qualified
+            editor.Facade.BorderWidth = FormFieldFacade.BorderWidthThin; // optional
+            editor.Facade.BorderStyle = FormFieldFacade.BorderStyleSolid; // optional
 
-            // Apply the configured appearance to every text field in the document
-            editor.DecorateField(Aspose.Pdf.Facades.FieldType.Text);
+            // Iterate over all form fields in the document.
+            foreach (var field in doc.Form.Fields)
+            {
+                // Target only text box fields.
+                if (field is TextBoxField)
+                {
+                    // Apply the previously configured facade to this field.
+                    editor.DecorateField(field.PartialName);
+                }
+            }
 
-            // Save the modified PDF
+            // Save the updated PDF.
             editor.Save(outputPath);
         }
 
-        Console.WriteLine($"Decorated PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Saved decorated PDF to '{outputPath}'.");
     }
 }

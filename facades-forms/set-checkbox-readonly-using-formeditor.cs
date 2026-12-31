@@ -1,13 +1,15 @@
 // Set Checkbox to Read‑Only Using FormEditor
 //
-// Shows how to load a PDF, set a checkbox form field to read‑only using the PropertyFlag enum with
-// FormEditor, and save the modified document.
+// Demonstrates loading a PDF, binding it to FormEditor, setting a checkbox field to read‑only via
+// PropertyFlag, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
+using Aspose.Pdf.Annotations; // for PropertyFlag
 
 class Program
 {
@@ -23,21 +25,20 @@ class Program
             return;
         }
 
-        // FormEditor is a Facades class that works with form fields.
-        // It implements IDisposable, so wrap it in a using block.
+        // FormEditor implements IDisposable, so wrap it in a using block.
         using (FormEditor formEditor = new FormEditor())
         {
-            // Load the PDF into the editor.
+            // Load the PDF document into the FormEditor.
             formEditor.BindPdf(inputPath);
 
-            // Set the ReadOnly attribute on the specified checkbox.
-            // The correct method is SetFieldAttribute with the PropertyFlag enum.
+            // Set the ReadOnly attribute on the specified checkbox field.
+            // The correct API member is SetFieldAttribute, not SetFieldProperty.
             formEditor.SetFieldAttribute(checkBoxName, PropertyFlag.ReadOnly);
 
             // Save the modified PDF.
             formEditor.Save(outputPath);
         }
 
-        Console.WriteLine($"Checkbox '{checkBoxName}' set to read‑only. Output saved to '{outputPath}'.");
+        Console.WriteLine($"Checkbox set to read‑only and saved as '{outputPath}'.");
     }
 }

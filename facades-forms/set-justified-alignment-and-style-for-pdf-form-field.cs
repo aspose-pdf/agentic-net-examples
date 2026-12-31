@@ -1,9 +1,9 @@
-// Set Justified Alignment and Style for a PDF Form Field
+// Set Justified Alignment and Decorate a PDF Form Field
 //
-// Demonstrates how to open a PDF with FormEditor, set a form field's text alignment to justified,
-// apply a border and background style, and save the modified document.
+// Shows how to open a PDF with FormEditor, set the Remarks field to justified alignment, apply
+// border and background styling, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -25,31 +25,31 @@ class Program
             return;
         }
 
-        // FormEditor implements IDisposable – use a using block.
-        using (FormEditor editor = new FormEditor())
+        try
         {
-            // Load the PDF document.
-            editor.BindPdf(inputPath);
-
-            // Set the text alignment of the field to justified.
-            // FormEditor.SetFieldAlignment expects an int; cast from HorizontalAlignment.
-            editor.SetFieldAlignment(fieldName, (int)HorizontalAlignment.Justify);
-
-            // Decorate the field: thin gray border and light‑yellow background.
-            // Fully qualify System.Drawing.Color to avoid ambiguity with Aspose.Pdf.Color.
-            editor.Facade = new FormFieldFacade
+            using (FormEditor editor = new FormEditor())
             {
-                BorderColor = System.Drawing.Color.LightGray,
-                BorderWidth = 0.5f,
-                BackgroundColor = System.Drawing.Color.FromArgb(255, 255, 230) // light yellow
-            };
-            // Apply the facade to the existing field.
-            editor.DecorateField(fieldName);
+                // Load the PDF
+                editor.BindPdf(inputPath);
 
-            // Save the modified PDF.
-            editor.Save(outputPath);
+                // Set justified alignment for the field (int cast required)
+                editor.SetFieldAlignment(fieldName, (int)Aspose.Pdf.HorizontalAlignment.Justify);
+
+                // Configure visual decoration via the Facade (System.Drawing.Color required)
+                editor.Facade.BorderColor = System.Drawing.Color.Black;
+                editor.Facade.BackgroundColor = System.Drawing.Color.LightGray;
+                editor.Facade.BorderWidth = FormFieldFacade.BorderWidthThin; // 1.0f equivalent
+
+                // Apply the decoration to the specific field
+                editor.DecorateField(fieldName);
+
+                // Save the updated PDF
+                editor.Save(outputPath);
+            }
         }
-
-        Console.WriteLine($"Saved justified form field to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

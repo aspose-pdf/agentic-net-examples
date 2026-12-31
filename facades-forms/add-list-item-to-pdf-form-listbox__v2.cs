@@ -1,9 +1,9 @@
 // Add List Item to PDF Form ListBox
 //
-// Shows how to open a PDF, bind a FormEditor, add a new list item to a ListBox form field, and save
-// the updated document.
+// Shows how to bind a PDF to the FormEditor facade, add a new list item to a ListBox form field,
+// and save the modified PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "survey_results.pdf";
+        const string inputPath  = "survey_results.pdf";
         const string outputPath = "updated_results.pdf";
 
         if (!File.Exists(inputPath))
@@ -23,19 +23,19 @@ class Program
             return;
         }
 
-        // Load the PDF document
-        using (Document pdfDoc = new Document(inputPath))
-        {
-            // Create FormEditor and bind it to the loaded document
-            using (FormEditor formEditor = new FormEditor())
-            {
-                formEditor.BindPdf(pdfDoc);
-                // Add the new list item "Neutral" to the ListBox named "Satisfaction"
-                formEditor.AddListItem("Satisfaction", "Neutral");
-                // Save the updated PDF directly via FormEditor (avoids obsolete Save())
-                formEditor.Save(outputPath);
-            }
-        }
+        // Bind the PDF to the FormEditor facade
+        FormEditor formEditor = new FormEditor();
+        formEditor.BindPdf(inputPath);
+
+        // Add a new list item "Neutral" to the ListBox field named "Satisfaction"
+        formEditor.AddListItem("Satisfaction", "Neutral");
+
+        // Save the modified PDF
+        formEditor.Save(outputPath);
+
+        // Dispose the facade if it implements IDisposable
+        if (formEditor is IDisposable disposable)
+            disposable.Dispose();
 
         Console.WriteLine($"Updated PDF saved to '{outputPath}'.");
     }

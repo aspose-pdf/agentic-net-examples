@@ -1,67 +1,99 @@
-// Export Dropdown List Items from PDF Form to Text File
+// Bind PDF with FormEditor and Export ComboBox Items to Text File
 //
-// Demonstrates how to bind a PDF using Aspose.Pdf Form facade, retrieve the items of a dropdown
-// (combo box) field, and write them to a text file.
+// Demonstrates how to bind a PDF using FormEditor, locate a ComboBox field named "Language", and
+// write its list items to a plain‑text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
+using Aspose.Pdf.Forms;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";          // PDF containing the form
-        const string dropdownFieldName = "Language";      // Name of the dropdown list field
-        const string outputTxtPath = "languages.txt";     // Output text file
+        const string inputPdfPath = "input.pdf";   // source PDF containing the form
+        const string boundPdfPath = "bound.pdf";   // PDF after binding (optional)
+        const string outputTxtPath = "languages.txt"; // file to write the dropdown items
 
+        // ------------------------------------------------------------
+        // Ensure a PDF with a "Language" ComboBox exists (self‑contained example)
+        // ------------------------------------------------------------
         if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
-            return;
-        }
+            // Create a minimal PDF with one page and a ComboBox field named "Language"
+            var placeholder = new Document();
+            var page = placeholder.Pages.Add();
 
-        try
-        {
-            // Form (not FormEditor) is used for reading existing form data.
-            using (var form = new Form())
+            // Define the rectangle where the field will be placed (llx, lly, urx, ury)
+            var rect = new Rectangle(100, 700, 300, 720);
+
+            // Create the ComboBox (dropdown) field – this is the correct class for a dropdown
+            var languageCombo = new ComboBoxField(page, rect)
             {
-                // Bind the PDF document to the Form facade.
-                form.BindPdf(inputPdfPath);
+                PartialName = "Language"
+            };
 
-                // Retrieve the facade for the specified dropdown field.
-                FormFieldFacade fieldFacade = form.GetFieldFacade(dropdownFieldName);
+            // Add some sample options using AddOption (Option has no public ctor)
+            languageCombo.AddOption("English");
+            languageCombo.AddOption("Spanish");
+            languageCombo.AddOption("French");
+            languageCombo.AddOption("German");
 
-                if (fieldFacade == null)
-                {
-                    Console.WriteLine($"Field '{dropdownFieldName}' not found in the PDF.");
-                }
-                else
-                {
-                    // The Items property contains the list of display values for ComboBox/ListBox fields.
-                    string[] listItems = fieldFacade.Items;
+            // Add the field to the document form
+            placeholder.Form.Add(languageCombo, 1);
 
-                    if (listItems == null || listItems.Length == 0)
-                    {
-                        Console.WriteLine($"No items found in dropdown field '{dropdownFieldName}'.");
-                    }
-                    else
-                    {
-                        // Write each item to a new line in the output text file.
-                        File.WriteAllLines(outputTxtPath, listItems);
-                        Console.WriteLine($"Exported {listItems.Length} language items to '{outputTxtPath}'.");
-                    }
-                }
-
-                // Unbind/close the PDF – optional because the using block disposes the object.
-                form.Close();
-            }
+            // Save the placeholder PDF so the rest of the demo can work
+            placeholder.Save(inputPdfPath);
         }
-        catch (Exception ex)
+
+        // ------------------------------------------------------------
+        // 1. Bind the PDF with FormEditor (pre‑pares the form for editing)
+        // ------------------------------------------------------------
+        var formEditor = new FormEditor();
+        formEditor.BindPdf(inputPdfPath);
+        formEditor.Save(boundPdfPath);   // creates a copy that can be edited later
+        formEditor.Close();
+
+        // ------------------------------------------------------------
+        // 2. Load the bound PDF as a Document to read the form fields
+        // ------------------------------------------------------------
+        using (var pdfDoc = new Document(boundPdfPath))
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            // Find the ComboBox (dropdown) named "Language"
+            ComboBoxField? languageField = null;
+            foreach (Field field in pdfDoc.Form)
+            {
+                if (field.PartialName.Equals("Language", StringComparison.OrdinalIgnoreCase) &&
+                    field is ComboBoxField combo)
+                {
+                    languageField = combo;
+                    break;
+                }
+            }
+
+            if (languageField == null)
+            {
+                Console.WriteLine("Language dropdown not found.");
+                return;
+            }
+
+            // ------------------------------------------------------------
+            // 3. Export each list item (display text) to the text file
+            // ------------------------------------------------------------
+            using (var writer = new StreamWriter(outputTxtPath, false))
+            {
+                foreach (Option option in languageField.Options)
+                {
+                    // Option.Name holds the visible text of the item
+                    writer.WriteLine(option.Name);
+                }
+            }
+
+            Console.WriteLine($"Exported {languageField.Options.Count} language items to '{outputTxtPath}'.");
         }
     }
 }

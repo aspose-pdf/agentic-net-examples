@@ -1,55 +1,52 @@
-// Generate PDF Form Fields Summary Report
+// Generate PDF Form Field Summary Report
 //
-// Demonstrates how to bind a PDF to Aspose.Pdf.Facades.Form, retrieve all form field names, and
-// write them to a text report file.
+// Binds a PDF to the Aspose.Pdf.Facades.Form facade, extracts all form field names, and writes a
+// simple text summary report to a file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Text;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
+        const string inputPdf = "input.pdf";
         const string reportPath = "report.txt";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
             return;
         }
 
-        try
+        // Bind the PDF to the Form facade
+        using (Form pdfForm = new Form())
         {
-            // Form implements IDisposable, so wrap it in a using block
-            using (Form form = new Form())
+            pdfForm.BindPdf(inputPdf);
+
+            // Retrieve all field names from the form – use the FieldNames property (no GetFieldNames method)
+            string[] fieldNames = pdfForm.FieldNames;
+
+            // Build a simple text report
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("Form Field Summary Report");
+            sb.AppendLine($"Source PDF: {inputPdf}");
+            sb.AppendLine($"Total fields: {fieldNames.Length}");
+            sb.AppendLine();
+            sb.AppendLine("Field Names:");
+            foreach (string name in fieldNames)
             {
-                // Bind the PDF document to the Form facade
-                form.BindPdf(pdfPath);
-
-                // Retrieve the collection of field names from the PDF form
-                var fieldNames = form.FieldNames; // IEnumerable<string>
-
-                // Write a simple summary of field names to a text file
-                using (StreamWriter writer = new StreamWriter(reportPath, false))
-                {
-                    writer.WriteLine("Form Fields Summary");
-                    writer.WriteLine("====================");
-                    foreach (var name in fieldNames)
-                    {
-                        writer.WriteLine(name);
-                    }
-                }
-
-                Console.WriteLine($"Report saved to '{reportPath}'.");
+                sb.AppendLine(name);
             }
+
+            // Write the report to a text file
+            File.WriteAllText(reportPath, sb.ToString());
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Report saved to '{reportPath}'.");
     }
 }

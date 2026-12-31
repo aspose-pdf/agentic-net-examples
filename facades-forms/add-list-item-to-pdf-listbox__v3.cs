@@ -1,9 +1,9 @@
-// Add List Item to PDF ListBox with FormEditor
+// Add List Item to PDF Form ListBox
 //
-// Demonstrates loading a PDF form, binding it with FormEditor, adding a new list item "Morning" to
-// the "Shift" ListBox field, and saving the modified document.
+// Demonstrates loading a PDF form, binding it with FormEditor, adding a new item to a ListBox
+// field, and saving the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,19 +24,19 @@ class Program
             return;
         }
 
-        // Use a using block so resources are released automatically
+        // FormEditor implements IDisposable, so wrap it in a using block.
         using (FormEditor formEditor = new FormEditor())
         {
-            // Bind the existing PDF document
+            // Load the existing PDF form.
             formEditor.BindPdf(inputPath);
 
-            // Add the new list item to the existing ListBox field
+            // Add the new list item to the specified ListBox field.
             formEditor.AddListItem(listBoxName, newItem);
 
-            // Save the modified PDF
+            // Save the modified PDF to a new file.
             formEditor.Save(outputPath);
         }
 
-        Console.WriteLine($"List item \"{newItem}\" added to \"{listBoxName}\" and saved as \"{outputPath}\".");
+        Console.WriteLine($"List item added and saved to '{outputPath}'.");
     }
 }

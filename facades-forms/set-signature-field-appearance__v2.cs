@@ -1,42 +1,45 @@
 // Set Signature Field Appearance with FormEditor
 //
-// Shows how to load a PDF, bind it to a FormEditor, apply an AnnotationFlags appearance to the
-// "Signature" form field, and save the updated document.
+// Shows how to load a PDF, bind it to FormEditor, apply AnnotationFlags to a signature form field,
+// and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;
-using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Facades;          // FormEditor
+using Aspose.Pdf.Annotations;      // AnnotationFlags
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "application_form_v2.pdf";
+        const string inputPath  = "application_form_v2.pdf";
         const string outputPath = "signature_appearance.pdf";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Create FormEditor (does not implement IDisposable)
-        FormEditor formEditor = new FormEditor();
+        // Create FormEditor and bind the source PDF
+        using (FormEditor formEditor = new FormEditor())
+        {
+            formEditor.BindPdf(inputPath);
 
-        // Bind the source PDF
-        formEditor.BindPdf(inputPath);
+            // Define the annotation flags you want for the signature field
+            // Example: make the field printable (no "Visible" flag exists)
+            AnnotationFlags flags = AnnotationFlags.Print;
 
-        // Set the appearance for the "Signature" field.
-        // The two‑argument overload applies the given AnnotationFlags to the widget annotation.
-        // Use Print flag to make the annotation printable; visibility is the default state.
-        formEditor.SetFieldAppearance("Signature", AnnotationFlags.Print);
+            // Apply the appearance flags to the "Signature" field
+            // The overload takes only the field name and the flags.
+            formEditor.SetFieldAppearance("Signature", flags);
 
-        // Save the modified PDF
-        formEditor.Save(outputPath);
+            // Save the modified PDF
+            formEditor.Save(outputPath);
+        }
 
-        Console.WriteLine($"Signature appearance set and saved to '{outputPath}'.");
+        Console.WriteLine($"Signature appearance applied and saved to '{outputPath}'.");
     }
 }

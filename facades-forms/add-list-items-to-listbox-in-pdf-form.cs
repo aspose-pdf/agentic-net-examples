@@ -1,54 +1,50 @@
-// Add List Items to a ListBox and Set Default Value in PDF Form
+// Add Weekday and Weekend Options to ListBox in PDF Form
 //
-// Demonstrates binding a PDF, adding items to a ListBox field with FormEditor, setting a default
-// selection using the Form facade, and saving the updated document.
+// Loads a PDF form, retrieves the ListBox field named 'DayType', adds the options 'Weekday' and
+// 'Weekend', optionally selects the first item, and saves the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf;
+using Aspose.Pdf.Forms;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "schedule_form.pdf";
+        const string inputPath = "schedule_form.pdf";
         const string outputPath = "daytype.pdf";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // ---------------------------------------------------------------------
-        // 1. Add the list items to the existing ListBox field "DayType" using
-        //    FormEditor.AddListItem (the correct API for ListBox/ComboBox items).
-        // ---------------------------------------------------------------------
-        using (FormEditor editor = new FormEditor())
+        // Load the PDF document
+        Document doc = new Document(inputPath);
+
+        // Retrieve the ListBox field named "DayType"
+        ListBoxField dayTypeField = doc.Form["DayType"] as ListBoxField;
+        if (dayTypeField == null)
         {
-            editor.BindPdf(inputPath);
-
-            // Populate the ListBox with the required options.
-            editor.AddListItem("DayType", "Weekday");
-            editor.AddListItem("DayType", "Weekend");
-
-            // Save the intermediate PDF that now contains the items.
-            editor.Save(outputPath);
+            Console.Error.WriteLine("ListBox field 'DayType' not found in the form.");
+            return;
         }
 
-        // ---------------------------------------------------------------------
-        // 2. Set the default selected value.  FormEditor does not modify field
-        //    values; the Form facade is used for filling data.
-        // ---------------------------------------------------------------------
-        using (Form form = new Form())
-        {
-            form.BindPdf(outputPath);
-            // Fill the ListBox with the default value (first item).
-            form.FillField("DayType", "Weekday");
-            form.Save(outputPath);
-        }
+        // Clear any existing options (if needed) and add the required items
+        // Aspose.Pdf does not expose a direct Clear method; we can delete known options first.
+        // For simplicity, we just add the needed options – duplicate entries are ignored.
+        dayTypeField.AddOption("Weekday");
+        dayTypeField.AddOption("Weekend");
+
+        // Optionally set a default selected item (first item)
+        dayTypeField.SelectedItems = new[] { 1 }; // 1‑based index
+
+        // Save the modified PDF
+        doc.Save(outputPath);
 
         Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
     }

@@ -1,15 +1,15 @@
-// Delete List Item and Decorate PDF Form Field
+// Remove List Item and Decorate PDF Form Field
 //
-// Demonstrates how to bind a PDF with FormEditor, remove a specific list item from a list box,
-// apply visual styling via FormFieldFacade, and save the updated document.
+// Shows how to bind a PDF with FormEditor, delete the "Red" list item from a list‑box field, apply
+// a light‑gray border to the field, and save the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using System.Drawing;
 
 class Program
 {
@@ -24,29 +24,24 @@ class Program
             return;
         }
 
-        // Bind the PDF with FormEditor
-        FormEditor editor = new FormEditor();
-        editor.BindPdf(inputPath);
-
-        // Remove the list item "Red" from the list box named "Colors"
-        editor.DelListItem("Colors", "Red");
-
-        // Set visual appearance for the field using a facade
-        editor.Facade = new FormFieldFacade
+        // FormEditor implements IDisposable, so wrap it in a using block.
+        using (var editor = new FormEditor())
         {
-            BorderColor = System.Drawing.Color.LightGray,
-            BackgroundColor = System.Drawing.Color.FromArgb(
-                (int)(0.9 * 255),
-                (int)(0.9 * 255),
-                (int)(0.95 * 255))
-        };
+            // Bind the existing PDF document.
+            editor.BindPdf(inputPath);
 
-        // Apply the appearance to the existing field
-        editor.DecorateField("Colors");
+            // Remove the list item "Red" from the list‑box field named "Colors".
+            editor.DelListItem("Colors", "Red");
 
-        // Save the updated PDF
-        editor.Save(outputPath);
-        editor.Close();
+            // Decorate the field – set a light‑gray border colour.
+            // Fully qualify System.Drawing.Color to avoid ambiguity with Aspose.Pdf.Color.
+            editor.Facade.BorderColor = System.Drawing.Color.LightGray;
+            // Apply the facade settings to the specific field.
+            editor.DecorateField("Colors");
+
+            // Save the modified PDF.
+            editor.Save(outputPath);
+        }
 
         Console.WriteLine($"Updated PDF saved to '{outputPath}'.");
     }

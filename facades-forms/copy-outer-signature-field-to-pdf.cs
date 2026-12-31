@@ -1,9 +1,9 @@
-// Copy Outer Signature Field to PDF
+// Copy Signature Field to PDF Using FormEditor
 //
-// Shows how to bind a source PDF with FormEditor, copy the outer form field named "Signature" from
-// a template PDF onto a specific page, and save the resulting signed PDF.
+// Demonstrates how to bind a PDF to a FormEditor, copy an outer signature field from a template
+// PDF, and save the resulting signed document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,27 +16,25 @@ class Program
         const string sourcePath   = "source.pdf";
         const string templatePath = "template.pdf";
         const string outputPath   = "signed.pdf";
-        const string fieldName    = "Signature";
-        const int    targetPage   = 1; // 1‑based page index
 
+        // Verify that the required files exist
         if (!File.Exists(sourcePath) || !File.Exists(templatePath))
         {
-            Console.Error.WriteLine("Required PDF files not found.");
+            Console.Error.WriteLine("source.pdf or template.pdf not found.");
             return;
         }
 
-        // FormEditor implements IDisposable; use a using block.
-        using (var editor = new FormEditor())
+        // Bind the target PDF (source.pdf) to a FormEditor instance
+        using (FormEditor formEditor = new FormEditor())
         {
-            // Bind the source PDF that will receive the field.
-            editor.BindPdf(sourcePath);
+            formEditor.BindPdf(sourcePath);
 
-            // Copy the outer (widget) field named "Signature" from the template PDF onto page 1.
-            // The correct method is CopyOuterField, not ImportFormFields.
-            editor.CopyOuterField(templatePath, fieldName, targetPage);
+            // Copy only the outer field named "Signature" from the template PDF
+            // FormEditor provides CopyOuterField for this purpose.
+            formEditor.CopyOuterField(templatePath, "Signature");
 
-            // Save the resulting PDF.
-            editor.Save(outputPath);
+            // Save the resulting PDF with the copied signature field on page 1
+            formEditor.Save(outputPath);
         }
 
         Console.WriteLine($"Signed PDF saved to '{outputPath}'.");

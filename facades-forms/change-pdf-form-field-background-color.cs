@@ -1,13 +1,13 @@
-// Change PDF Form Field Background Color Using FormEditor
+// Change Background Color of a PDF Form Field Using FormEditor
 //
-// Shows how to load a PDF, configure a FormFieldFacade with a custom background color, apply it to
-// the "Summary" form field using FormEditor, and save the modified document.
+// Demonstrates loading a PDF, binding it to FormEditor, applying a FormFieldFacade to set the
+// background and border of the "Summary" field, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -24,25 +24,28 @@ class Program
             return;
         }
 
-        // Create FormEditor with source and destination PDFs.
-        var editor = new FormEditor(inputPath, outputPath);
-
-        // Configure the appearance that will be applied to fields.
-        // Light yellow background (RGB 0.9, 0.9, 0.5) => (230, 230, 128).
-        editor.Facade = new FormFieldFacade
+        // FormEditor implements IDisposable, so use a using block
+        using (FormEditor editor = new FormEditor())
         {
-            BackgroundColor = Color.FromArgb(255, 230, 230, 128),
-            BorderColor = Color.Black,
-            BorderWidth = 1,
-            BorderStyle = FormFieldFacade.BorderStyleSolid
-        };
+            // Bind the source PDF
+            editor.BindPdf(inputPath);
 
-        // Apply the appearance to the existing "Summary" field.
-        editor.DecorateField(fieldName);
+            // Configure the facade – this defines the appearance that will be applied
+            editor.Facade = new FormFieldFacade
+            {
+                BackgroundColor = System.Drawing.Color.LightGray,
+                BorderColor = System.Drawing.Color.DarkGray,
+                BorderWidth = FormFieldFacade.BorderWidthThin, // 1.0f equivalent
+                BorderStyle = FormFieldFacade.BorderStyleSolid
+            };
 
-        // Save the modified PDF.
-        editor.Save();
+            // Apply the facade to the specific field
+            editor.DecorateField(fieldName);
 
-        Console.WriteLine($"Modified PDF saved as '{outputPath}'.");
+            // Save the modified document
+            editor.Save(outputPath);
+        }
+
+        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
     }
 }

@@ -1,9 +1,9 @@
-// Extract and Sort PDF Form Field Names Descending
+// Sort PDF Form Field Names Descending and Save to Text File
 //
-// Demonstrates how to load a PDF using Aspose.Pdf.Facades.Form, retrieve all form field names, sort
-// them in descending order, and write the sorted list to a text file.
+// Demonstrates opening a PDF with Aspose.Pdf.Facades.Form, retrieving the form field names, sorting
+// them in descending order, and writing the sorted list to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,24 +19,24 @@ class Program
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        // Form implements IDisposable, so wrap it in a using block for deterministic disposal
+        // Open the PDF using Aspose.Pdf.Facades.Form
         using (Form form = new Form())
         {
-            // Load the PDF document into the Form object
+            // Bind the PDF file to the facade
             form.BindPdf(pdfPath);
 
-            // Retrieve all field names from the PDF form using the FieldNames property
+            // Retrieve field names via the FieldNames property (no GetFieldNames method exists)
             string[] fieldNames = form.FieldNames;
 
-            // Sort the field names in descending order
-            string[] sortedDesc = fieldNames.OrderByDescending(name => name).ToArray();
+            // Sort field names in descending order
+            var sortedNames = fieldNames.OrderByDescending(name => name).ToArray();
 
-            // Write the sorted list to a text file
-            File.WriteAllLines(outputPath, sortedDesc);
+            // Save the sorted list to a text file
+            File.WriteAllLines(outputPath, sortedNames);
         }
 
         Console.WriteLine($"Sorted field names saved to '{outputPath}'.");

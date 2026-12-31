@@ -1,15 +1,15 @@
 // Add Read‑Only Text Field to PDF Form
 //
-// Shows how to open an existing PDF, add a single‑line text field named "Address", mark it as
-// read‑only using FormEditor, and save the modified document.
+// Shows how to load a PDF with FormEditor, add a text field named "Address", mark it as read‑only
+// using PropertyFlag, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Annotations; // for PropertyFlag
+using Aspose.Pdf.Annotations; // for PropertyFlag enum
 
 class Program
 {
@@ -24,20 +24,22 @@ class Program
             return;
         }
 
-        // FormEditor does not implement IDisposable, so we just instantiate it.
-        FormEditor editor = new FormEditor();
-        editor.BindPdf(inputPath);
+        // Load the PDF into FormEditor
+        using (FormEditor editor = new FormEditor())
+        {
+            editor.BindPdf(inputPath);
 
-        // Add a single‑line text field named "Address" on page 1.
-        // Parameters: field type, name, page number (1‑based), llx, lly, urx, ury.
-        editor.AddField(FieldType.Text, "Address", 1, 100f, 600f, 300f, 620f);
+            // Add a text field named "Address" on page 1
+            // Parameters: FieldType, name, pageNumber, llx, lly, urx, ury
+            editor.AddField(FieldType.Text, "Address", 1, 100f, 500f, 300f, 520f);
 
-        // Mark the field as read‑only.
-        editor.SetFieldAttribute("Address", PropertyFlag.ReadOnly);
+            // Mark the field as read‑only
+            editor.SetFieldAttribute("Address", PropertyFlag.ReadOnly);
 
-        // Save the modified PDF.
-        editor.Save(outputPath);
+            // Save the updated PDF
+            editor.Save(outputPath);
+        }
 
-        Console.WriteLine($"Read‑only text field added. Saved to '{outputPath}'.");
+        Console.WriteLine($"Saved PDF with read‑only address field to '{outputPath}'.");
     }
 }

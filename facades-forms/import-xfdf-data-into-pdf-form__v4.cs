@@ -1,9 +1,9 @@
-// Import XFDF Data into PDF Form
+// Import XFDF Data into PDF Form using Aspose.Pdf.Facades.Form
 //
-// Shows how to bind a PDF containing form fields, import values from an XFDF file, and save the
-// updated PDF using Aspose.Pdf.Facades.Form.
+// Demonstrates how to bind a target PDF, import form field values from an XFDF file, and save the
+// updated document using the Aspose.Pdf.Facades.Form class.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -30,19 +30,18 @@ class Program
 
         try
         {
-            // Form facade implements IDisposable, ensure deterministic disposal
             using (Form form = new Form())
             {
-                // Bind the target PDF that contains the form fields
+                // Bind the target PDF
                 form.BindPdf(pdfPath);
 
-                // Import field values from the XFDF file – ImportXfdf expects a Stream
+                // Import form fields from XFDF – ImportXfdf expects a Stream, not a file path
                 using (FileStream xfdfStream = File.OpenRead(xfdfPath))
                 {
                     form.ImportXfdf(xfdfStream);
                 }
 
-                // Save the resulting PDF with imported data
+                // Save the result
                 form.Save(outputPath);
             }
 

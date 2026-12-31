@@ -1,40 +1,39 @@
-// List PDF Form Field Names and Save to Text File
+// List PDF Form Field Names Using Aspose.Pdf Facade
 //
-// Shows how to load a PDF using Aspose.Pdf.Facades.Form, retrieve all form field names, and write
-// them to a text file.
+// Demonstrates loading a PDF, binding it to the Form facade, retrieving all form field names, and
+// writing them to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath  = "input.pdf";          // PDF containing form fields
-        const string outputTxtPath = "field_names.txt";    // Text file to write field names
+        const string pdfPath = "input.pdf";
+        const string outputPath = "fields.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
-        try
+        // Load the PDF document first.
+        using (Document doc = new Document(pdfPath))
         {
-            // Form implements IDisposable – wrap in using for deterministic disposal
-            using (Form form = new Form())
+            // Bind the document to the Form facade.
+            using (Form formFacade = new Form(doc))
             {
-                // Load the PDF document into the Form facade
-                form.BindPdf(inputPdfPath);
+                // Retrieve all form field names via the FieldNames property.
+                string[] fieldNames = formFacade.FieldNames ?? Array.Empty<string>();
 
-                // Retrieve all form field names via the FieldNames property (GetFields does not exist)
-                string[] fieldNames = form.FieldNames;
-
-                // Write each field name to the output text file
-                using (StreamWriter writer = new StreamWriter(outputTxtPath, false))
+                // Write each field name to a text file.
+                using (StreamWriter writer = new StreamWriter(outputPath, false))
                 {
                     foreach (string name in fieldNames)
                     {
@@ -42,12 +41,8 @@ class Program
                     }
                 }
             }
+        }
 
-            Console.WriteLine($"Field names written to '{outputTxtPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Form field names have been written to '{outputPath}'.");
     }
 }

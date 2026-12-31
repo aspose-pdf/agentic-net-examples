@@ -1,25 +1,34 @@
-// Fill PDF Form with DataTable and Merge into Combined PDF
+// Fill PDF Form with DataTable Using AutoFiller
 //
-// Demonstrates creating a DataTable that matches PDF form fields, using AutoFiller to populate a
-// template for each record, and merging the filled PDFs into a single combined document.
+// Demonstrates selecting records, loading them into a DataTable, and using
+// Aspose.Pdf.Facades.AutoFiller to bind a PDF template, import the table rows as filled pages, and
+// save the combined PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
-using System.Data;
 using System.Collections.Generic;
+using System.Data;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
 {
+    // Simple data model representing a synthetic record
+    class Record
+    {
+        public string Name { get; set; }
+        public int Age { get; set; }
+        public string City { get; set; }
+    }
+
     static void Main()
     {
-        // Paths for the template and the final combined PDF
+        // Paths to the PDF template and the output PDF
         const string templatePath = "template.pdf";
-        const string combinedOutputPath = "combined.pdf";
+        const string outputPath   = "filled_output.pdf";
 
+        // Verify that the template exists
         if (!File.Exists(templatePath))
         {
             Console.Error.WriteLine($"Template not found: {templatePath}");
@@ -27,91 +36,51 @@ class Program
         }
 
         // -----------------------------------------------------------------
-        // 1. Create synthetic records that match the form field names
+        // 1. Prepare synthetic data
         // -----------------------------------------------------------------
-        var syntheticRecords = new List<Dictionary<string, string>>
+        List<Record> allRecords = new List<Record>
         {
-            new Dictionary<string, string>
-            {
-                { "Name",  "Alice" },
-                { "Age",   "30"    },
-                { "Agree", "true"  }   // Checkbox field expects "true"/"false"
-            },
-            new Dictionary<string, string>
-            {
-                { "Name",  "Bob"   },
-                { "Age",   "25"    },
-                { "Agree", "false" }
-            }
+            new Record { Name = "Alice",   Age = 28, City = "New York" },
+            new Record { Name = "Bob",     Age = 35, City = "London"   },
+            new Record { Name = "Charlie", Age = 42, City = "Paris"    },
+            new Record { Name = "Diana",   Age = 31, City = "Tokyo"    }
         };
 
-        // -----------------------------------------------------------------
-        // 2. Build a DataTable whose columns correspond to the PDF fields
-        // -----------------------------------------------------------------
-        DataTable dataTable = new DataTable();
-        dataTable.Columns.Add("Name",  typeof(string));
-        dataTable.Columns.Add("Age",   typeof(string));
-        dataTable.Columns.Add("Agree", typeof(string));
+        // 2. Select matching records (e.g., Age >= 30)
+        List<Record> matchingRecords = allRecords.FindAll(r => r.Age >= 30);
 
-        foreach (var record in syntheticRecords)
+        // 3. Create a DataTable whose column names match the PDF form fields
+        DataTable table = new DataTable();
+        table.Columns.Add("Name", typeof(string));
+        table.Columns.Add("Age",  typeof(int));
+        table.Columns.Add("City", typeof(string));
+
+        // Populate the DataTable with the selected records
+        foreach (Record rec in matchingRecords)
         {
-            DataRow row = dataTable.NewRow();
-            row["Name"]  = record["Name"];
-            row["Age"]   = record["Age"];
-            row["Agree"] = record["Agree"];
-            dataTable.Rows.Add(row);
+            DataRow row = table.NewRow();
+            row["Name"] = rec.Name;
+            row["Age"]  = rec.Age;
+            row["City"] = rec.City;
+            table.Rows.Add(row);
         }
 
         // -----------------------------------------------------------------
-        // 3. Fill the template for each record and store the result in temp files
+        // 4. Fill the PDF template using AutoFiller
         // -----------------------------------------------------------------
-        var tempFiles = new List<string>();
-        foreach (DataRow dataRow in dataTable.Rows)
+        // AutoFiller implements IDisposable, so wrap it in a using block
+        using (AutoFiller filler = new AutoFiller())
         {
-            // Create a one‑row DataTable for the current record
-            DataTable singleRowTable = dataTable.Clone();
-            singleRowTable.ImportRow(dataRow);
+            // Bind the PDF template file
+            filler.BindPdf(templatePath);
 
-            // Generate a temporary file name
-            string tempPath = Path.GetTempFileName();
-            tempFiles.Add(tempPath);
+            // Import the DataTable; each row will generate a filled page
+            filler.ImportDataTable(table);
 
-            // Use AutoFiller to import the data and save the filled PDF
-            using (Aspose.Pdf.Facades.AutoFiller filler = new Aspose.Pdf.Facades.AutoFiller())
-            {
-                filler.BindPdf(templatePath);
-                filler.ImportDataTable(singleRowTable);
-                filler.Save(tempPath);
-            }
+            // Save the combined PDF containing all filled pages
+            filler.Save(outputPath);
         }
 
-        // -----------------------------------------------------------------
-        // 4. Merge all filled PDFs into a single document
-        // -----------------------------------------------------------------
-        if (tempFiles.Count > 0)
-        {
-            using (Aspose.Pdf.Document target = new Aspose.Pdf.Document(tempFiles[0]))
-            {
-                for (int i = 1; i < tempFiles.Count; i++)
-                {
-                    using (Aspose.Pdf.Document source = new Aspose.Pdf.Document(tempFiles[i]))
-                    {
-                        target.Pages.Add(source.Pages);
-                    }
-                }
-
-                target.Save(combinedOutputPath);
-            }
-        }
-
-        // -----------------------------------------------------------------
-        // 5. Clean up temporary files
-        // -----------------------------------------------------------------
-        foreach (string file in tempFiles)
-        {
-            try { File.Delete(file); } catch { /* ignore cleanup errors */ }
-        }
-
-        Console.WriteLine($"Combined PDF created at: {combinedOutputPath}");
+        Console.WriteLine($"PDF generated successfully: {outputPath}");
     }
 }

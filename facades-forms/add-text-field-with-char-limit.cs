@@ -1,51 +1,49 @@
-// Add Text Field with Character Limit to PDF
+// Add Text Field to PDF Using FormEditor
 //
-// Shows how to bind an existing PDF, add a text field named OrderID on page 1 at a specific
-// location, set a maximum character limit, and save the modified document.
+// Shows how to bind a PDF with FormEditor, create a text box field named OrderID on page 1, set a
+// character limit of 10, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
+using Aspose.Pdf.Forms;
 
 class Program
 {
     static void Main()
     {
-        const string sourcePath = "source.pdf";
+        const string inputPath = "source.pdf";
         const string outputPath = "output009.pdf";
-        const string fieldName = "OrderID";
-        const int pageNumber = 1;
-        const int charLimit = 10;
 
-        if (!File.Exists(sourcePath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Source file not found: {sourcePath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Create a FormEditor instance and bind the existing PDF.
-        var editor = new FormEditor();
-        editor.BindPdf(sourcePath);
+        // Bind the source PDF with FormEditor.
+        FormEditor formEditor = new FormEditor();
+        formEditor.BindPdf(inputPath);
 
-        // Define the rectangle for the new text field (lower‑left x,y and upper‑right x,y).
-        // Placed at (100,100) with a width of 200 and height of 20.
-        float llx = 100f;
-        float lly = 100f;
-        float urx = 300f; // llx + width (200)
-        float ury = 120f; // lly + height (20)
+        // Get the first page of the bound document.
+        Page page = formEditor.Document.Pages[1];
 
-        // Add a text field of type FieldType.Text.
-        editor.AddField(FieldType.Text, fieldName, pageNumber, llx, lly, urx, ury);
+        // Define the rectangle for the text field (lower‑left x,y = 100,100; upper‑right x,y = 200,120).
+        Rectangle rect = new Rectangle(100, 100, 200, 120);
 
-        // Set the maximum number of characters allowed in the field.
-        editor.SetFieldLimit(fieldName, charLimit);
+        // Create a TextBoxField, set its name and character limit.
+        TextBoxField orderField = new TextBoxField(page, rect);
+        orderField.PartialName = "OrderID";
+        orderField.MaxLen = 10; // correct property for character limit
 
-        // Save the modified PDF and release resources.
-        editor.Save(outputPath);
-        editor.Close();
+        // Add the field to the PDF via the document's Form collection.
+        formEditor.Document.Form.Add(orderField);
+
+        // Save the modified PDF.
+        formEditor.Save(outputPath);
 
         Console.WriteLine($"PDF saved as '{outputPath}'.");
     }

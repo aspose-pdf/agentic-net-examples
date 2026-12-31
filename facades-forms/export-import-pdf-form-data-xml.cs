@@ -1,23 +1,23 @@
-// Export and Re-Import PDF Form Data via XML (Round-Trip)
+// Export PDF Form Data to XML and Re‑Import (Round‑Trip)
 //
-// Shows how to bind a PDF to the Form facade, export its form fields to an XML file, import the
-// same XML back into the form, and save the resulting PDF.
+// Demonstrates how to bind a PDF with form fields, export the field values to an XML file,
+// re‑import the same XML, and save the resulting PDF using Aspose.Pdf.Facades.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf  = "SampleData.pdf";
-        const string xmlPath   = "DataExport.xml";
-        const string outputPdf = "RoundTripXml.pdf";
+        const string inputPdf   = "SampleData.pdf";
+        const string exportXml  = "DataExport.xml";
+        const string outputPdf  = "RoundTripXml.pdf";
 
+        // Verify that the source PDF exists
         if (!File.Exists(inputPdf))
         {
             Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
@@ -26,30 +26,29 @@ class Program
 
         try
         {
-            // Load the PDF document
-            using (Document doc = new Document(inputPdf))
+            // Form class provides PDF form manipulation via the Facades API
+            using (Form form = new Form())
             {
-                // Bind the document to the Form facade
-                using (Aspose.Pdf.Facades.Form formFacade = new Aspose.Pdf.Facades.Form(doc))
+                // Bind the PDF that contains the form fields
+                form.BindPdf(inputPdf);
+
+                // Export all form field values to an XML file (expects a Stream)
+                using (FileStream exportStream = File.Create(exportXml))
                 {
-                    // Export current form field values to XML (stream‑based API)
-                    using (FileStream exportStream = new FileStream(xmlPath, FileMode.Create, FileAccess.Write))
-                    {
-                        formFacade.ExportXml(exportStream);
-                    }
-                    Console.WriteLine($"Form data exported to '{xmlPath}'.");
-
-                    // Re‑import the same XML data back into the form
-                    using (FileStream importStream = new FileStream(xmlPath, FileMode.Open, FileAccess.Read))
-                    {
-                        formFacade.ImportXml(importStream);
-                    }
-                    Console.WriteLine($"Form data imported from '{xmlPath}'.");
-
-                    // Save the PDF after the round‑trip operation
-                    formFacade.Save(outputPdf);
-                    Console.WriteLine($"Round‑trip PDF saved as '{outputPdf}'.");
+                    form.ExportXml(exportStream);
                 }
+                Console.WriteLine($"Form data exported to '{exportXml}'.");
+
+                // Re‑import the same XML to restore the field values (expects a Stream)
+                using (FileStream importStream = File.OpenRead(exportXml))
+                {
+                    form.ImportXml(importStream);
+                }
+                Console.WriteLine($"Form data re‑imported from '{exportXml}'.");
+
+                // Save the PDF after the round‑trip import
+                form.Save(outputPdf);
+                Console.WriteLine($"Round‑trip PDF saved as '{outputPdf}'.");
             }
         }
         catch (Exception ex)

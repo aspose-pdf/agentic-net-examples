@@ -1,49 +1,59 @@
-// Modify Font Size and Appearance of a PDF Form Field
+// Change Font Size and Appearance of a PDF Form Field
 //
-// Demonstrates how to bind a PDF with FormEditor, configure a FormFieldFacade to change the font
-// size, background, and border of a specific form field, and save the modified document as
-// FontChanged.pdf.
+// Binds a PDF to the FormEditor facade, configures a new font size and visual style for the "Notes"
+// form field, decorates the field, and saves the modified document as FontChanged.pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing; // for Color
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "FontChanged.pdf";
-        const string fieldName  = "Notes"; // name of the form field to modify
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // FormEditor does NOT implement IDisposable, so we use a simple instance.
-        FormEditor editor = new FormEditor();
-        editor.BindPdf(inputPath);
-
-        // Define the appearance that we want to apply to the field.
-        editor.Facade = new FormFieldFacade
+        try
         {
-            FontSize        = 14,                     // 14‑point font
-            BackgroundColor = Color.LightGray,        // light gray background
-            BorderColor     = Color.Blue,             // blue border
-            BorderWidth     = 1.0f                    // 1 point border width
-        };
+            // Bind the PDF to the FormEditor facade
+            using (FormEditor editor = new FormEditor())
+            {
+                editor.BindPdf(inputPath);
 
-        // Apply the facade settings to the existing field.
-        editor.DecorateField(fieldName);
+                const string fieldName = "Notes";
 
-        // Save the modified PDF.
-        editor.Save(outputPath);
+                // Configure the appearance that will be applied to the field
+                editor.Facade = new FormFieldFacade
+                {
+                    FontSize = 14,
+                    BorderColor = System.Drawing.Color.LightGray,
+                    BackgroundColor = System.Drawing.Color.FromArgb(230, 230, 242), // light blue
+                    BorderWidth = 1,
+                    BorderStyle = FormFieldFacade.BorderStyleSolid
+                };
 
-        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
+                // Apply the configured appearance to the existing field
+                editor.DecorateField(fieldName);
+
+                // Save the modified PDF
+                editor.Save(outputPath);
+            }
+
+            Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

@@ -1,13 +1,12 @@
-// Copy PDF Form Field to New Field on First Page
+// Copy PDF Form Field to a New Field on a Specific Page
 //
-// Demonstrates loading a PDF, binding a FormEditor, copying an inner form field to a new field on
-// page 1, and saving the modified document.
+// Demonstrates loading a PDF, verifying a form field exists, copying the inner field to a new field
+// name on page 1, and saving the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -19,27 +18,44 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document
-        using (Document doc = new Document(inputPath))
+        // FormEditor is used for editing (adding, moving, copying) fields.
+        // Reading existing field names is done via the Form facade.
+        using (FormEditor editor = new FormEditor())
         {
-            // Bind a FormEditor to the document
-            using (FormEditor editor = new FormEditor())
+            editor.BindPdf(inputPath);
+
+            // Verify that the source field exists.
+            using (Form form = new Form())
             {
-                editor.BindPdf(doc);
-
-                // Copy the inner field "FirstName" to a new field "FirstNameCopy" on page 1
-                // FormEditor provides CopyInnerField for this purpose.
-                editor.CopyInnerField("FirstName", "FirstNameCopy", 1);
-
-                // Save the modified PDF
-                editor.Save(outputPath);
+                form.BindPdf(inputPath);
+                bool exists = false;
+                foreach (string name in form.FieldNames)
+                {
+                    if (name == "FirstName")
+                    {
+                        exists = true;
+                        break;
+                    }
+                }
+                if (!exists)
+                {
+                    Console.Error.WriteLine("Field 'FirstName' not found in the source PDF.");
+                    return;
+                }
             }
+
+            // Copy the inner field "FirstName" to a new field "FirstNameCopy" on page 1.
+            // CopyInnerField(sourceName, destinationName, pageNumber) preserves the value and appearance.
+            editor.CopyInnerField("FirstName", "FirstNameCopy", 1);
+
+            // Save the modified PDF.
+            editor.Save(outputPath);
         }
 
-        Console.WriteLine($"Output saved to '{outputPath}'.");
+        Console.WriteLine($"Output PDF saved to '{outputPath}'.");
     }
 }

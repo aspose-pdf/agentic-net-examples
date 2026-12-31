@@ -1,12 +1,13 @@
-// Set PhoneNumber Field Character Limit in PDF
+// Set Form Field Character Limit with FormEditor
 //
-// Demonstrates how to load a PDF, bind it with FormEditor, set a maximum character length for a
-// form field, and save the updated document.
+// Shows how to load a PDF, bind it to the FormEditor facade, set a maximum character length for a
+// form field, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -22,17 +23,22 @@ class Program
             return;
         }
 
-        // Use FormEditor to edit form fields
-        using (FormEditor editor = new FormEditor())
+        // Load the PDF document
+        using (Document doc = new Document(inputPath))
         {
-            // Bind the PDF document
-            editor.BindPdf(inputPath);
+            // FormEditor is a Facades class (does not implement IDisposable, but we can still use it in a using block for clarity)
+            using (FormEditor editor = new FormEditor())
+            {
+                // Bind the document to the FormEditor
+                editor.BindPdf(doc);
 
-            // Set maximum length (limit) of the field "PhoneNumber" to 10 characters
-            editor.SetFieldLimit("PhoneNumber", 10);
+                // Set the maximum length of the "PhoneNumber" field to 10 characters
+                // The correct method name is SetFieldLimit (name, maxLength)
+                editor.SetFieldLimit("PhoneNumber", 10);
 
-            // Save the modified PDF
-            editor.Save(outputPath);
+                // Save the modified PDF directly via the editor
+                editor.Save(outputPath);
+            }
         }
 
         Console.WriteLine($"Modified PDF saved to '{outputPath}'.");

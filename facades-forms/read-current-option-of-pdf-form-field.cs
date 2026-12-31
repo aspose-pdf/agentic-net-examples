@@ -1,9 +1,9 @@
-// Read Current Option of a PDF Form Field and Save to Text
+// Read Current Option of a PDF Form Field
 //
-// Shows how to bind a PDF using Aspose.Pdf.Facades.Form, retrieve the selected option of a specific
-// form field, and write the value to a text file.
+// Binds a PDF form using Aspose.Pdf.Facades.Form, retrieves the current value of the "SurveyQ"
+// field, and saves it to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,35 +15,22 @@ class Program
     {
         const string pdfPath = "FormD.pdf";
         const string outputPath = "SurveyQCurrent.txt";
-        const string fieldName = "SurveyQ";
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        try
+        // Bind the PDF and retrieve the current value of the field "SurveyQ"
+        // The Form facade provides GetField(string) to read a field's value.
+        using (var form = new Form(pdfPath))
         {
-            // Form implements IDisposable, so wrap it in a using block.
-            using (Form form = new Form())
-            {
-                // Bind the existing PDF document that contains the form.
-                form.BindPdf(pdfPath);
-
-                // Retrieve the current value/option of the field named SurveyQ.
-                // GetField returns the field's value as a string.
-                string currentOption = form.GetField(fieldName);
-
-                // Write the retrieved value to a text file.
-                File.WriteAllText(outputPath, currentOption ?? string.Empty);
-            }
-
-            Console.WriteLine($"Current option for '{fieldName}' saved to '{outputPath}'.");
+            // Returns the field value as a string, or null if the field does not exist.
+            string currentValue = form.GetField("SurveyQ");
+            File.WriteAllText(outputPath, currentValue ?? string.Empty);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Current option saved to '{outputPath}'.");
     }
 }

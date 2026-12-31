@@ -1,20 +1,24 @@
-// Add List Item to PDF Form and Set Default Selection
+// Add List Item to PDF Form Field and Decorate with FormEditor
 //
-// Demonstrates binding a PDF with FormEditor, adding a new list item to a form field, then using
-// Form to set that item as the default selection and saving the updated document.
+// Shows how to bind a PDF to the FormEditor facade, add a new list item to a list box field, apply
+// a visual facade to the field, and save the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "Cities.pdf";          // source PDF containing the form
-        const string outputPath = "CitiesUpdated.pdf"; // result PDF
+        const string inputPath = "input.pdf";
+        const string outputPath = "CitiesUpdated.pdf";
+        const string fieldName = "Cities";
+        const string newItem = "Metropolis";
 
         if (!File.Exists(inputPath))
         {
@@ -24,31 +28,31 @@ class Program
 
         try
         {
-            // -----------------------------------------------------------------
-            // 1. Structural edit – add a new list item to the existing list field.
-            // -----------------------------------------------------------------
-            using (FormEditor editor = new FormEditor())
+            // Bind the PDF to the FormEditor facade
+            using (FormEditor formEditor = new FormEditor())
             {
-                editor.BindPdf(inputPath);
-                // Add the new item "Metropolis" to the list field named "Cities".
-                editor.AddListItem("Cities", "Metropolis");
-                // Save the PDF after the structural change.
-                editor.Save(outputPath);
+                formEditor.BindPdf(inputPath);
+
+                // Add a new list item to the list box field
+                formEditor.AddListItem(fieldName, newItem);
+
+                // Define the appearance for the field/items
+                formEditor.Facade = new FormFieldFacade
+                {
+                    // Disambiguate FontStyle by using the Facades enum explicitly
+                    Font = Aspose.Pdf.Facades.FontStyle.Helvetica,
+                    FontSize = 12,
+                    TextColor = System.Drawing.Color.Blue // Fully qualified to avoid ambiguity
+                };
+
+                // Apply the facade to the existing field (decorates the newly added item)
+                formEditor.DecorateField(fieldName);
+
+                // Save the updated PDF
+                formEditor.Save(outputPath);
             }
 
-            // ---------------------------------------------------------------
-            // 2. Data edit – set the newly added item as the default selection.
-            // ---------------------------------------------------------------
-            using (Form form = new Form())
-            {
-                form.BindPdf(outputPath);
-                // Fill the field with the value that should be selected by default.
-                form.FillField("Cities", "Metropolis");
-                // Overwrite the same file with the filled value.
-                form.Save(outputPath);
-            }
-
-            Console.WriteLine($"Form updated and saved to '{outputPath}'.");
+            Console.WriteLine($"Updated PDF saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {

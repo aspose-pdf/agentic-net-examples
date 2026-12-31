@@ -1,14 +1,13 @@
-// Set Reviewer Field to Read‑Only in PDF Form
+// Set PDF Form Field to Read‑Only Using FormEditor
 //
-// Shows how to load a PDF form, mark the "Reviewer" field as read‑only using FormEditor and
-// PropertyFlag, and save the updated document.
+// Shows how to load a PDF, mark a specific form field as read‑only with FormEditor, and save the
+// resulting document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Annotations; // for PropertyFlag
 
 class Program
 {
@@ -29,13 +28,16 @@ class Program
         // Load the PDF into the editor.
         formEditor.BindPdf(inputPath);
 
-        // Set the ReadOnly attribute on the field named "Reviewer".
-        // Use SetFieldAttribute with the PropertyFlag enum (Aspose.Pdf.Annotations).
+        // Set the "Reviewer" field to read‑only using the PropertyFlag enum.
+        // The correct method on FormEditor is SetFieldAttribute, not SetFieldProperty.
         formEditor.SetFieldAttribute("Reviewer", PropertyFlag.ReadOnly);
 
-        // Save the modified PDF.
+        // Save the updated PDF.
         formEditor.Save(outputPath);
 
-        Console.WriteLine($"PDF saved with read‑only Reviewer field: '{outputPath}'.");
+        // Release any resources held by the editor.
+        formEditor.Close();
+
+        Console.WriteLine($"Read‑only PDF saved as '{outputPath}'.");
     }
 }

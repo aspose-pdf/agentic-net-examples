@@ -1,13 +1,15 @@
-// Add Required Text Field to PDF Page Using FormEditor
+// Add Required Text Field to PDF Using FormEditor
 //
-// Demonstrates how to bind a PDF with FormEditor, add a required text field named "ApplicantName"
-// on page three, and save the updated document.
+// Shows how to bind a PDF with the FormEditor facade, add a required text field on page three, and
+// save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
+using Aspose.Pdf.Annotations;
 
 class Program
 {
@@ -22,29 +24,34 @@ class Program
             return;
         }
 
-        // Bind the PDF to a FormEditor instance and add a required text field on page 3
-        using (FormEditor formEditor = new FormEditor())
+        try
         {
-            formEditor.BindPdf(inputPath);
-
-            // Ensure the document has at least three pages
-            if (formEditor.Document.Pages.Count < 3)
+            // Create FormEditor facade and bind it to the source PDF
+            using (FormEditor editor = new FormEditor())
             {
-                Console.Error.WriteLine("The PDF does not contain a third page.");
-                return;
+                editor.BindPdf(inputPath);
+
+                // Define the rectangle for the text field on page 3 (llx, lly, urx, ury)
+                float llx = 100f;
+                float lly = 500f;
+                float urx = 300f;
+                float ury = 520f;
+
+                // Add a text field named "ApplicantName" on page 3
+                editor.AddField(FieldType.Text, "ApplicantName", 3, llx, lly, urx, ury);
+
+                // Mark the field as required
+                editor.SetFieldAttribute("ApplicantName", PropertyFlag.Required);
+
+                // Save the modified PDF
+                editor.Save(outputPath);
             }
 
-            // Add a text field named "ApplicantName" on page 3
-            // Parameters: FieldType, name, pageNumber, llx, lly, urx, ury
-            formEditor.AddField(FieldType.Text, "ApplicantName", 3, 100, 500, 300, 520);
-
-            // Mark the field as required
-            formEditor.SetFieldAttribute("ApplicantName", PropertyFlag.Required);
-
-            // Save the modified PDF
-            formEditor.Save(outputPath);
+            Console.WriteLine($"Form field added and saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Result saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

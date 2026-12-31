@@ -1,16 +1,15 @@
-// Export PDF Form Field Font Names to Text File
+// Export Form Field Font Names to Text File
 //
-// Loads a PDF, iterates through its form fields, extracts each field's font name from the
-// DefaultAppearance property, and writes the field‑font mapping to a text file.
+// Loads a PDF, iterates through its form fields, retrieves the font name defined in each field's
+// DefaultAppearance, and writes the field‑name‑font pairs to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
-using System.Collections.Generic;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;
-using Aspose.Pdf.Annotations; // for WidgetAnnotation and DefaultAppearance
+using Aspose.Pdf.Annotations; // needed for DefaultAppearance
 
 class Program
 {
@@ -25,36 +24,37 @@ class Program
             return;
         }
 
-        // Load the PDF document (Document, not the Form facade)
+        // Load the PDF document
         Document doc = new Document(pdfPath);
 
         // Ensure the document actually contains a form
         if (doc.Form == null || doc.Form.Fields == null)
         {
-            Console.Error.WriteLine("The PDF does not contain any form fields.");
+            Console.WriteLine("No form fields found in the PDF.");
             return;
         }
 
-        var lines = new List<string>();
-
-        foreach (Field field in doc.Form.Fields)
+        using (StreamWriter writer = new StreamWriter(outputPath, false))
         {
-            // Field name – use PartialName if available, otherwise FullName
-            string fieldName = field?.PartialName ?? field?.FullName ?? "<unnamed>";
-            string fontName = "Unknown";
-
-            // All interactive fields inherit from WidgetAnnotation and expose DefaultAppearance.
-            // The font name is stored in DefaultAppearance.FontName.
-            if (field.DefaultAppearance != null && !string.IsNullOrEmpty(field.DefaultAppearance.FontName))
+            foreach (Field field in doc.Form.Fields)
             {
-                fontName = field.DefaultAppearance.FontName;
+                // Field name – use FullName if available, otherwise Name
+                string fieldName = field.FullName ?? field.Name ?? "<unnamed>";
+                string fontName = "Unknown";
+
+                // All form fields inherit from WidgetAnnotation which exposes DefaultAppearance.
+                // DefaultAppearance contains FontName (string) and Font (Aspose.Pdf.Text.Font).
+                if (field is WidgetAnnotation widget && widget.DefaultAppearance != null)
+                {
+                    // Prefer the explicit FontName; if not set, fall back to the Font object's name.
+                    fontName = !string.IsNullOrEmpty(widget.DefaultAppearance.FontName)
+                        ? widget.DefaultAppearance.FontName
+                        : widget.DefaultAppearance.Font?.FontName ?? "Unknown";
+                }
+
+                writer.WriteLine($"{fieldName}: {fontName}");
             }
-
-            lines.Add($"{fieldName}: {fontName}");
         }
-
-        // Write the field‑font mapping to a text file
-        File.WriteAllLines(outputPath, lines);
 
         Console.WriteLine($"Field fonts exported to '{outputPath}'.");
     }

@@ -1,17 +1,14 @@
-// Add Text Box Field to a PDF Form
+// Add Text Field to PDF Using FormEditor
 //
-// Demonstrates how to load an existing PDF, create a new text box form field at specific
-// coordinates, configure its appearance, add it to a page, and save the modified document using
-// Aspose.Pdf for .NET.
+// Shows how to open an existing PDF with Aspose.Pdf's FormEditor, place a new single‑line text
+// field at given coordinates, optionally style it, and save the modified file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing;
 using Aspose.Pdf;
-using Aspose.Pdf.Forms;
-using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Facades;
 
 class Program
 {
@@ -20,59 +17,48 @@ class Program
         const string inputPath = "input.pdf";
         const string outputPath = "Modified.pdf";
 
+        // Verify source file exists
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Source file not found: {inputPath}");
             return;
         }
 
-        // Coordinates for the new text field (lower‑left X, lower‑left Y, upper‑right X, upper‑right Y)
-        const double llx = 100; // left
-        const double lly = 500; // bottom
-        const double urx = 300; // right
-        const double ury = 550; // top
-
-        // Page number where the field will be placed (1‑based indexing)
-        const int pageNumber = 1;
-
-        // Field name (must be unique within the document)
-        const string fieldName = "NewTextField";
-
-        // Load the existing PDF.
-        Document doc = new Document(inputPath);
-        Page page = doc.Pages[pageNumber];
-
-        // Create the rectangle for the field – fully qualified to avoid ambiguity.
-        Aspose.Pdf.Rectangle fieldRect = new Aspose.Pdf.Rectangle(llx, lly, urx, ury);
-
-        // Construct the text box field.
-        TextBoxField textBox = new TextBoxField(page, fieldRect)
+        try
         {
-            PartialName = fieldName,
-            Value = "Enter text here"
-        };
+            // FormEditor is the facade for form manipulation.
+            using (FormEditor editor = new FormEditor())
+            {
+                // Bind the existing PDF
+                editor.BindPdf(inputPath);
 
-        // ---- Decoration (colors, border, font) ----
-        // Background and border colours use System.Drawing.Color.
-        textBox.Characteristics.Background = System.Drawing.Color.LightGray;
-        textBox.Characteristics.Border = System.Drawing.Color.Black;
+                // Define the rectangle where the new text field will be placed.
+                // Coordinates are in points (1/72 inch) and use 1‑based page indexing.
+                float llx = 100f; // lower‑left X
+                float lly = 500f; // lower‑left Y
+                float urx = 300f; // upper‑right X
+                float ury = 520f; // upper‑right Y
 
-        // Border width and style.
-        textBox.Border = new Border(textBox)
+                // Add a new single‑line text field.
+                // Signature: AddField(FieldType, string name, int page, float llx, float lly, float urx, float ury)
+                editor.AddField(FieldType.Text, "NewTextField", 1, llx, lly, urx, ury);
+
+                // Optional: decorate the field (border, background, font, etc.)
+                // These properties expect System.Drawing.Color, so fully qualify to avoid ambiguity.
+                editor.Facade.BorderColor = System.Drawing.Color.Black;
+                editor.Facade.BackgroundColor = System.Drawing.Color.White;
+                editor.Facade.TextColor = System.Drawing.Color.Black;
+                editor.DecorateField("NewTextField");
+
+                // Save the modified PDF.
+                editor.Save(outputPath);
+            }
+
+            Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
+        }
+        catch (Exception ex)
         {
-            Width = 1,
-            Style = BorderStyle.Solid
-        };
-
-        // Font, size and text colour – DefaultAppearance expects System.Drawing.Color.
-        textBox.DefaultAppearance = new DefaultAppearance("Helvetica", 12, System.Drawing.Color.Black);
-
-        // Add the field to the document's form collection on the desired page.
-        doc.Form.Add(textBox, pageNumber);
-
-        // Save the modified PDF.
-        doc.Save(outputPath);
-
-        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

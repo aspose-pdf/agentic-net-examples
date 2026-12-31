@@ -1,13 +1,12 @@
 // Rename PDF Form Field Using FormEditor
 //
-// Loads a PDF, checks for a form field named 'Address', renames it to 'StreetAddress' with
-// FormEditor, and saves the updated document.
+// Demonstrates how to load a PDF, bind it to a FormEditor, rename a specific form field, and save
+// the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Linq;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -23,30 +22,18 @@ class Program
             return;
         }
 
-        // Read the existing field names with the Form facade (Form has a FieldNames property).
-        using (var form = new Form())
-        {
-            form.BindPdf(inputPath);
-            bool addressExists = form.FieldNames.Contains("Address");
+        // FormEditor does not implement IDisposable, so a plain instance is sufficient.
+        FormEditor formEditor = new FormEditor();
 
-            // FormEditor is used for structural changes such as renaming a field.
-            using (var editor = new FormEditor())
-            {
-                editor.BindPdf(inputPath);
+        // Load the PDF into the editor.
+        formEditor.BindPdf(inputPath);
 
-                if (addressExists)
-                {
-                    editor.RenameField("Address", "StreetAddress");
-                }
-                else
-                {
-                    Console.WriteLine("Field 'Address' not found; no rename performed.");
-                }
+        // Rename the form field from 'Address' to 'StreetAddress'.
+        formEditor.RenameField("Address", "StreetAddress");
 
-                editor.Save(outputPath);
-            }
-        }
+        // Save the updated PDF.
+        formEditor.Save(outputPath);
 
-        Console.WriteLine($"Renamed PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Field renamed and saved to '{outputPath}'.");
     }
 }

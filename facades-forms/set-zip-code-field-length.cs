@@ -1,23 +1,22 @@
-// Set Zip Code Field Length in PDF Form
+// Set Zip Code Field Character Limit in PDF Form
 //
-// Demonstrates how to bind a PDF to FormEditor, set a maximum character limit for a form field, and
-// save the modified document.
+// Shows how to bind a PDF with FormEditor, verify a form field exists, set its maximum character
+// limit to 5, and save the modified PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using System.Linq;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "output24.pdf";
-        const string fieldName  = "ZipCode";
-        const int    maxLength  = 5;
+        const string zipField = "ZipCode";
 
         if (!File.Exists(inputPath))
         {
@@ -25,19 +24,28 @@ class Program
             return;
         }
 
-        // FormEditor implements IDisposable, so wrap it in a using block.
-        using (FormEditor formEditor = new FormEditor())
+        // Bind the PDF with FormEditor (facade)
+        using (FormEditor editor = new FormEditor())
         {
-            // Bind the PDF document to the FormEditor.
-            formEditor.BindPdf(inputPath);
+            editor.BindPdf(inputPath);
 
-            // Set the maximum number of characters allowed for the ZipCode field.
-            formEditor.SetFieldLimit(fieldName, maxLength);
+            // Use the Form facade to check whether the field exists
+            using (Form form = new Form())
+            {
+                form.BindPdf(inputPath);
+                if (form.FieldNames.Contains(zipField))
+                {
+                    // Set the maximum number of characters for the field (5)
+                    editor.SetFieldLimit(zipField, 5);
+                }
+                else
+                {
+                    Console.Error.WriteLine($"Form field '{zipField}' not found in the PDF.");
+                }
+            }
 
-            // Save the updated PDF to the specified output file.
-            formEditor.Save(outputPath);
+            // Save the updated PDF via the editor
+            editor.Save(outputPath);
         }
-
-        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
     }
 }

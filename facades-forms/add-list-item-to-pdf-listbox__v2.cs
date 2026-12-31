@@ -1,9 +1,9 @@
-// Add List Item to PDF ListBox using FormEditor
+// Add List Item to PDF Form ListBox
 //
-// Shows how to bind an existing PDF, add a new entry to a ListBox form field, and save the modified
-// document with Aspose.Pdf's FormEditor.
+// Shows how to open an existing PDF form, add a new entry to a ListBox field using the FormEditor
+// facade, and save the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,7 +16,7 @@ class Program
         const string inputPath  = "survey_form_v2.pdf";
         const string outputPath = "updated_feedback.pdf";
         const string listBoxName = "Feedback";
-        const string newItem     = "Very Satisfied";
+        const string newItem = "Very Satisfied";
 
         if (!File.Exists(inputPath))
         {
@@ -24,20 +24,27 @@ class Program
             return;
         }
 
-        // Create a FormEditor, bind the existing PDF, modify the form, and save.
-        using (FormEditor formEditor = new FormEditor())
+        try
         {
-            // Load the PDF into the editor.
+            // FormEditor is a facade class; it does NOT implement IDisposable.
+            var formEditor = new FormEditor();
+
+            // Load the existing PDF.
             formEditor.BindPdf(inputPath);
 
-            // Add a new list item to the ListBox field named "Feedback".
-            // FormEditor provides AddListItem (not AddListBoxItem) for this purpose.
+            // Add a new list item to the specified ListBox field.
+            // The correct method name is AddListItem (not AddListBoxItem).
             formEditor.AddListItem(listBoxName, newItem);
 
-            // Save the updated PDF.
+            // Save the modified PDF.
             formEditor.Save(outputPath);
-        }
+            formEditor.Close();
 
-        Console.WriteLine($"Updated PDF saved to '{outputPath}'.");
+            Console.WriteLine($"List item added and saved to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

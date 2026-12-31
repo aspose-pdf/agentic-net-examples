@@ -1,9 +1,9 @@
-// Remove Form Field from PDF using FormEditor
+// Remove a Form Field from PDF using FormEditor
 //
-// Demonstrates how to load a PDF, bind it to the FormEditor facade, remove a specific form field,
-// and save the updated document.
+// Demonstrates how to load a PDF, bind it to a FormEditor, delete a specific form field, and save
+// the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,19 +19,19 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
         try
         {
-            // FormEditor is the correct facade for form structure operations
+            // FormEditor implements IDisposable, so wrap it in a using block
             using (FormEditor editor = new FormEditor())
             {
-                // Load the PDF document
+                // Load the PDF document into the editor
                 editor.BindPdf(inputPath);
 
-                // Remove the specified form field – the method is RemoveField, not DeleteField
+                // Remove the form field named "Address"
                 editor.RemoveField(fieldName);
 
                 // Save the modified PDF

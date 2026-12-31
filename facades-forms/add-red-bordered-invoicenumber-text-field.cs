@@ -1,14 +1,12 @@
-// Add Red Bordered InvoiceNumber Text Field to PDF
+// Add Text Field with Red Border and Character Limit
 //
-// The example shows how to bind an existing PDF with FormEditor, create a red‑bordered text field
-// named InvoiceNumber on page 1 at specific coordinates, set a maximum length of 12 characters, and
-// save the result as a new PDF.
+// Shows how to bind an existing PDF, add a text field named InvoiceNumber on page 1, apply a red
+// border, limit the input to 12 characters, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
@@ -16,53 +14,42 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "source.pdf";
+        const string sourcePath = "source.pdf";
         const string outputPath = "output097.pdf";
-        const string fieldName = "InvoiceNumber";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(sourcePath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"Source file not found: {sourcePath}");
             return;
         }
 
-        try
+        // Create a FormEditor instance and bind the existing PDF.
+        FormEditor formEditor = new FormEditor();
+        formEditor.BindPdf(sourcePath);
+
+        // Define the appearance that will be applied to the new field.
+        // Here we only set the border colour to red; other appearance properties can be added as needed.
+        formEditor.Facade = new FormFieldFacade
         {
-            // Create FormEditor and bind the existing PDF.
-            FormEditor editor = new FormEditor();
-            editor.BindPdf(inputPath);
+            BorderColor = System.Drawing.Color.Red,
+            BorderWidth = FormFieldFacade.BorderWidthThin,
+            BorderStyle = FormFieldFacade.BorderStyleSolid
+        };
 
-            // Configure the appearance that will be applied to fields added *after* this assignment.
-            editor.Facade = new FormFieldFacade
-            {
-                BorderColor = System.Drawing.Color.Red,
-                BorderWidth = 1,
-                BorderStyle = FormFieldFacade.BorderStyleSolid // solid line
-            };
+        // Add a text field named "InvoiceNumber" on page 1.
+        // Coordinates are expressed as floats: lower‑left (llx, lly) and upper‑right (urx, ury).
+        formEditor.AddField(FieldType.Text, "InvoiceNumber", 1, 100f, 120f, 250f, 140f);
 
-            // Define the rectangle for the text field (lower‑left and upper‑right coordinates).
-            float llx = 100f;
-            float lly = 120f;
-            float urx = 200f; // width ~100 points (enough for 12 chars)
-            float ury = 140f; // height 20 points
+        // Apply the previously defined facade to the newly created field.
+        formEditor.DecorateField("InvoiceNumber");
 
-            // Add a text field on page 1.
-            editor.AddField(FieldType.Text, fieldName, 1, llx, lly, urx, ury);
+        // Limit the field to a maximum of 12 characters.
+        formEditor.SetFieldLimit("InvoiceNumber", 12);
 
-            // Apply the previously defined facade to the newly added field.
-            editor.DecorateField(fieldName);
+        // Save the modified PDF.
+        formEditor.Save(outputPath);
+        formEditor.Close();
 
-            // Set the maximum length to 12 characters.
-            editor.SetFieldLimit(fieldName, 12);
-
-            // Save the modified PDF.
-            editor.Save(outputPath);
-
-            Console.WriteLine($"PDF saved with text field '{fieldName}' to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"PDF with bound field saved as '{outputPath}'.");
     }
 }

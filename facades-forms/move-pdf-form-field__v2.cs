@@ -1,9 +1,9 @@
 // Move PDF Form Field Using FormEditor
 //
-// Shows how to bind a PDF to FormEditor, move a form field to new coordinates, and save the
-// modified document.
+// Shows how to bind a PDF to Aspose.Pdf.Facades.FormEditor, move a specific form field to new
+// coordinates, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,30 +14,25 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "source.pdf";
+        const string inputPath = "source.pdf";
         const string outputPath = "moved1.pdf";
+        const string fieldName = "FirstName";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // FormEditor is a Facades class used for form field manipulation.
-        // It implements IDisposable, so wrap it in a using block.
+        // Bind the PDF to FormEditor, move the field, and save the result.
         using (FormEditor formEditor = new FormEditor())
         {
-            // Bind the PDF document to the editor.
             formEditor.BindPdf(inputPath);
-
-            // Move the field named "FirstName" to the rectangle (100,150)-(200,250).
-            // Coordinates are in points; lower‑left (llx,lly) and upper‑right (urx,ury).
-            formEditor.MoveField("FirstName", 100, 150, 200, 250);
-
-            // Save the modified PDF.
+            // Move the field to the rectangle defined by lower‑left (100,150) and upper‑right (200,250)
+            formEditor.MoveField(fieldName, 100, 150, 200, 250);
             formEditor.Save(outputPath);
         }
 
-        Console.WriteLine($"Field moved and saved to '{outputPath}'.");
+        Console.WriteLine($"Field '{fieldName}' moved and saved to '{outputPath}'.");
     }
 }

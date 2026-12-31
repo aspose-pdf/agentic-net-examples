@@ -1,9 +1,9 @@
-// Add PhoneNumber Text Field to PDF using FormEditor
+// Add PhoneNumber Text Field to PDF Using FormEditor
 //
-// Demonstrates binding an existing PDF, adding a text form field named "PhoneNumber" on page 1 at
-// specific coordinates, and saving the modified document.
+// Shows how to bind an existing PDF, add a text form field named PhoneNumber on page 1, and save
+// the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,43 +14,29 @@ class Program
 {
     static void Main()
     {
-        const string sourcePath = "source.pdf";
+        const string inputPath = "source.pdf";
         const string outputPath = "output004.pdf";
 
-        if (!File.Exists(sourcePath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Source file not found: {sourcePath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        try
+        // Use FormEditor to manipulate form fields.
+        using (FormEditor formEditor = new FormEditor())
         {
-            // FormEditor does NOT implement IDisposable, so we instantiate it directly.
-            FormEditor editor = new FormEditor();
-
             // Bind the existing PDF document.
-            editor.BindPdf(sourcePath);
+            formEditor.BindPdf(inputPath);
 
-            // Define the rectangle for the text field (lower‑left and upper‑right corners).
-            int pageNumber = 1;
-            // The AddField method expects float values, not double.
-            float llx = 120f;   // lower‑left X
-            float lly = 180f;   // lower‑left Y
-            float urx = 220f;   // upper‑right X
-            float ury = 200f;   // upper‑right Y
-
-            // Add a text field named "PhoneNumber" using the correct FormEditor API.
-            editor.AddField(FieldType.Text, "PhoneNumber", pageNumber, llx, lly, urx, ury);
+            // Add a text field named "PhoneNumber" on page 1.
+            // AddField(FieldType, name, pageNumber, llx, lly, urx, ury)
+            formEditor.AddField(FieldType.Text, "PhoneNumber", 1, 120, 180, 220, 200);
 
             // Save the modified PDF.
-            editor.Save(outputPath);
-            editor.Close();
+            formEditor.Save(outputPath);
+        }
 
-            Console.WriteLine($"Form field added and saved to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Form field added and saved to '{outputPath}'.");
     }
 }

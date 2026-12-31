@@ -1,9 +1,9 @@
-// Add ListBox Field to PDF Form
+// Add ListBox Field to PDF Form Using FormEditor
 //
-// Shows how to bind a PDF with FormEditor, add a ListBox form field on a specific page, populate it
-// with items, and save the modified document.
+// Shows how to bind a PDF to FormEditor, insert a ListBox form field on a specific page, populate
+// it with shift time options, and save the modified PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,21 +23,31 @@ class Program
             return;
         }
 
-        // Create FormEditor and bind the source PDF
+        // Bind the PDF to FormEditor and add a ListBox field on page 2
         using (FormEditor formEditor = new FormEditor())
         {
             formEditor.BindPdf(inputPath);
 
-            // Define the rectangle for the ListBox field (llx, lly, urx, ury)
-            // Note: coordinates are in points (1/72 inch) and page numbers are 1‑based.
-            float llx = 100f, lly = 500f, urx = 200f, ury = 550f;
+            // Define the rectangle where the ListBox will appear (llx, lly, urx, ury)
+            float llx = 100f;
+            float lly = 500f;
+            float urx = 300f;
+            float ury = 600f;
 
-            // Add a ListBox field named "ShiftTimes" on page 2
+            // Items to display in the ListBox
+            string[] items = new string[]
+            {
+                "08:00-12:00",
+                "12:00-16:00",
+                "16:00-20:00",
+                "20:00-00:00"
+            };
+
+            // Add the ListBox field named "ShiftTimes" on page 2
             formEditor.AddField(FieldType.ListBox, "ShiftTimes", 2, llx, lly, urx, ury);
 
-            // Populate the ListBox with items
-            string[] shiftItems = { "Morning", "Afternoon", "Night" };
-            foreach (var item in shiftItems)
+            // Populate the ListBox with its items
+            foreach (var item in items)
             {
                 formEditor.AddListItem("ShiftTimes", item);
             }

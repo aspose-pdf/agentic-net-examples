@@ -1,9 +1,9 @@
-// Add List Item to PDF Form Field and Apply Decoration
+// Add List Item to PDF Form Field and Decorate It
 //
-// Shows how to open a PDF with FormEditor, add a new list item "Extra" to an existing list/combobox
-// field, apply visual styling via FormFieldFacade, and save the updated PDF.
+// Shows how to load a PDF, add a new list item to an existing list box or combo box form field,
+// apply visual styling, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,7 +16,7 @@ class Program
     {
         const string inputPath = "Options.pdf";
         const string outputPath = "OptionsUpdated.pdf";
-        const string fieldName = "Options";
+        const string fieldName = "Options"; // name of the list field in the PDF
 
         if (!File.Exists(inputPath))
         {
@@ -24,37 +24,41 @@ class Program
             return;
         }
 
-        // FormEditor is used for editing/adding fields. It does NOT expose GetField –
-        // reading field values is done via Aspose.Pdf.Facades.Form. To add a new list item
-        // we use FormEditor.AddListItem(name, value). Decoration is applied through the
-        // Facade property followed by DecorateField(name).
+        // FormEditor implements IDisposable, so wrap it in a using block
         using (FormEditor editor = new FormEditor())
         {
-            // Load the source PDF
-            editor.BindPdf(inputPath);
-
-            // Prepare visual appearance for the field we are going to modify
-            editor.Facade = new FormFieldFacade
+            try
             {
-                BorderColor = Color.LightGray,
-                // Convert the 0‑1 float RGB values to 0‑255 integer range
-                BackgroundColor = Color.FromArgb(
-                    (int)(0.9 * 255), // Red
-                    (int)(0.9 * 255), // Green
-                    (int)(0.95 * 255) // Blue
-                )
-            };
+                // Load the PDF document
+                editor.BindPdf(inputPath);
 
-            // Add the new list item "Extra" to the existing list/combobox field
-            editor.AddListItem(fieldName, "Extra");
+                // Add a new list item to the existing ListBox/ComboBox field
+                // The overload takes only two arguments: field name and the item value/display text
+                editor.AddListItem(fieldName, "Extra");
 
-            // Apply the visual decoration to the field
-            editor.DecorateField(fieldName);
+                // Set visual appearance for the field (border, background, text color)
+                editor.Facade = new FormFieldFacade
+                {
+                    BorderColor = Color.DarkGray,
+                    BackgroundColor = Color.LightGray,
+                    TextColor = Color.Blue,
+                    BorderWidth = 1,
+                    BorderStyle = FormFieldFacade.BorderStyleSolid,
+                    FontSize = 10,
+                    Alignment = FormFieldFacade.AlignLeft
+                };
 
-            // Save the updated PDF
-            editor.Save(outputPath);
+                // Apply the appearance to the existing field
+                editor.DecorateField(fieldName);
+
+                // Save the updated PDF
+                editor.Save(outputPath);
+                Console.WriteLine($"Updated PDF saved to '{outputPath}'.");
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Error: {ex.Message}");
+            }
         }
-
-        Console.WriteLine($"Updated PDF saved to '{outputPath}'.");
     }
 }

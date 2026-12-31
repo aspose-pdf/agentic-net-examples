@@ -1,9 +1,9 @@
 // Add List Item to PDF Form Field
 //
-// Demonstrates how to bind a PDF to the FormEditor, add a new item to a list-type form field, and
-// save the updated document.
+// Demonstrates loading a PDF, binding a FormEditor, adding a new item to a list box form field, and
+// saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -20,18 +20,23 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Bind the PDF to FormEditor, add the list item, and save
+        // FormEditor implements IDisposable, so use a using block for deterministic disposal
         using (FormEditor formEditor = new FormEditor())
         {
+            // Load the PDF document
             formEditor.BindPdf(inputPath);
+
+            // Add a new item "HR" to the list field named DepartmentList
             formEditor.AddListItem(fieldName, newItem);
+
+            // Save the updated PDF
             formEditor.Save(outputPath);
         }
 
-        Console.WriteLine($"List item added and saved to '{outputPath}'.");
+        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
     }
 }

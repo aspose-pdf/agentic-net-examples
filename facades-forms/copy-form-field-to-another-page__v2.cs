@@ -1,79 +1,60 @@
-// Copy Form Field to Another Page in PDF
+// Copy PDF Form Field to Another Page
 //
-// Shows how to load a PDF, retrieve a TextBoxField, create a duplicate of that field on a different
-// page, and save the combined document.
+// Shows how to read a form field value with the Form facade, duplicate the field on a different
+// page using FormEditor, and save the resulting combined PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Forms;
-using Aspose.Pdf.Text; // Added to resolve TextFragment reference
+using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string sourcePath = "source.pdf";
+        const string inputPath = "source.pdf";
         const string outputPath = "combined.pdf";
 
-        // Ensure the source PDF exists – if not, create a minimal one with the required field.
-        if (!File.Exists(sourcePath))
+        if (!File.Exists(inputPath))
         {
-            CreateSampleSource(sourcePath);
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            return;
         }
 
-        // Load the source PDF into a Document object
-        Document doc = new Document(sourcePath);
-
-        // Make sure there is a second page to host the copied field.
-        if (doc.Pages.Count < 2)
+        // -------------------------------------------------------------------
+        // 1. Read the value of the existing field "EmployeeID" using the Form
+        //    facade (FormEditor cannot read field values).
+        // -------------------------------------------------------------------
+        string fieldValue;
+        using (Form form = new Form())
         {
-            doc.Pages.Add();
+            form.BindPdf(inputPath);
+            fieldValue = form.GetField("EmployeeID") ?? string.Empty;
         }
 
-        // Retrieve the existing field "EmployeeID" from the form.
-        // The field is expected to be a TextBoxField; cast accordingly.
-        TextBoxField originalField = doc.Form["EmployeeID"] as TextBoxField;
-        // Use null‑coalescing to guarantee a non‑null string value.
-        string employeeIdValue = (originalField?.Value?.ToString()) ?? string.Empty;
-
-        // Create a new TextBoxField named "EmployeeIDCopy" on page 2.
-        // Define the rectangle where the field will appear (llx, lly, urx, ury).
-        Rectangle rect = new Rectangle(100, 500, 200, 520);
-        TextBoxField copyField = new TextBoxField(doc.Pages[2], rect)
+        // -------------------------------------------------------------------
+        // 2. Add a copy of the field on page 2 using FormEditor.
+        //    Use the AddField overload that accepts an initial value.
+        // -------------------------------------------------------------------
+        using (FormEditor editor = new FormEditor())
         {
-            PartialName = "EmployeeIDCopy",
-            Value = employeeIdValue
-        };
+            editor.BindPdf(inputPath);
 
-        // Add the new field to the form on page 2 (page numbers are 1‑based).
-        doc.Form.Add(copyField, 2);
+            // Rectangle for the new field (points, 1/72 inch).
+            float llx = 100f; // lower‑left X
+            float lly = 500f; // lower‑left Y
+            float urx = 300f; // upper‑right X
+            float ury = 520f; // upper‑right Y
 
-        // Save the modified PDF
-        doc.Save(outputPath);
+            // Add a text field named "EmployeeIDCopy" on page 2 with the copied value.
+            editor.AddField(FieldType.Text, "EmployeeIDCopy", fieldValue, 2, llx, lly, urx, ury);
 
-        Console.WriteLine($"Field copied and saved to '{outputPath}'.");
-    }
-
-    // Helper: creates a simple PDF with a single TextBoxField called "EmployeeID".
-    private static void CreateSampleSource(string path)
-    {
-        using (Document sample = new Document())
-        {
-            Page page = sample.Pages.Add();
-            // Add a visible label (optional)
-            page.Paragraphs.Add(new TextFragment("Employee ID:"));
-            // Define field rectangle
-            Rectangle fieldRect = new Rectangle(150, 500, 250, 520);
-            TextBoxField field = new TextBoxField(page, fieldRect)
-            {
-                PartialName = "EmployeeID",
-                Value = "12345"
-            };
-            sample.Form.Add(field, 1);
-            sample.Save(path);
+            // Save the modified PDF.
+            editor.Save(outputPath);
         }
+
+        Console.WriteLine($"Combined PDF saved to '{outputPath}'.");
     }
 }

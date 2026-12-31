@@ -1,13 +1,14 @@
-// Add List Items to PDF ListBox using FormEditor
+// Populate ListBox Field in PDF Form
 //
-// Shows how to load a PDF, bind it to Aspose.Pdf.Facades.FormEditor, add items to a ListBox field
-// called "Roles", and save the modified document.
+// Loads a PDF form, locates the "Roles" ListBox field, clears existing options, adds "Admin",
+// "User", and "Guest" items, sets a default selection, and saves the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf;
+using Aspose.Pdf.Forms;
 
 class Program
 {
@@ -22,21 +23,43 @@ class Program
             return;
         }
 
-        // FormEditor does not implement IDisposable, so we instantiate it directly.
-        var editor = new FormEditor();
+        // Load the PDF document
+        Document pdfDoc = new Document(inputPath);
 
-        // Bind the existing PDF document.
-        editor.BindPdf(inputPath);
+        // Verify that the ListBox field "Roles" exists
+        if (!pdfDoc.Form.HasField("Roles"))
+        {
+            Console.Error.WriteLine("ListBox field 'Roles' not found.");
+            return;
+        }
 
-        // Add items to the existing ListBox field named "Roles".
-        // The correct method on FormEditor is AddListItem (not AddListBoxItem).
-        editor.AddListItem("Roles", "Admin");
-        editor.AddListItem("Roles", "User");
-        editor.AddListItem("Roles", "Guest");
+        // Retrieve the field and cast it to ListBoxField
+        var listBox = pdfDoc.Form["Roles"] as ListBoxField;
+        if (listBox == null)
+        {
+            Console.Error.WriteLine("'Roles' field is not a ListBox.");
+            return;
+        }
 
-        // Save the modified PDF.
-        editor.Save(outputPath);
+        // Remove any existing options
+        var existingNames = new System.Collections.Generic.List<string>();
+        foreach (var opt in listBox.Options)
+            existingNames.Add(opt.Name);
+        foreach (var name in existingNames)
+            listBox.DeleteOption(name);
 
-        Console.WriteLine($"Roles list added and saved to '{outputPath}'.");
+        // Add the required items
+        string[] items = { "Admin", "User", "Guest" };
+        foreach (var item in items)
+            listBox.AddOption(item);
+
+        // Optionally set a default selection (first item, 1‑based index)
+        if (listBox.Options.Count > 0)
+            listBox.Selected = 1;
+
+        // Save the modified PDF
+        pdfDoc.Save(outputPath);
+
+        Console.WriteLine($"Modified PDF saved as '{outputPath}'.");
     }
 }

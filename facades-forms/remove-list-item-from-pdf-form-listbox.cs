@@ -1,13 +1,12 @@
-// Remove List Item from PDF Form ListBox
+// Remove List Item from PDF ListBox using FormEditor
 //
-// Loads a PDF form, binds a FormEditor, deletes the "Discount" entry from the "Options" ListBox,
-// and saves the updated PDF.
+// Shows how to bind a PDF with FormEditor, delete a specific item from a ListBox field, and save
+// the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -16,6 +15,8 @@ class Program
     {
         const string inputPath = "invoice_form_v4.pdf";
         const string outputPath = "cleaned_options2.pdf";
+        const string listBoxName = "Options";
+        const string itemToRemove = "Discount";
 
         if (!File.Exists(inputPath))
         {
@@ -23,26 +24,23 @@ class Program
             return;
         }
 
-        // Load the PDF document (wrapped in using for deterministic disposal)
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Bind the FormEditor to the loaded document
-            using (FormEditor formEditor = new FormEditor())
-            {
-                formEditor.BindPdf(doc);
+            // Bind the PDF to the FormEditor facade
+            var formEditor = new FormEditor();
+            formEditor.BindPdf(inputPath);
 
-                // Delete the list item "Discount" from the ListBox named "Options"
-                // Correct method name is DelListItem (not DeleteListItem)
-                formEditor.DelListItem("Options", "Discount");
+            // Remove the specified list item from the ListBox field
+            // FormEditor provides DelListItem(fieldName, itemValue) for this purpose.
+            formEditor.DelListItem(listBoxName, itemToRemove);
 
-                // Save the changes made by FormEditor
-                formEditor.Save(); // optional, changes are already applied to the bound document
-            }
-
-            // Save the modified PDF
-            doc.Save(outputPath);
+            // Save the updated PDF
+            formEditor.Save(outputPath);
+            Console.WriteLine($"Item '{itemToRemove}' removed (if it existed). Saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Cleaned PDF saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }
