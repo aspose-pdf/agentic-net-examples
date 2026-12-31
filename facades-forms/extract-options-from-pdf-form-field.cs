@@ -1,23 +1,22 @@
-// Extract Options from a PDF Form Field
+// Extract List Box Options from PDF Form and Save to Text File
 //
-// Loads a PDF, finds a combo box or list box field named "Question1", retrieves all selectable
-// options, and writes them to a text file.
+// Loads a PDF form, exports its fields to JSON, finds the field named "Question1", extracts its
+// selectable options, and writes each option to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Linq;
-using Aspose.Pdf;
-using Aspose.Pdf.Forms;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using Aspose.Pdf; // Document and Forms API
 
 class Program
 {
     static void Main()
     {
         const string pdfPath = "FormA.pdf";
-        const string outputPath = "Question1Options.txt";
-        const string fieldName = "Question1";
+        const string outputTxt = "Question1Options.txt";
 
         if (!File.Exists(pdfPath))
         {
@@ -25,42 +24,62 @@ class Program
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
+        // Load the PDF document
         using (Document doc = new Document(pdfPath))
         {
-            // Retrieve the form field by name from the document's form fields collection
-            var field = doc.Form?.Fields?.FirstOrDefault(f =>
-                string.Equals(f.Name, fieldName, StringComparison.Ordinal) ||
-                string.Equals(f.FullName, fieldName, StringComparison.Ordinal));
+            // Export form fields to JSON using the Document's Form object (not the facade)
+            using (MemoryStream jsonStream = new MemoryStream())
+            {
+                doc.Form.ExportToJson(jsonStream);
+                jsonStream.Position = 0;
 
-            string[] options = Array.Empty<string>();
+                // Read the JSON text
+                string json;
+                using (StreamReader reader = new StreamReader(jsonStream))
+                {
+                    json = reader.ReadToEnd();
+                }
 
-            if (field is ComboBoxField comboBox)
-            {
-                // ComboBoxField.Options holds the list of selectable values (Option objects)
-                options = comboBox.Options?
-                    .Cast<Option>()
-                    .Select(o => o.Name) // use the display text; use o.Value if export value is needed
-                    .ToArray() ?? Array.Empty<string>();
-            }
-            else if (field is ListBoxField listBox)
-            {
-                // ListBoxField.Options holds the list of selectable values (Option objects)
-                options = listBox.Options?
-                    .Cast<Option>()
-                    .Select(o => o.Name)
-                    .ToArray() ?? Array.Empty<string>();
-            }
+                // Parse JSON to locate the field named "Question1"
+                JsonNode rootNode = JsonNode.Parse(json);
+                JsonArray fieldsArray = rootNode?["Fields"]?.AsArray();
 
-            if (options.Length == 0)
-            {
-                Console.WriteLine($"No options found for field '{fieldName}'.");
-            }
-            else
-            {
-                // Write each option on a separate line
-                File.WriteAllLines(outputPath, options);
-                Console.WriteLine($"Options written to '{outputPath}'.");
+                if (fieldsArray == null)
+                {
+                    Console.Error.WriteLine("No form fields found in the PDF.");
+                    return;
+                }
+
+                foreach (JsonNode fieldNode in fieldsArray)
+                {
+                    string fieldName = fieldNode?["FullName"]?.GetValue<string>();
+                    if (fieldName == "Question1")
+                    {
+                        // Options are stored in the "Options" array for list/combo boxes
+                        JsonArray optionsArray = fieldNode?["Options"]?.AsArray();
+
+                        if (optionsArray == null)
+                        {
+                            Console.WriteLine("Question1 has no selectable options.");
+                            return;
+                        }
+
+                        // Write each option to the output text file
+                        using (StreamWriter writer = new StreamWriter(outputTxt, false))
+                        {
+                            foreach (JsonNode optionNode in optionsArray)
+                            {
+                                string option = optionNode?.GetValue<string>() ?? string.Empty;
+                                writer.WriteLine(option);
+                            }
+                        }
+
+                        Console.WriteLine($"Options for Question1 written to '{outputTxt}'.");
+                        return;
+                    }
+                }
+
+                Console.WriteLine("Field 'Question1' not found in the PDF form.");
             }
         }
     }

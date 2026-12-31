@@ -1,16 +1,15 @@
 // Export PDF Form Field Border Styles to CSV
 //
-// Loads a PDF, iterates through its form fields, extracts each field's border style, width and
-// color, and writes the data to a CSV file.
+// Loads a PDF, iterates through its form fields, extracts each field's border width, color and
+// style, and writes the data to a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing;                     // for Color handling
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;
-using Aspose.Pdf.Annotations;               // for Border and BorderStyle
+using Aspose.Pdf.Annotations; // required for Border, BorderStyle
 
 class Program
 {
@@ -28,49 +27,45 @@ class Program
         // Load the PDF document
         Document doc = new Document(inputPdf);
 
-        // Ensure the document actually contains a form with fields
-        if (doc.Form == null || doc.Form.Fields == null || doc.Form.Fields.Length == 0)
+        // Get the collection of form fields (may be null if the PDF has no form)
+        var fields = doc.Form?.Fields; // Fields is an array (Field[])
+        if (fields == null || fields.Length == 0)
         {
-            Console.Error.WriteLine("No form fields found in the PDF.");
+            Console.WriteLine("No form fields found in the document.");
             return;
         }
 
         using (StreamWriter writer = new StreamWriter(csvPath))
         {
-            // CSV header
-            writer.WriteLine("FieldName,BorderStyle,BorderWidth,BorderColor");
+            // Write CSV header
+            writer.WriteLine("FieldName,BorderWidth,BorderColor,BorderStyle");
 
-            foreach (Field field in doc.Form.Fields)
+            foreach (Field field in fields)
             {
-                // ----- Border Style -----
-                string style = string.Empty;
-                string width = string.Empty;
-                if (field.Border != null)
+                // Field name – use FullName if available, otherwise Name
+                string fieldName = field?.FullName ?? field?.Name ?? string.Empty;
+                string escapedName = fieldName.Contains(",") ? $"\"{fieldName}\"" : fieldName;
+
+                // Border information – the Border property can be null
+                Border border = field?.Border;
+                int width = border?.Width ?? 0; // Width is an int in Aspose.Pdf.Annotations.Border
+
+                // Border color is stored on the annotation (field) itself, not on Border
+                string colorStr = "None";
+                if (field?.Color != null)
                 {
-                    // Border.Style is an enum (BorderStyle)
-                    style = field.Border.Style.ToString();
-                    // Width is an int (or float depending on version)
-                    width = field.Border.Width.ToString();
+                    // Color.ToString() returns something like "RGB(255,0,0)"
+                    colorStr = field.Color.ToString();
                 }
 
-                // ----- Border Color -----
-                string color = string.Empty;
-                // Characteristics holds the colour information (System.Drawing.Color)
-                if (field.Characteristics != null)
-                {
-                    // Convert the System.Drawing.Color to a hex string for CSV readability
-                    color = ColorTranslator.ToHtml(field.Characteristics.Border);
-                }
+                // Border style – may be null, Border.Style is an enum (non‑nullable)
+                string styleStr = border != null ? border.Style.ToString() : "None";
 
-                // Escape field name for CSV
-                string name = field.Name?.Replace("\"", "\"\"") ?? string.Empty;
-                if (name.Contains(",") || name.Contains("\""))
-                    name = $"\"{name}\"";
-
-                writer.WriteLine($"{name},{style},{width},{color}");
+                // Write the CSV line
+                writer.WriteLine($"{escapedName},{width},{colorStr},{styleStr}");
             }
         }
 
-        Console.WriteLine($"Exported border styles to '{csvPath}'.");
+        Console.WriteLine($"Border styles exported to '{csvPath}'.");
     }
 }

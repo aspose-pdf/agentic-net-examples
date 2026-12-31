@@ -1,9 +1,9 @@
 // Fill Radio Button Field in PDF Form
 //
-// Demonstrates loading a PDF, locating the 'PaymentMethod' radio‑button field, selecting the
-// 'CreditCard' option, and saving the updated document.
+// Demonstrates loading a PDF, accessing a radio‑button form field, setting its value to
+// "CreditCard", and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,21 +23,25 @@ class Program
             return;
         }
 
-        // Load the PDF document
-        Document pdfDocument = new Document(inputPath);
+        // Load the PDF document.
+        Document pdfDoc = new Document(inputPath);
 
-        // Locate the radio‑button field and set its selected option
-        if (pdfDocument.Form != null && pdfDocument.Form["PaymentMethod"] is RadioButtonOptionField radioField)
+        // Ensure automatic recalculation of form fields (optional but common).
+        pdfDoc.Form.AutoRecalculate = true;
+
+        // Find the radio‑button field "PaymentMethod" and set its value to "CreditCard".
+        // The value must match the export value of the desired radio button.
+        if (pdfDoc.Form["PaymentMethod"] is RadioButtonField paymentMethodField)
         {
-            radioField.Value = "CreditCard"; // selects the "CreditCard" option
+            paymentMethodField.Value = "CreditCard";
         }
         else
         {
             Console.Error.WriteLine("Radio button field 'PaymentMethod' not found.");
         }
 
-        // Persist the changes
-        pdfDocument.Save(outputPath);
+        // Save the modified PDF.
+        pdfDoc.Save(outputPath);
 
         Console.WriteLine($"Filled PDF saved to '{outputPath}'.");
     }

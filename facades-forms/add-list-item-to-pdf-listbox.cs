@@ -1,24 +1,22 @@
-// Add List Item to PDF ListBox using FormEditor
+// Add ListBox Item to PDF Form using FormEditor
 //
-// Demonstrates how to bind a PDF with FormEditor, add a new option to a ListBox form field, and
-// save the updated document.
+// Shows how to load a PDF, bind it to Aspose.Pdf.Facades.FormEditor, add an option to a ListBox
+// form field, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        // Paths for the source template and the output PDF
         const string templatePath = "template.pdf";
         const string outputPath   = "modified.pdf";
-
-        // Name of the ListBox form field to modify
-        const string listBoxFieldName = "ListBox1";
+        const string listBoxName  = "ListBoxField";   // replace with the actual field name in the PDF
 
         // Verify that the template file exists
         if (!File.Exists(templatePath))
@@ -27,17 +25,16 @@ class Program
             return;
         }
 
-        // FormEditor is a Facade class; it does NOT implement IDisposable,
-        // so we do NOT wrap it in a using block.
+        // FormEditor does not implement IDisposable, so it is created without a using block
         FormEditor formEditor = new FormEditor();
 
-        // Bind the PDF document to the FormEditor instance
+        // Bind the PDF document to the FormEditor
         formEditor.BindPdf(templatePath);
 
-        // Add a new list item "Option A" to the specified ListBox field
-        formEditor.AddListItem(listBoxFieldName, "Option A");
+        // Add a new item to the specified ListBox field
+        formEditor.AddListItem(listBoxName, "Option A");
 
-        // Save the modified PDF to the output path
+        // Save the modified PDF
         formEditor.Save(outputPath);
 
         Console.WriteLine($"Modified PDF saved to '{outputPath}'.");

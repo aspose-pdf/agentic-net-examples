@@ -1,9 +1,9 @@
 // Export PDF Form Fields to XFDF
 //
-// Shows how to bind a PDF containing form fields with Aspose.Pdf.Facades.Form, export the field
-// values to an XFDF file, and close the document.
+// Demonstrates how to bind a PDF containing form fields using Aspose.Pdf.Facades.Form and export
+// those fields to an XFDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,31 +14,28 @@ class Program
     static void Main()
     {
         const string pdfPath = "XFDFSample.pdf";
-        const string xfdfExportPath = "DataExport.xfdf";
+        const string xfdfPath = "DataExport.xfdf";
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        // Form implements IDisposable, so wrap it in a using block.
+        // Form implements IDisposable; using ensures proper cleanup
         using (Form form = new Form())
         {
-            // Bind the PDF document that contains the form fields.
+            // Bind the PDF document containing the form fields
             form.BindPdf(pdfPath);
 
-            // Export the current form field values to an XFDF file.
-            // ExportXfdf expects a Stream, not a file path.
-            using (FileStream xfdfStream = File.Create(xfdfExportPath))
+            // Export all form fields to an XFDF file – ExportXfdf expects a Stream
+            using (FileStream fs = new FileStream(xfdfPath, FileMode.Create, FileAccess.Write))
             {
-                form.ExportXfdf(xfdfStream);
+                form.ExportXfdf(fs);
             }
-
-            // Close the bound PDF file (optional when using 'using', but follows API contract).
-            form.Close();
+            // No explicit Close() needed; Dispose() is called by the using block
         }
 
-        Console.WriteLine($"Form fields exported to '{xfdfExportPath}'.");
+        Console.WriteLine($"Form fields exported to '{xfdfPath}'.");
     }
 }

@@ -1,13 +1,14 @@
-// Fill PDF Form Fields with Their Names using Aspose.Pdf.Facades
+// Fill PDF Form Fields with Their Names
 //
-// Shows how to bind a PDF with the Form facade, iterate over all form fields, fill each field with
-// its own name, and save the updated document.
+// Loads a PDF, iterates through all form fields and sets each field's value to its own name, then
+// saves the modified document as Result.pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf;
+using Aspose.Pdf.Forms;
 
 class Program
 {
@@ -22,22 +23,28 @@ class Program
             return;
         }
 
-        // Use the Form facade to bind the PDF and fill each field with its own name.
-        using (Form form = new Form())
+        // Load the PDF document.
+        Document doc = new Document(inputPath);
+
+        // Ensure the document contains a form.
+        if (doc.Form != null && doc.Form.Fields != null)
         {
-            form.BindPdf(inputPath);
-
-            // The Form facade exposes a FieldNames collection.
-            // To set a field's value use Form.FillField(name, value).
-            foreach (string fieldName in form.FieldNames)
+            // Iterate over all fields and set each field's value to its own name.
+            foreach (Field field in doc.Form.Fields)
             {
-                form.FillField(fieldName, fieldName);
+                // Prefer the explicit Name; fall back to FullName if Name is null.
+                string fieldName = field.Name ?? field.FullName ?? string.Empty;
+                field.Value = fieldName;
             }
-
-            // Save the updated PDF.
-            form.Save(outputPath);
+        }
+        else
+        {
+            Console.WriteLine("The PDF does not contain any form fields.");
         }
 
-        Console.WriteLine($"Filled PDF saved to '{outputPath}'.");
+        // Save the modified PDF.
+        doc.Save(outputPath);
+
+        Console.WriteLine($"PDF saved with filled fields to '{outputPath}'.");
     }
 }

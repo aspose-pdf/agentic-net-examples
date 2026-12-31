@@ -1,9 +1,9 @@
 // Add List Box to PDF Using FormEditor
 //
-// Demonstrates how to bind an existing PDF, set list items, add a ListBox field on a specific page,
-// and save the modified document using Aspose.Pdf's FormEditor.
+// Shows how to bind an existing PDF, define a list box with items, place it on page 1, and save the
+// modified document using Aspose.Pdf FormEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,23 +23,31 @@ class Program
             return;
         }
 
-        // FormEditor implements IDisposable, so wrap it in a using block
-        using (FormEditor editor = new FormEditor())
+        try
         {
-            // Bind the existing PDF document
+            // Create a FormEditor instance and bind the existing PDF.
+            FormEditor editor = new FormEditor();
             editor.BindPdf(inputPath);
 
-            // Items to display in the list box – must be set before adding a ListBox field
-            editor.Items = new[] { "USA", "Canada", "Mexico" };
+            // Define list box items.
+            string[] countries = new[] { "USA", "Canada", "Mexico" };
 
-            // Add a ListBox field named "CountryList" on page 1
-            // Rectangle coordinates: llx, lly, urx, ury
-            editor.AddField(FieldType.ListBox, "CountryList", 1, 100, 100, 250, 150);
+            // For ListBox (and ComboBox) the Items property must be set before adding the field.
+            editor.Items = countries;
 
-            // Save the modified PDF
+            // Add a ListBox field named "CountryList" on page 1.
+            // Coordinates are lower‑left (100,100) and upper‑right (200,120).
+            editor.AddField(FieldType.ListBox, "CountryList", 1, 100, 100, 200, 120);
+
+            // Save the modified PDF.
             editor.Save(outputPath);
-        }
+            editor.Close();
 
-        Console.WriteLine($"List box added and saved to '{outputPath}'.");
+            Console.WriteLine($"List box added and saved to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

@@ -1,9 +1,9 @@
-// Extract Choice Field Options from PDF to Text File
+// Extract Choice Field Options from PDF and Save to Text File
 //
-// Shows how to load a PDF with Aspose.Pdf, locate a choice (ComboBox/ListBox) field named
-// "ColorChoice", retrieve all its option values, and write them line‑by‑line to a text file.
+// Loads a PDF, locates the "ColorChoice" choice field, retrieves all its option display texts, and
+// writes them line‑by‑line to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -17,37 +17,44 @@ class Program
     {
         const string pdfPath = "OptionsForm.pdf";
         const string outputPath = "ColorChoices.txt";
-        const string fieldName = "ColorChoice";
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        // Load the PDF document.
-        using (Document doc = new Document(pdfPath))
+        try
         {
-            // Find the choice field (ComboBox or ListBox) with the given name.
-            var choiceField = doc.Form?.Fields?
-                .FirstOrDefault(f => string.Equals(f.FullName, fieldName, StringComparison.OrdinalIgnoreCase) ||
-                                      string.Equals(f.Name, fieldName, StringComparison.OrdinalIgnoreCase)) as ChoiceField;
-
-            if (choiceField == null)
+            // Load the PDF document (Document implements IDisposable)
+            using (var document = new Document(pdfPath))
             {
-                Console.Error.WriteLine($"Field '{fieldName}' not found or is not a choice field.");
-                return;
+                // Locate the choice field named "ColorChoice"
+                var choiceField = document.Form?.Fields?
+                    .FirstOrDefault(f => string.Equals(f.FullName, "ColorChoice", StringComparison.OrdinalIgnoreCase))
+                    as ChoiceField;
+
+                if (choiceField == null)
+                {
+                    Console.Error.WriteLine("Choice field 'ColorChoice' not found.");
+                    return;
+                }
+
+                // Retrieve the list of option display texts from the field.
+                // choiceField.Options returns an Option[]; we need the Name (display text) of each Option.
+                var options = choiceField.Options != null
+                    ? choiceField.Options.Select(o => o.Name).ToArray()
+                    : Array.Empty<string>();
+
+                // Write each option on a separate line
+                File.WriteAllLines(outputPath, options);
             }
 
-            // Convert the OptionCollection to a string array safely.
-            string[] options = choiceField.Options != null
-                ? choiceField.Options.Cast<string>().ToArray()
-                : Array.Empty<string>();
-
-            // Write the options to a text file, one per line.
-            File.WriteAllLines(outputPath, options);
+            Console.WriteLine($"Color choices have been written to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Options for field '{fieldName}' have been written to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

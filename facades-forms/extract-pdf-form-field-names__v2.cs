@@ -1,9 +1,9 @@
 // Extract PDF Form Field Names and Save to Text File
 //
-// Demonstrates how to load a PDF with Aspose.Pdf.Facades.Form, retrieve all form field names, and
-// write them to a text file, one name per line.
+// Demonstrates how to load a PDF with the Aspose.Pdf.Facades.Form facade, retrieve all form field
+// names, and write them to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
     static void Main()
     {
         const string inputPdf = "input.pdf";
-        const string outputTxt = "form_fields.txt";
+        const string outputTxt = "field_names.txt";
 
         if (!File.Exists(inputPdf))
         {
@@ -22,25 +22,15 @@ class Program
             return;
         }
 
-        try
+        // Load PDF and extract form field names
+        using (Form form = new Form())
         {
-            // Load the PDF into the Form facade
-            using (Form form = new Form())
-            {
-                form.BindPdf(inputPdf);
-
-                // Retrieve all form field names via the FieldNames property
-                string[] fieldNames = form.FieldNames ?? Array.Empty<string>();
-
-                // Write the field names to a text file (one per line)
-                File.WriteAllLines(outputTxt, fieldNames);
-            }
-
-            Console.WriteLine($"Form field names saved to '{outputTxt}'.");
+            form.BindPdf(inputPdf);
+            // The Form facade exposes field names via the FieldNames property (no GetFieldNames method).
+            string[] fieldNames = form.FieldNames;
+            File.WriteAllLines(outputTxt, fieldNames);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Form field names saved to '{outputTxt}'.");
     }
 }

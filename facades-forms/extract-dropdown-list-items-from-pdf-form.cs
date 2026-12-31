@@ -1,66 +1,50 @@
-// Extract Dropdown List Items from PDF Form Field
+// Extract Dropdown List Items from PDF Form and Save to Text File
 //
-// Loads a PDF, locates the 'Country' combo box or list box form field, extracts its option values,
-// and saves them to a text file.
+// Loads a PDF, accesses a ListBox (dropdown) form field, extracts its option names, and writes them
+// line‑by‑line to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Linq;
-using Aspose.Pdf;
-using Aspose.Pdf.Forms;
+using Aspose.Pdf;                     // Document class
+using Aspose.Pdf.Forms;               // ListBoxField, Option, etc.
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string outputPath = "countries.txt";
+        const string inputPdf = "input.pdf";
+        const string outputTxt = "countries.txt";
         const string fieldName = "Country";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Load the PDF document
-        using (Document doc = new Document(pdfPath))
+        // Load the PDF document using Aspose.Pdf.Document (not the Facade Form class)
+        Document pdfDocument = new Document(inputPdf);
+
+        // Retrieve the field from the document's Form collection
+        var field = pdfDocument.Form[fieldName] as ListBoxField;
+        if (field == null)
         {
-            // Find the form field with the given name (FullName or Name)
-            var field = doc.Form?.Fields?.FirstOrDefault(f =>
-                string.Equals(f.FullName, fieldName, StringComparison.OrdinalIgnoreCase) ||
-                string.Equals(f.Name, fieldName, StringComparison.OrdinalIgnoreCase));
-
-            if (field == null)
-            {
-                Console.WriteLine($"Field '{fieldName}' not found in the PDF.");
-                return;
-            }
-
-            // Retrieve the list of items depending on the concrete field type
-            string[] items = null;
-            if (field is ComboBoxField comboBox)
-            {
-                // Options is a collection of Option objects; extract the display name (Name)
-                items = comboBox.Options?.Select(o => o.Name).ToArray();
-            }
-            else if (field is ListBoxField listBox)
-            {
-                // Same extraction for list box fields
-                items = listBox.Options?.Select(o => o.Name).ToArray();
-            }
-
-            if (items == null || items.Length == 0)
-            {
-                Console.WriteLine($"No items found for field '{fieldName}'.");
-                return;
-            }
-
-            // Write each item on a separate line
-            File.WriteAllLines(outputPath, items);
-            Console.WriteLine($"Extracted {items.Length} items to '{outputPath}'.");
+            Console.Error.WriteLine($"Field '{fieldName}' not found or is not a list box.");
+            return;
         }
+
+        // Extract the display names (or export values) from the field's Options collection
+        string[] items = field.Options
+                              .Cast<Option>()
+                              .Select(o => o.Name)   // use o.Value if you need the export value
+                              .ToArray();
+
+        // Write each item on a separate line
+        File.WriteAllLines(outputTxt, items);
+
+        Console.WriteLine($"Dropdown items saved to '{outputTxt}'.");
     }
 }

@@ -1,9 +1,9 @@
-// Copy Outer Form Field from Template to PDF
+// Copy Date Field from Template PDF to Another PDF
 //
-// Shows how to bind a PDF, copy a visible form field from a template PDF onto a specific page, and
-// save the modified document.
+// Demonstrates how to bind a source PDF with FormEditor, copy an outer form field named "Date" from
+// a template PDF onto page 2, and save the resulting document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,38 +13,41 @@ class Program
 {
     static void Main()
     {
-        const string sourcePath   = "source.pdf";   // PDF to be modified (destination)
-        const string templatePath = "template.pdf"; // PDF that contains the field to copy
-        const string outputPath   = "dated.pdf";    // Resulting PDF
-        const string fieldName    = "Date";        // Field to copy
-        const int    targetPage   = 2;              // Page number in destination PDF (1‑based)
+        const string sourcePath   = "source.pdf";
+        const string templatePath = "template.pdf";
+        const string outputPath   = "dated.pdf";
 
         if (!File.Exists(sourcePath))
         {
             Console.Error.WriteLine($"Source file not found: {sourcePath}");
             return;
         }
-
         if (!File.Exists(templatePath))
         {
             Console.Error.WriteLine($"Template file not found: {templatePath}");
             return;
         }
 
-        // Bind the destination PDF (the one we want to edit).
-        using (FormEditor editor = new FormEditor())
+        try
         {
+            // FormEditor does not implement IDisposable; instantiate directly.
+            FormEditor editor = new FormEditor();
+
+            // Bind the source PDF to the editor.
             editor.BindPdf(sourcePath);
 
-            // Copy the outer (visible) field named "Date" from the template PDF onto the
-            // specified page of the destination PDF. The overload that accepts the template
-            // path, field name and target page is the correct one for the current API.
-            editor.CopyOuterField(templatePath, fieldName, targetPage);
+            // Copy the outer field named "Date" from the template PDF to page 2.
+            // Use CopyOuterField (there is no CopyField method).
+            editor.CopyOuterField(templatePath, "Date", 2);
 
-            // Save the modified PDF to the desired output location.
+            // Save the resulting PDF.
             editor.Save(outputPath);
-        }
 
-        Console.WriteLine($"Field '{fieldName}' copied to page {targetPage} and saved as '{outputPath}'.");
+            Console.WriteLine($"Dated PDF saved to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

@@ -1,85 +1,69 @@
 // Export PDF Form Field Font Details to XML
 //
-// Shows how to read the font name, size, and color of each form field in a PDF using
-// Aspose.Pdf.Facades.Form and write the information to an XML file.
+// Loads a PDF, iterates through its form fields, extracts each field's font name and size from the
+// default appearance, and writes the information to a fonts.xml file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Linq;
 using System.Xml.Linq;
-using System.Drawing;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
-using Aspose.Pdf.Forms; // for TextBoxField and other field types
-
-// Alias the Facade Form to avoid ambiguity with Aspose.Pdf.Forms.Form
-using FacadeForm = Aspose.Pdf.Facades.Form;
+using Aspose.Pdf.Forms;
+using Aspose.Pdf.Text;
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string xmlPath = "fonts.xml";
+        const string inputPdfPath = "input.pdf";
+        const string outputXmlPath = "fonts.xml";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        // Load the PDF document (needed to read font information)
-        Document pdfDocument = new Document(pdfPath);
-
-        // Use the Form facade to obtain the list of field names
-        using (FacadeForm formFacade = new FacadeForm(pdfDocument))
+        // Load the PDF document
+        using (Document doc = new Document(inputPdfPath))
         {
-            string[] fieldNames = formFacade.FieldNames; // property, not a method
-
-            // Prepare XML document
-            XDocument doc = new XDocument(new XElement("Fonts"));
-
-            foreach (string fieldName in fieldNames)
+            // Ensure the document actually contains a form
+            if (doc.Form == null || doc.Form.Fields == null || !doc.Form.Fields.Any())
             {
-                // Find the corresponding field object in the document model
-                var field = pdfDocument.Form?.Fields?.FirstOrDefault(f => f.PartialName == fieldName);
-                if (field == null)
-                    continue; // No matching field found
-
-                // Only TextBoxField (and its descendants) expose DefaultAppearance with font info
-                var textBox = field as TextBoxField;
-                if (textBox?.DefaultAppearance == null)
-                    continue; // No appearance information – skip
-
-                var appearance = textBox.DefaultAppearance;
-
-                // Extract font name, size and color from DefaultAppearance
-                string fontName = appearance.FontName ?? string.Empty;
-                double fontSize = appearance.FontSize;
-                string colorString = string.Empty;
-                if (appearance.TextColor != null)
-                {
-                    // TextColor is System.Drawing.Color
-                    var c = appearance.TextColor;
-                    colorString = $"{c.R},{c.G},{c.B}";
-                }
-
-                // Build XML element for this field
-                XElement fieldElement = new XElement("Field",
-                    new XAttribute("Name", fieldName),
-                    new XElement("FontName", fontName),
-                    new XElement("FontSize", fontSize),
-                    new XElement("FontColor", colorString)
-                );
-
-                doc.Root?.Add(fieldElement);
+                Console.WriteLine("No form fields found in the PDF.");
+                return;
             }
 
-            // Save the XML file
-            doc.Save(xmlPath);
-            Console.WriteLine($"Font details exported to '{xmlPath}'.");
+            // Prepare XML document
+            XDocument xmlDoc = new XDocument(new XElement("Fonts"));
+
+            foreach (Field field in doc.Form.Fields)
+            {
+                // DefaultAppearance holds font information directly (no TextState)
+                var da = field.DefaultAppearance;
+                if (da == null)
+                    continue; // No appearance information for this field
+
+                string fontName = da.FontName ?? string.Empty;
+                double fontSize = da.FontSize;
+
+                // Optionally resolve the Font object if you need more details
+                // Font font = FontRepository.FindFont(fontName);
+
+                XElement fieldElement = new XElement("Field",
+                    new XAttribute("Name", field.Name ?? string.Empty),
+                    new XElement("FontName", fontName),
+                    new XElement("FontSize", fontSize.ToString())
+                );
+
+                xmlDoc.Root.Add(fieldElement);
+            }
+
+            // Save the XML document
+            xmlDoc.Save(outputXmlPath);
+            Console.WriteLine($"Font details exported to '{outputXmlPath}'.");
         }
     }
 }

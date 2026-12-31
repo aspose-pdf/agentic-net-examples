@@ -1,9 +1,9 @@
-// Set Signature Field Appearance with FormEditor
+// Set Signature Field Appearance in PDF
 //
-// Opens a PDF, uses the FormEditor facade to apply printable and read‑only annotation flags to the
-// "Signature" form field, and saves the result as a new PDF.
+// Shows how to open a PDF, use FormEditor to set the appearance of a form field (Signature) with
+// AnnotationFlags, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,27 +23,19 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF and edit form fields using FormEditor (Facades API)
+        using (FormEditor formEditor = new FormEditor())
         {
-            // Initialize the FormEditor facade and bind the PDF
-            var formEditor = new FormEditor();
             formEditor.BindPdf(inputPath);
 
-            // "Visible" is the default state; combine only the flags you need.
-            // Here we want the field to be printable and read‑only.
-            AnnotationFlags flags = AnnotationFlags.Print | AnnotationFlags.ReadOnly;
-
-            // Apply the appearance flags to the "Signature" form field
-            formEditor.SetFieldAppearance("Signature", flags);
+            // Set the appearance of the form field named "Signature"
+            // Visibility is the default state; we only need to ensure it is printable.
+            formEditor.SetFieldAppearance("Signature", AnnotationFlags.Print);
 
             // Save the modified PDF
             formEditor.Save(outputPath);
+        }
 
-            Console.WriteLine($"Signed PDF saved to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Signed PDF saved to '{outputPath}'.");
     }
 }

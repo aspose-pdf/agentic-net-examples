@@ -1,57 +1,51 @@
-// Copy Outer Form Field to Specific Page
+// Copy Outer Form Field from Template to PDF Page
 //
-// Shows how to bind a PDF, copy an outer form field from a template PDF onto a designated page, and
-// save the modified document using Aspose.Pdf.Facades.
+// Shows how to bind a source PDF, copy an outer form field from a template PDF onto a specific
+// page, and save the modified document using Aspose.Pdf.Facades.FormEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string sourcePath   = "source.pdf";
-        const string templatePath = "template.pdf";
-        const string outputPath   = "approved.pdf";
-        const string fieldName    = "Approval";
-        const int    targetPage   = 3;
+        const string sourcePdf   = "source.pdf";
+        const string templatePdf = "template.pdf";
+        const string outputPdf   = "approved.pdf";
+        const string fieldName   = "Approval";
+        const int    targetPage  = 3;
 
         // Verify input files exist
-        if (!File.Exists(sourcePath))
+        if (!File.Exists(sourcePdf))
         {
-            Console.Error.WriteLine($"Source file not found: {sourcePath}");
+            Console.Error.WriteLine($"Source file not found: {sourcePdf}");
             return;
         }
-        if (!File.Exists(templatePath))
+        if (!File.Exists(templatePdf))
         {
-            Console.Error.WriteLine($"Template file not found: {templatePath}");
+            Console.Error.WriteLine($"Template file not found: {templatePdf}");
             return;
         }
 
-        try
+        // FormEditor works directly with PDF files; no Document object is needed.
+        using (FormEditor formEditor = new FormEditor())
         {
-            // FormEditor does NOT implement IDisposable, so no using block.
-            FormEditor formEditor = new FormEditor();
+            // Bind the source PDF to the editor.
+            formEditor.BindPdf(sourcePdf);
 
-            // Bind the editor to the source PDF.
-            formEditor.BindPdf(sourcePath);
-
-            // Copy the outer form field named "Approval" from the template PDF
-            // onto page 3 of the bound document.
-            // Use CopyOuterField (the correct API) instead of the non‑existent CopyFormField.
-            formEditor.CopyOuterField(templatePath, fieldName, targetPage);
+            // Copy the outer field named "Approval" from the template PDF onto page 3 of the source PDF.
+            // The correct method is CopyOuterField (there is no CopyField).
+            formEditor.CopyOuterField(templatePdf, fieldName, targetPage);
 
             // Save the modified PDF.
-            formEditor.Save(outputPath);
+            formEditor.Save(outputPdf);
+        }
 
-            Console.WriteLine($"Field '{fieldName}' copied to page {targetPage} and saved as '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Field '{fieldName}' copied to page {targetPage} and saved as '{outputPdf}'.");
     }
 }

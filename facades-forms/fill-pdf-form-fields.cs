@@ -1,14 +1,13 @@
-// Fill PDF Form Fields and Save Document
+// Fill PDF Form Fields Using Aspose.Pdf.Facades.Form
 //
-// Loads a PDF, fills the Name, Email, and Phone form fields with sample data, and saves the updated
-// file as MultiFill.pdf.
+// Demonstrates how to bind an existing PDF, fill its form fields (Name, Email, Phone) with sample
+// data, and save the result as a new PDF using the Aspose.Pdf.Facades.Form class.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
-using Aspose.Pdf.Forms;
+using Aspose.Pdf.Facades;
 
 class Program
 {
@@ -23,38 +22,21 @@ class Program
             return;
         }
 
-        // Load the PDF document.
-        Document pdfDocument = new Document(inputPath);
-
-        // Ensure the document actually contains a form.
-        if (pdfDocument.Form == null || pdfDocument.Form.Fields == null)
+        // Form facade implements IDisposable – use a using block.
+        using (Form pdfForm = new Form())
         {
-            Console.Error.WriteLine("The PDF does not contain any form fields.");
-            return;
+            // Bind the existing PDF that contains the form fields.
+            pdfForm.BindPdf(inputPath);
+
+            // Fill the required fields. The correct method for the current Aspose.PDF version is FillField.
+            pdfForm.FillField("Name", "John Doe");
+            pdfForm.FillField("Email", "john.doe@example.com");
+            pdfForm.FillField("Phone", "+1-555-123-4567");
+
+            // Save the filled PDF to a new file.
+            pdfForm.Save(outputPath);
         }
-
-        // Fill the required fields.
-        SetFieldValue(pdfDocument, "Name", "John Doe");
-        SetFieldValue(pdfDocument, "Email", "john.doe@example.com");
-        SetFieldValue(pdfDocument, "Phone", "+1-555-1234");
-
-        // Save the updated PDF.
-        pdfDocument.Save(outputPath);
 
         Console.WriteLine($"Form fields filled and saved to '{outputPath}'.");
-    }
-
-    private static void SetFieldValue(Document doc, string fieldName, string value)
-    {
-        // Document.Form indexer returns a Field object. Cast to Field to access the Value property.
-        Field field = doc.Form[fieldName] as Field;
-        if (field != null)
-        {
-            field.Value = value;
-        }
-        else
-        {
-            Console.Error.WriteLine($"Field '{fieldName}' not found in the PDF.");
-        }
     }
 }

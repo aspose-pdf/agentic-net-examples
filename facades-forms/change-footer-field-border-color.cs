@@ -1,12 +1,13 @@
 // Change Footer Field Border Color Using FormEditor
 //
-// Shows how to open a PDF with FormEditor, set the border color, width and style for the "Footer"
-// form field, and save the modified document as FooterBorder.pdf.
+// Shows how to verify a form field exists and then modify its border and background colors with
+// FormEditor and FormFieldFacade, saving the updated PDF as FooterBorder.pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Drawing; // kept for possible other usages, but colors are fully qualified
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
@@ -16,38 +17,42 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "FooterBorder.pdf";
-        const string fieldName = "Footer";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        try
+        // Verify that the field "Footer" exists using the Form facade (reading is not done via FormEditor)
+        using (var form = new Form())
         {
-            // Load the PDF with FormEditor and decorate the specified field
-            using (FormEditor editor = new FormEditor())
+            form.BindPdf(inputPath);
+            if (!form.FieldNames.Contains("Footer"))
             {
-                editor.BindPdf(inputPath);
-
-                // Configure the appearance on the editor's Facade
-                editor.Facade.BorderColor = System.Drawing.Color.Gray;               // System.Drawing.Color
-                editor.Facade.BorderWidth = 1f;                                      // float, 1 point
-                editor.Facade.BorderStyle = FormFieldFacade.BorderStyleSolid;       // int constant
-
-                // Apply the appearance to the target field
-                editor.DecorateField(fieldName);
-
-                // Save the modified PDF
-                editor.Save(outputPath);
+                Console.Error.WriteLine("Form field 'Footer' not found.");
+                return;
             }
-
-            Console.WriteLine($"Modified PDF saved as '{outputPath}'.");
         }
-        catch (Exception ex)
+
+        // Edit the appearance of the existing field with FormEditor
+        using (var editor = new FormEditor())
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            editor.BindPdf(inputPath);
+
+            // Configure the decoration that will be applied to the field
+            editor.Facade = new FormFieldFacade
+            {
+                BorderColor = System.Drawing.Color.Gray,
+                BorderWidth = 1,               // 1 point width
+                BackgroundColor = System.Drawing.Color.LightGray
+            };
+
+            // Apply the decoration to the field named "Footer"
+            editor.DecorateField("Footer");
+
+            // Save the modified PDF
+            editor.Save(outputPath);
         }
     }
 }

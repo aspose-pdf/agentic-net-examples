@@ -1,14 +1,13 @@
-// Set Maximum Length for PDF TextBox Field
+// Set Maximum Character Limit for PDF Form Field
 //
-// Demonstrates how to load a PDF form, locate a TextBox field named "Location", set its maximum
-// character limit to 12, and save the updated document.
+// Shows how to bind an existing PDF, apply a character length restriction to a text form field, and
+// save the modified document using Aspose.Pdf's FormEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
-using Aspose.Pdf.Forms;
+using Aspose.Pdf.Facades;
 
 class Program
 {
@@ -16,6 +15,8 @@ class Program
     {
         const string inputPath = "schedule_form_v3.pdf";
         const string outputPath = "location_limited.pdf";
+        const string fieldName = "Location";
+        const int maxLength = 12;
 
         if (!File.Exists(inputPath))
         {
@@ -23,30 +24,29 @@ class Program
             return;
         }
 
-        // Load the PDF document
-        Document pdfDocument = new Document(inputPath);
-
-        // Retrieve the form field named "Location"
-        if (pdfDocument.Form.HasField("Location"))
+        try
         {
-            // The Form collection returns a WidgetAnnotation; cast to TextBoxField
-            if (pdfDocument.Form["Location"] is TextBoxField textBox)
-            {
-                // Set maximum character length – the correct property name is MaxLen
-                textBox.MaxLen = 12;
-            }
-            else
-            {
-                Console.Error.WriteLine("The field 'Location' exists but is not a TextBoxField.");
-            }
-        }
-        else
-        {
-            Console.Error.WriteLine("The field 'Location' does not exist in the PDF.");
-        }
+            // FormEditor does not implement IDisposable; instantiate directly.
+            FormEditor editor = new FormEditor();
 
-        // Save the modified PDF
-        pdfDocument.Save(outputPath);
-        Console.WriteLine($"Saved modified PDF to '{outputPath}'.");
+            // Bind the existing PDF document.
+            editor.BindPdf(inputPath);
+
+            // Set the maximum character limit for the specified text field.
+            // FormEditor provides SetFieldLimit(name, limit) for this purpose.
+            editor.SetFieldLimit(fieldName, maxLength);
+
+            // Save the modified PDF.
+            editor.Save(outputPath);
+
+            // Optionally close the editor (releases internal resources).
+            editor.Close();
+
+            Console.WriteLine($"Saved modified PDF to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

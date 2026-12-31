@@ -1,10 +1,9 @@
 // Add Footer Text Field to Each PDF Page
 //
-// Demonstrates how to bind an existing PDF with Aspose.Pdf.Facades.FormEditor, add a single‑line
-// footer text field to every page, set its alignment to justified, and save the result as
-// Footer.pdf.
+// Demonstrates how to bind a PDF with FormEditor, add a justified footer text field to every page,
+// and save the modified document as Footer.pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -17,6 +16,7 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "Footer.pdf";
+        const string fieldBaseName = "FooterField";
 
         if (!File.Exists(inputPath))
         {
@@ -24,38 +24,39 @@ class Program
             return;
         }
 
-        // Load the document to obtain the number of pages.
+        // Load the document to obtain page dimensions
         Document doc = new Document(inputPath);
-        int pageCount = doc.Pages.Count;
+        float footerHeight = 20f; // points (float required by FormEditor)
 
-        // Create a FormEditor and bind the existing PDF.
-        FormEditor editor = new FormEditor();
-        editor.BindPdf(inputPath);
-
-        // Add a footer text field to each page.
-        for (int page = 1; page <= pageCount; page++)
+        // Create FormEditor and bind the source PDF
+        using (FormEditor editor = new FormEditor())
         {
-            // Rectangle coordinates for the footer field (left, bottom, right, top).
-            // AddField expects **float** values, not double.
-            float llx = 50f;   // lower‑left X
-            float lly = 20f;   // lower‑left Y
-            float urx = 545f;  // upper‑right X
-            float ury = 45f;   // upper‑right Y
+            editor.BindPdf(inputPath);
 
-            string fieldName = $"Footer_{page}";
-            string defaultValue = string.Empty; // empty default value
+            int pageCount = doc.Pages.Count;
+            for (int i = 1; i <= pageCount; i++)
+            {
+                // Get size of the current page
+                float pageWidth = (float)doc.Pages[i].PageInfo.Width;
+                float pageHeight = (float)doc.Pages[i].PageInfo.Height;
 
-            // Add a single‑line text field.
-            editor.AddField(FieldType.Text, fieldName, defaultValue, page, llx, lly, urx, ury);
+                // Position the footer at the bottom of the page
+                float llx = 0f;                 // left‑most coordinate
+                float lly = 0f;                 // bottom‑most coordinate
+                float urx = pageWidth;          // right‑most coordinate (full width)
+                float ury = footerHeight;       // top of the footer rectangle
 
-            // Set the field's text alignment to justified.
-            editor.SetFieldAlignment(fieldName, (int)HorizontalAlignment.Justify);
+                string fieldName = $"{fieldBaseName}{i}";
+                // Add a text field (empty initial value) on the current page
+                editor.AddField(FieldType.Text, fieldName, i, llx, lly, urx, ury);
+                // Set justified alignment for the field's content (3 = Justify)
+                editor.SetFieldAlignment(fieldName, 3);
+            }
+
+            // Save the modified PDF
+            editor.Save(outputPath);
         }
 
-        // Save the modified PDF.
-        editor.Save(outputPath);
-        editor.Close();
-
-        Console.WriteLine($"Footer PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Footer added and saved to '{outputPath}'.");
     }
 }

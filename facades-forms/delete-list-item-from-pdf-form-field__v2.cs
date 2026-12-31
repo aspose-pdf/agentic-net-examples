@@ -1,9 +1,9 @@
 // Delete List Item from PDF Form Field
 //
-// Demonstrates loading a PDF, binding the FormEditor facade, removing a specific list item ("HR")
-// from a list box field, and saving the modified document.
+// Demonstrates how to load a PDF, bind a FormEditor, remove a specific list item ("HR") from a list
+// field, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -25,20 +25,23 @@ class Program
             return;
         }
 
-        // Load the PDF document; using ensures deterministic disposal
-        using (Document pdfDoc = new Document(inputPath))
+        // Load the PDF document inside a using block for deterministic disposal
+        using (Document doc = new Document(inputPath))
         {
-            // Bind the FormEditor facade to the loaded document
-            FormEditor formEditor = new FormEditor();
-            formEditor.BindPdf(pdfDoc);
+            // Bind the FormEditor to the loaded document
+            using (FormEditor formEditor = new FormEditor())
+            {
+                formEditor.BindPdf(doc);
 
-            // Delete the list item "HR" from the list field "DepartmentList"
-            formEditor.DelListItem(fieldName, itemToDelete);
+                // Delete the list item "HR" from the list field "DepartmentList"
+                // The correct method name is DelListItem (not DeleteListItem)
+                formEditor.DelListItem(fieldName, itemToDelete);
 
-            // Save the modified PDF
-            pdfDoc.Save(outputPath);
+                // Save the modified PDF
+                formEditor.Save(outputPath);
+            }
         }
 
-        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
+        Console.WriteLine($"List item \"{itemToDelete}\" removed from field \"{fieldName}\". Saved as {outputPath}");
     }
 }

@@ -1,14 +1,14 @@
 // Add Required ListBox Field to PDF Form
 //
-// Shows how to use Aspose.Pdf's FormEditor to insert a ListBox named "Country" on the first page of
-// a PDF form, populate its items, mark it as required, and save the updated document.
+// Shows how to open an existing PDF, add a required ListBox form field named "Country" on the first
+// page, populate its options, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf.Forms;
 
 class Program
 {
@@ -23,36 +23,28 @@ class Program
             return;
         }
 
-        // Load the PDF document
+        // Load the existing PDF document.
         Document doc = new Document(inputPath);
 
-        // Create a FormEditor and bind it to the loaded document
-        using (FormEditor editor = new FormEditor())
-        {
-            editor.BindPdf(doc);
+        // Define the rectangle where the ListBox will appear on page 1.
+        // Rectangle constructor: lower‑left X, lower‑left Y, upper‑right X, upper‑right Y.
+        Rectangle rect = new Rectangle(100, 600, 300, 650);
 
-            // Rectangle where the ListBox will be placed (llx, lly, urx, ury)
-            float llx = 100f, lly = 500f, urx = 200f, ury = 550f;
+        // Create a ListBox field named "Country".
+        ListBoxField countryField = new ListBoxField(doc.Pages[1], rect);
+        countryField.PartialName = "Country";
+        countryField.Required = true; // Mark the field as required.
 
-            // Add a ListBox field named "Country" on page 1
-            editor.AddField(FieldType.ListBox, "Country", 1, llx, lly, urx, ury);
+        // Populate the ListBox options using AddOption (Items does not exist).
+        countryField.AddOption("USA");
+        countryField.AddOption("Canada");
+        countryField.AddOption("UK");
+        countryField.AddOption("Australia");
 
-            // Populate the ListBox items
-            string[] countryItems = { "USA", "Canada", "UK", "Australia" };
-            foreach (var item in countryItems)
-                editor.AddListItem("Country", item);
+        // Add the field to the document's form on page 1.
+        doc.Form.Add(countryField, 1);
 
-            // Persist the changes made by the editor
-            editor.Save();
-        }
-
-        // Mark the field as required
-        if (doc.Form["Country"] != null)
-        {
-            doc.Form["Country"].Required = true;
-        }
-
-        // Save the modified PDF
+        // Save the modified PDF.
         doc.Save(outputPath);
 
         Console.WriteLine($"Form with required ListBox saved to '{outputPath}'.");

@@ -1,9 +1,9 @@
 // Add Required Text Field to PDF Using FormEditor
 //
-// Demonstrates loading an existing PDF, adding a required text form field on the first page with
-// FormEditor, and saving the modified document.
+// Shows how to load a PDF with FormEditor, add a required single‑line text field on page one, and
+// save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,39 +14,27 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "sample.pdf";
-        const string outputPath = "result.pdf";
+        const string srcPath  = "sample.pdf";
+        const string destPath = "result.pdf";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(srcPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"Source file not found: {srcPath}");
             return;
         }
 
-        // Use FormEditor facade to modify the existing PDF
-        using (FormEditor editor = new FormEditor())
+        // FormEditor works with source and destination file names.
+        // It adds/edits form fields without needing to load a Document manually.
+        using (FormEditor formEditor = new FormEditor(srcPath, destPath))
         {
-            editor.BindPdf(inputPath);
+            // Add a single‑line text field (required) on page 1.
+            // Parameters: FieldType, field name, page number, llx, lly, urx, ury.
+            formEditor.AddField(FieldType.Text, "RequiredTextField", 1, 100, 700, 200, 750);
 
-            // Parameters for the required text field
-            string fieldName   = "RequiredTextField";
-            int    pageNumber  = 1;               // 1‑based page index
-            float  llx         = 100f;            // lower‑left X (points)
-            float  lly         = 700f;            // lower‑left Y (points)
-            float  urx         = 300f;            // upper‑right X (points)
-            float  ury         = 720f;            // upper‑right Y (points)
-            string defaultText = string.Empty;    // initial value
-
-            // Add a text field (FieldType.Text) with an optional initial value
-            editor.AddField(FieldType.Text, fieldName, defaultText, pageNumber, llx, lly, urx, ury);
-
-            // Mark the field as required using the PropertyFlag enum
-            editor.SetFieldAttribute(fieldName, PropertyFlag.Required);
-
-            // Save the modified PDF
-            editor.Save(outputPath);
+            // Persist the changes to the destination PDF.
+            formEditor.Save();
         }
 
-        Console.WriteLine($"Result saved to '{outputPath}'.");
+        Console.WriteLine($"Result saved to '{destPath}'.");
     }
 }

@@ -1,9 +1,9 @@
-// Bind AcroForm PDF and Fill Using DataTable
+// Bind AcroForm PDF to AutoFiller and Populate from DataTable
 //
-// Shows how to bind a loaded AcroForm PDF to the AutoFiller facade, import a DataTable whose column
-// names match form fields, and save the populated PDF.
+// Demonstrates binding an existing AcroForm PDF to AutoFiller, importing field values from a
+// DataTable, and saving the filled PDF to disk.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.Data;
@@ -15,46 +15,44 @@ class Program
 {
     static void Main()
     {
-        // Paths for input AcroForm PDF and output filled PDF
+        // Paths for the source AcroForm PDF and the filled output PDF
         const string inputPdfPath  = "template_acroform.pdf";
         const string outputPdfPath = "filled_output.pdf";
 
-        // Verify the template exists
+        // Verify that the source PDF exists
         if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Template PDF not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Source PDF not found: {inputPdfPath}");
             return;
         }
 
-        // Create a synthetic DataTable whose column names match the form field names
+        // Create a synthetic DataTable with column names matching the form field names
         DataTable formData = new DataTable();
-        formData.Columns.Add("Name", typeof(string));
-        formData.Columns.Add("Date", typeof(string));
-        formData.Columns.Add("Amount", typeof(string));
+        formData.Columns.Add("FirstName", typeof(string));
+        formData.Columns.Add("LastName",  typeof(string));
+        formData.Columns.Add("Email",     typeof(string));
+        formData.Columns.Add("Phone",     typeof(string));
+        formData.Rows.Add("John", "Doe", "john.doe@example.com", "555-1234");
 
-        // Add a single row of sample data
-        formData.Rows.Add("John Doe", DateTime.Today.ToShortDateString(), "$123.45");
-
-        // Load the AcroForm PDF inside a using block for deterministic disposal
-        using (Document pdfDocument = new Document(inputPdfPath))
+        // Load the AcroForm PDF and bind it to AutoFiller
+        using (Document pdfDoc = new Document(inputPdfPath))
+        using (AutoFiller filler = new AutoFiller())
         {
-            // Initialize the AutoFiller facade
-            using (AutoFiller filler = new AutoFiller())
-            {
-                // Bind the loaded PDF to the filler
-                filler.BindPdf(pdfDocument);
+            // Bind the loaded PDF document to the filler
+            filler.BindPdf(pdfDoc);
 
-                // Import the DataTable – this populates fields whose PartialName matches column names
-                filler.ImportDataTable(formData);
+            // Import the DataTable – each column name must match a field PartialName
+            filler.ImportDataTable(formData);
 
-                // Save the filled PDF to the specified output path
-                filler.Save(outputPdfPath);
+            // Save the filled PDF to disk. The Save method of AutoFiller writes the
+            // changes back into the bound Document and then persists it.
+            filler.Save(outputPdfPath);
 
-                // Close the facade (optional when used inside a using block)
-                filler.Close();
-            }
+            // Close releases resources; after this the Document can still be used
+            // (but we are done with it here).
+            filler.Close();
         }
 
-        Console.WriteLine($"Form filled and saved to '{outputPdfPath}'.");
+        Console.WriteLine($"Filled PDF saved to '{outputPdfPath}'.");
     }
 }

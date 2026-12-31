@@ -1,9 +1,9 @@
 // Move PDF Form Field Using FormEditor
 //
-// Shows how to bind a PDF with FormEditor, move a specific form field to new coordinates, and save
-// the modified document.
+// Shows how to bind a PDF to Aspose.Pdf.Facades.FormEditor, move a specific form field to new
+// coordinates, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,9 +14,9 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "source.pdf";
+        const string inputPath = "source.pdf";
         const string outputPath = "moved2.pdf";
-        const string fieldName  = "LastName";
+        const string fieldName = "LastName";
 
         if (!File.Exists(inputPath))
         {
@@ -24,20 +24,17 @@ class Program
             return;
         }
 
-        // FormEditor works directly with the PDF file; no Document object is required.
-        using (FormEditor formEditor = new FormEditor())
-        {
-            // Bind the existing PDF.
-            formEditor.BindPdf(inputPath);
+        // FormEditor does not implement IDisposable, so a plain instance is sufficient.
+        FormEditor formEditor = new FormEditor();
 
-            // Move the specified field to the new rectangle.
-            // FormEditor.MoveField does not have a Rectangle overload – it requires the four
-            // coordinate values (llx, lly, urx, ury) as separate float arguments.
-            formEditor.MoveField(fieldName, 120f, 170f, 220f, 270f);
+        // Bind the PDF document to the editor.
+        formEditor.BindPdf(inputPath);
 
-            // Save the modified PDF.
-            formEditor.Save(outputPath);
-        }
+        // Move the specified form field to the new rectangle (llx, lly, urx, ury).
+        formEditor.MoveField(fieldName, 120, 170, 220, 270);
+
+        // Save the modified PDF.
+        formEditor.Save(outputPath);
 
         Console.WriteLine($"Field '{fieldName}' moved and saved to '{outputPath}'.");
     }

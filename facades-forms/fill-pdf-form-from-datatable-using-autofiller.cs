@@ -1,77 +1,69 @@
-// Fill PDF Form from DataTable using AutoFiller and MemoryStreams
+// Fill PDF Form from DataTable using AutoFiller and MemoryStream
 //
-// Demonstrates creating a PDF form in memory, populating it from a DataTable with AutoFiller, and
-// saving the filled document to both a MemoryStream and a local file.
+// Demonstrates how to bind a PDF template from a MemoryStream, import a matching DataTable, fill
+// the form fields with AutoFiller, and save the result to another MemoryStream and a local file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.Data;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Forms;
 
 class Program
 {
     static void Main()
     {
-        // -------------------------------------------------
-        // 1. Create a simple PDF template with a form field
-        // -------------------------------------------------
-        MemoryStream templateStream = new MemoryStream();
-        using (Document templateDoc = new Document())
+        // Paths for the template PDF and the final output PDF
+        const string templatePath = "template.pdf";
+        const string outputPath   = "filled.pdf";
+
+        // Ensure the template file exists
+        if (!File.Exists(templatePath))
         {
-            // Add a page to the document
-            Page page = templateDoc.Pages.Add();
-
-            // Define a text box form field named "Name"
-            TextBoxField nameField = new TextBoxField(templateDoc, new Rectangle(100, 600, 300, 620))
-            {
-                PartialName = "Name"
-            };
-
-            // Add the field to the document's form (not directly to page.Annotations)
-            // The second argument is the page number (1‑based)
-            templateDoc.Form.Add(nameField, 1);
-
-            // Save the template PDF into the memory stream
-            templateDoc.Save(templateStream);
+            Console.Error.WriteLine($"Template not found: {templatePath}");
+            return;
         }
 
-        // Reset the stream position so AutoFiller can read from the beginning
-        templateStream.Position = 0;
+        // Load the template PDF into a MemoryStream
+        using (MemoryStream templateStream = new MemoryStream(File.ReadAllBytes(templatePath)))
+        {
+            // -------------------------------------------------
+            // Create a synthetic DataTable that matches the form fields
+            // -------------------------------------------------
+            DataTable data = new DataTable();
+            data.Columns.Add("Name", typeof(string));
+            data.Columns.Add("Date", typeof(string));
+            DataRow row = data.NewRow();
+            row["Name"] = "John Doe";
+            row["Date"] = DateTime.Today.ToShortDateString();
+            data.Rows.Add(row);
 
-        // -------------------------------------------------
-        // 2. Build a synthetic DataTable matching the field name
-        // -------------------------------------------------
-        DataTable data = new DataTable();
-        data.Columns.Add("Name", typeof(string));
-        DataRow row = data.NewRow();
-        row["Name"] = "John Doe";
-        data.Rows.Add(row);
+            // -------------------------------------------------
+            // Use AutoFiller to populate the PDF form with the DataTable
+            // -------------------------------------------------
+            using (AutoFiller filler = new AutoFiller())
+            {
+                // Bind the PDF (the stream must be positioned at the beginning)
+                templateStream.Position = 0;
+                filler.BindPdf(templateStream);
 
-        // -------------------------------------------------
-        // 3. Fill the template using AutoFiller
-        // -------------------------------------------------
-        AutoFiller filler = new AutoFiller();
-        filler.BindPdf(templateStream);          // Load the template from the memory stream
-        filler.ImportDataTable(data);            // Import the DataTable values
+                // Import the DataTable – column names must match the PDF field PartialName
+                filler.ImportDataTable(data);
 
-        // -------------------------------------------------
-        // 4. Save the filled PDF to an output MemoryStream
-        // -------------------------------------------------
-        MemoryStream outputStream = new MemoryStream();
-        filler.Save(outputStream);               // Write the filled PDF into the stream
-        filler.Close();                          // Release resources held by AutoFiller
+                // Save the filled PDF into an output MemoryStream
+                using (MemoryStream outputStream = new MemoryStream())
+                {
+                    filler.Save(outputStream);
+                    // Ensure all data is flushed
+                    outputStream.Position = 0;
+                    File.WriteAllBytes(outputPath, outputStream.ToArray());
+                    Console.WriteLine($"Filled PDF saved to '{outputPath}'.");
+                }
 
-        // -------------------------------------------------
-        // 5. Persist the result as a local PDF file
-        // -------------------------------------------------
-        File.WriteAllBytes("filled_output.pdf", outputStream.ToArray());
-
-        // Clean up streams
-        templateStream.Dispose();
-        outputStream.Dispose();
+                // Close the filler (disposes the bound document)
+                filler.Close();
+            }
+        }
     }
 }

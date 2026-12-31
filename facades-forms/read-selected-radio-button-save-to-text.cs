@@ -1,9 +1,9 @@
 // Read Selected Radio Button from PDF Form and Save to Text
 //
-// Shows how to bind a PDF form, get the current selection of a radio button group, and write the
-// value to a text file using Aspose.Pdf.Facades.
+// Demonstrates how to bind a PDF containing an AcroForm, retrieve the current selection of a
+// radio‑button group, and write the value to a text file using Aspose.Pdf.Facades.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,20 +22,30 @@ class Program
             return;
         }
 
-        // Form implements IDisposable, so wrap it in a using block for deterministic disposal
-        using (Form form = new Form())
+        try
         {
-            // Bind the PDF that contains the form fields
-            form.BindPdf(pdfPath);
+            // Form is a Facades class used to work with AcroForm fields.
+            using (Form form = new Form())
+            {
+                // Load the PDF that contains the form.
+                form.BindPdf(pdfPath);
 
-            // Retrieve the current selection of the radio button group named "SizeButton"
-            // GetField returns the value of the selected option as a string
-            string selectedSize = form.GetField("SizeButton");
+                // Retrieve the current selection of the radio‑button group named "SizeButton".
+                // For radio‑button groups Form.GetField returns the export value of the selected button.
+                string selectedSize = form.GetField("SizeButton");
 
-            // Save the selection to a text file
-            File.WriteAllText(outputPath, selectedSize ?? string.Empty);
+                // If the field is not found or no option is selected, GetField returns null.
+                selectedSize ??= string.Empty;
+
+                // Write the selected value to a text file.
+                File.WriteAllText(outputPath, selectedSize);
+            }
+
+            Console.WriteLine($"Selected size saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Selected size saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

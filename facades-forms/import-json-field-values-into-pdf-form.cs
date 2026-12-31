@@ -1,9 +1,9 @@
-// Import JSON Field Values into PDF Form
+// Import Form Field Values from JSON using Aspose.Pdf.Facades.Form
 //
-// Shows how to bind an existing PDF, import form field values from a JSON file using ImportJson,
-// and save the updated PDF.
+// Demonstrates how to bind a PDF document, import form field values from a JSON file, and save the
+// updated PDF using the Aspose.Pdf.Facades.Form class.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,41 +13,40 @@ class Program
 {
     static void Main()
     {
-        const string sourcePdfPath = "JsonTarget.pdf";
-        const string jsonInputPath = "FieldsInput.json";
-        const string outputPdfPath = "JsonUpdated.pdf";
+        const string pdfPath = "JsonTarget.pdf";
+        const string jsonPath = "FieldsInput.json";
+        const string outputPath = "JsonUpdated.pdf";
 
-        // Verify input files exist
-        if (!File.Exists(sourcePdfPath))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Source PDF not found: {sourcePdfPath}");
+            Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
-        if (!File.Exists(jsonInputPath))
+        if (!File.Exists(jsonPath))
         {
-            Console.Error.WriteLine($"JSON file not found: {jsonInputPath}");
+            Console.Error.WriteLine($"JSON not found: {jsonPath}");
             return;
         }
 
         try
         {
-            // Form implements IDisposable – wrap in using for deterministic disposal
-            using (Form form = new Form())
+            // Explicitly use the Facades.Form class to avoid any ambiguity with Aspose.Pdf.Forms.Form
+            using (Aspose.Pdf.Facades.Form form = new Aspose.Pdf.Facades.Form())
             {
-                // Bind the existing PDF document
-                form.BindPdf(sourcePdfPath);
+                // Bind the source PDF
+                form.BindPdf(pdfPath);
 
-                // Import field values from the JSON file (ImportJson expects a Stream)
-                using (FileStream jsonStream = File.OpenRead(jsonInputPath))
+                // Import field values from the JSON file – ImportJson expects a Stream, not a file path
+                using (FileStream jsonStream = File.OpenRead(jsonPath))
                 {
                     form.ImportJson(jsonStream);
                 }
 
                 // Save the updated PDF
-                form.Save(outputPdfPath);
+                form.Save(outputPath);
             }
 
-            Console.WriteLine($"Updated PDF saved to '{outputPdfPath}'.");
+            Console.WriteLine($"Updated PDF saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {

@@ -1,20 +1,21 @@
-// Export PDF Form Fields to JSON using Aspose.Pdf.Facades
+// Import XML Data into PDF Form and Export to JSON
 //
-// Demonstrates how to bind a PDF form, import field values from an XML file, and export the
-// populated fields to a pretty‑printed JSON file using the Aspose.Pdf.Facades.Form class.
+// Demonstrates how to bind a PDF form, import field values from an XML file using the Form facade,
+// and export the populated form fields to a JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath  = "FormB.pdf";
-        const string xmlPath  = "FormBData.xml";
+        const string pdfPath = "FormB.pdf";
+        const string xmlPath = "FormBData.xml";
         const string jsonPath = "FormBData.json";
 
         if (!File.Exists(pdfPath))
@@ -22,32 +23,28 @@ class Program
             Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
-
         if (!File.Exists(xmlPath))
         {
-            Console.Error.WriteLine($"XML not found: {xmlPath}");
+            Console.Error.WriteLine($"XML data not found: {xmlPath}");
             return;
         }
 
         try
         {
-            // The Form facade implements IDisposable, ensure deterministic disposal
-            using (Form form = new Form())
+            // Load the PDF document
+            using (Document document = new Document(pdfPath))
             {
-                // Bind the PDF form to the facade
-                form.BindPdf(pdfPath);
-
-                // Import field values from the XML data file (the method expects a Stream)
+                // Import XML data using the Form facade (ImportXml expects a Stream)
+                using (Form formFacade = new Form(document))
                 using (FileStream xmlStream = new FileStream(xmlPath, FileMode.Open, FileAccess.Read))
                 {
-                    form.ImportXml(xmlStream);
+                    formFacade.ImportXml(xmlStream);
                 }
 
-                // Export the current field values to a JSON file.
-                // ExportJson takes a Stream and an optional "indented" flag.
+                // Export the current field values to JSON (ExportToJson works on Document.Form and takes a Stream)
                 using (FileStream jsonStream = new FileStream(jsonPath, FileMode.Create, FileAccess.Write))
                 {
-                    form.ExportJson(jsonStream, true); // true => pretty‑printed JSON
+                    document.Form.ExportToJson(jsonStream);
                 }
             }
 

@@ -1,9 +1,9 @@
 // Extract and Sort PDF Form Field Names
 //
-// Shows how to bind a PDF to the Form facade, retrieve all form field names, sort them
-// alphabetically, and write the sorted list to a text file.
+// Demonstrates how to bind a PDF using Aspose.Pdf.Facades.Form, retrieve all form field names, sort
+// them alphabetically, and write the list to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,23 +23,21 @@ class Program
             return;
         }
 
-        // Bind the PDF to the Form facade
-        using (Form form = new Form())
+        // Bind the PDF to the Form facade (implements IDisposable)
+        using (Form pdfForm = new Form())
         {
-            form.BindPdf(inputPdfPath);
+            pdfForm.BindPdf(inputPdfPath);
 
-            // Retrieve all field names via the FieldNames property (no GetFieldNames method)
-            string[] fieldNames = form.FieldNames;
+            // Retrieve all form field names via the FieldNames property
+            string[] fieldNames = pdfForm.FieldNames;
 
-            // Sort alphabetically (case‑insensitive)
-            var sorted = fieldNames
-                         .OrderBy(name => name, StringComparer.OrdinalIgnoreCase)
-                         .ToArray();
+            // Sort alphabetically
+            var sortedNames = fieldNames.OrderBy(name => name, StringComparer.Ordinal).ToArray();
 
             // Write the sorted list to a text file
-            File.WriteAllLines(outputTxtPath, sorted);
+            File.WriteAllLines(outputTxtPath, sortedNames);
         }
 
-        Console.WriteLine($"Alphabetically sorted field names written to '{outputTxtPath}'.");
+        Console.WriteLine($"Alphabetical field names written to '{outputTxtPath}'.");
     }
 }

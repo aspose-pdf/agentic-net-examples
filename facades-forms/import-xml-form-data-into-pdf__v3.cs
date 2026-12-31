@@ -1,9 +1,9 @@
 // Import XML Form Data into PDF using Aspose.Pdf.Facades.Form
 //
-// Shows how to bind an existing PDF, import form field values from an XML file, and save the
-// updated PDF using the Aspose.Pdf.Facades.Form class.
+// Demonstrates how to bind a PDF containing form fields, import XML‑based form data, and save the
+// updated document using the Aspose.Pdf.Facades.Form class.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,40 +13,41 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "ImportXmlTarget.pdf";
-        const string xmlPath = "FormData.xml";
-        const string outputPath = "ImportedXml.pdf";
+        const string inputPdfPath = "ImportXmlTarget.pdf";
+        const string xmlDataPath = "FormData.xml";
+        const string outputPdfPath = "ImportedXml.pdf";
 
-        if (!File.Exists(pdfPath))
+        // Verify that source files exist
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"PDF not found: {pdfPath}");
+            Console.Error.WriteLine($"PDF not found: {inputPdfPath}");
             return;
         }
-        if (!File.Exists(xmlPath))
+        if (!File.Exists(xmlDataPath))
         {
-            Console.Error.WriteLine($"XML not found: {xmlPath}");
+            Console.Error.WriteLine($"XML not found: {xmlDataPath}");
             return;
         }
 
         try
         {
-            // Form implements IDisposable; use using for deterministic disposal
+            // Form implements IDisposable – wrap in using for deterministic cleanup
             using (Form form = new Form())
             {
-                // Bind the existing PDF document
-                form.BindPdf(pdfPath);
+                // Bind the target PDF that contains the form fields
+                form.BindPdf(inputPdfPath);
 
-                // Import form data from the XML file (ImportXml expects a Stream)
-                using (FileStream xmlStream = File.OpenRead(xmlPath))
+                // Import the XML data into the bound PDF form (ImportXml expects a Stream)
+                using (FileStream xmlStream = File.OpenRead(xmlDataPath))
                 {
                     form.ImportXml(xmlStream);
                 }
 
-                // Save the updated PDF
-                form.Save(outputPath);
+                // Save the updated PDF with the imported data
+                form.Save(outputPdfPath);
             }
 
-            Console.WriteLine($"Form data imported and saved to '{outputPath}'.");
+            Console.WriteLine($"Form data imported successfully. Output saved to '{outputPdfPath}'.");
         }
         catch (Exception ex)
         {

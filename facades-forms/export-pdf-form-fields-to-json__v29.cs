@@ -1,9 +1,9 @@
-// Export PDF Form Fields to JSON Using Aspose.Pdf Form Facade
+// Export PDF Form Fields to JSON with Aspose.Pdf.Facades
 //
-// Shows how to bind a PDF form, import XML data into it, and export the populated form fields to a
-// JSON file with Aspose.Pdf.Facades.Form.
+// Demonstrates how to bind a PDF form, import XML data into its fields, and export the populated
+// field values to a JSON file using the Aspose.Pdf.Facades.Form class.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,49 +13,41 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath  = "FormH.pdf";
-        const string xmlPath  = "FormHData.xml";
+        const string pdfPath = "FormH.pdf";
+        const string xmlPath = "FormHData.xml";
         const string jsonPath = "FormHData.json";
 
-        // Verify input files exist
+        // Verify source files exist
         if (!File.Exists(pdfPath))
         {
             Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
-
         if (!File.Exists(xmlPath))
         {
-            Console.Error.WriteLine($"XML file not found: {xmlPath}");
+            Console.Error.WriteLine($"XML data file not found: {xmlPath}");
             return;
         }
 
-        try
+        // Use the Form facade to bind the PDF, import XML data, and export JSON
+        using (Form form = new Form())
         {
-            // Use the Form facade to work with PDF form data
-            using (Form form = new Form())
+            // Bind the PDF document
+            form.BindPdf(pdfPath);
+
+            // Import XML data – the method expects a Stream, not a file path
+            using (FileStream xmlStream = new FileStream(xmlPath, FileMode.Open, FileAccess.Read))
             {
-                // Bind the PDF document to the facade
-                form.BindPdf(pdfPath);
-
-                // Import XML data – the facade expects a Stream, not a file path string
-                using (FileStream xmlStream = new FileStream(xmlPath, FileMode.Open, FileAccess.Read))
-                {
-                    form.ImportXml(xmlStream);
-                }
-
-                // Export the current field values to JSON – also requires a Stream
-                using (FileStream jsonStream = new FileStream(jsonPath, FileMode.Create, FileAccess.Write))
-                {
-                    form.ExportJson(jsonStream);
-                }
+                form.ImportXml(xmlStream);
             }
 
-            Console.WriteLine($"Form fields exported to JSON: {jsonPath}");
+            // Export the current field values to JSON – also expects a Stream
+            using (FileStream jsonStream = new FileStream(jsonPath, FileMode.Create, FileAccess.Write))
+            {
+                form.ExportJson(jsonStream);
+            }
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Form fields exported to JSON: {jsonPath}");
     }
 }

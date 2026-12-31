@@ -1,13 +1,14 @@
-// Decorate PDF Form Field Border Color
+// Set Form Field Border Color Using FormEditor Facade
 //
-// Shows how to load a PDF, bind it with FormEditor, set the form field facade's border color to
-// blue, apply the appearance to a specific field, and save the result.
+// Shows how to bind a PDF to FormEditor, configure the FormFieldFacade border color to blue, apply
+// the appearance to a specific field, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing; // System.Drawing.Color for facade properties
+using System.Drawing; // System.Drawing.Color is required for FormEditor.Facade
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -16,40 +17,32 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "output31.pdf";
-        const string fieldName = "ZipCode";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        try
+        // FormEditor implements IDisposable – use a using block
+        using (FormEditor editor = new FormEditor())
         {
-            // FormEditor works directly on PDF files and implements IDisposable.
-            using (FormEditor editor = new FormEditor())
-            {
-                // Bind the existing PDF document.
-                editor.BindPdf(inputPath);
+            // Bind the PDF document to the editor
+            editor.BindPdf(inputPath);
 
-                // Configure appearance via the editor's Facade.
-                editor.Facade.BorderColor = Color.Blue; // System.Drawing.Color
-                // (Optional) you can also set other appearance properties, e.g.:
-                // editor.Facade.BorderWidth = FormFieldFacade.BorderWidthThin;
-                // editor.Facade.BorderStyle = FormFieldFacade.BorderStyleSolid;
+            // Configure the appearance on the editor's Facade (uses System.Drawing.Color)
+            editor.Facade.BorderColor = System.Drawing.Color.Blue;
+            // You can set other appearance properties here if needed, e.g.:
+            // editor.Facade.BorderWidth = FormFieldFacade.BorderWidthThin;
+            // editor.Facade.BorderStyle = FormFieldFacade.BorderStyleSolid;
 
-                // Apply the appearance to the specific field.
-                editor.DecorateField(fieldName);
+            // Apply the configured appearance to the specific field
+            editor.DecorateField("ZipCode");
 
-                // Save the modified PDF.
-                editor.Save(outputPath);
-            }
-
-            Console.WriteLine($"Form field '{fieldName}' decorated and saved to '{outputPath}'.");
+            // Save the modified PDF
+            editor.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Decorated PDF saved to '{outputPath}'.");
     }
 }

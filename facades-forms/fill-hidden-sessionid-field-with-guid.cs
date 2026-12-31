@@ -1,9 +1,9 @@
-// Fill Hidden SessionID Field in PDF with GUID
+// Fill Hidden SessionID Form Field in PDF
 //
-// Shows how to load a PDF, locate a form field named "SessionID", assign a newly generated GUID to
-// it, and save the modified document.
+// Shows how to load a PDF, locate a hidden form field named "SessionID", assign a new GUID to it,
+// and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,39 +15,39 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "SessionFilled.pdf";
 
+        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"Source file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document.
-        Document pdfDocument = new Document(inputPath);
-
-        // Generate a GUID for the hidden SessionID field.
+        // Generate a new GUID for the hidden SessionID field
         string sessionId = Guid.NewGuid().ToString();
 
-        // Find the field named "SessionID" and set its value.
-        // The field may be referenced by Name or FullName, so we check both.
-        var sessionField = pdfDocument.Form?.Fields?
-            .FirstOrDefault(f => string.Equals(f.Name, "SessionID", StringComparison.OrdinalIgnoreCase) ||
-                                 string.Equals(f.FullName, "SessionID", StringComparison.OrdinalIgnoreCase));
+        // Load the PDF document
+        Document doc = new Document(inputPath);
 
-        if (sessionField != null)
+        // Locate the hidden field named "SessionID" and set its value
+        var field = doc.Form?.Fields?.FirstOrDefault(f =>
+            string.Equals(f.FullName, "SessionID", StringComparison.Ordinal) ||
+            string.Equals(f.Name, "SessionID", StringComparison.Ordinal));
+
+        if (field != null)
         {
-            sessionField.Value = sessionId;
+            field.Value = sessionId; // assign GUID to the field
         }
         else
         {
-            Console.Error.WriteLine("Field 'SessionID' not found in the PDF form.");
+            Console.Error.WriteLine("Field 'SessionID' not found in the PDF.");
         }
 
-        // Save the modified PDF.
-        pdfDocument.Save(outputPath);
+        // Persist the changes to a new file
+        doc.Save(outputPath);
 
-        Console.WriteLine($"Hidden SessionID field filled. Output saved to '{outputPath}'.");
+        Console.WriteLine($"PDF saved with SessionID = {sessionId} to '{outputPath}'.");
     }
 }

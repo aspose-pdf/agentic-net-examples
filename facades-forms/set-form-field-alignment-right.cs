@@ -1,9 +1,9 @@
-// Set Form Field Alignment to Right
+// Set PDF Form Field Alignment to Right
 //
-// Shows how to bind a PDF with FormEditor, set the horizontal alignment of a specific form field to
-// right, and save the modified document.
+// Demonstrates how to load a PDF, bind it to a FormEditor, change the alignment of a form field
+// named "AddressLine" to right-aligned, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,19 +24,20 @@ class Program
             return;
         }
 
-        // Create FormEditor and bind the PDF
+        // FormEditor implements IDisposable, so wrap it in a using block.
         using (FormEditor formEditor = new FormEditor())
         {
+            // Bind the PDF document to the editor.
             formEditor.BindPdf(inputPath);
 
-            // Set the alignment of the specified form field to Right
-            // SetFieldAlignment expects an int, so cast the HorizontalAlignment enum value.
+            // SetFieldAlignment expects an int, not the enum directly.
+            // Cast the Aspose.Pdf.HorizontalAlignment value to int.
             formEditor.SetFieldAlignment(fieldName, (int)HorizontalAlignment.Right);
 
-            // Save the modified PDF
+            // Save the modified PDF.
             formEditor.Save(outputPath);
         }
 
-        Console.WriteLine($"Saved modified PDF to '{outputPath}'.");
+        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
     }
 }

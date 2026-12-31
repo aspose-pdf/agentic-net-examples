@@ -1,13 +1,12 @@
-// Remove 'Comments' Field from PDF Using FormEditor
+// Remove Form Field from PDF using FormEditor
 //
-// Shows how to bind a PDF, detect a form field named Comments, remove it with FormEditor, and save
-// the modified document.
+// Demonstrates how to bind a PDF document, delete a specific form field, and save the updated file
+// using Aspose.Pdf's FormEditor class.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Linq;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -16,31 +15,27 @@ class Program
     {
         const string inputPath = "source.pdf";
         const string outputPath = "output041.pdf";
+        const string fieldName = "Comments";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Use the Form facade to read existing field names
-        var form = new Form();
-        form.BindPdf(inputPath);
-        bool hasComments = form.FieldNames != null && form.FieldNames.Contains("Comments");
-
-        if (hasComments)
+        // FormEditor implements IDisposable, so wrap it in a using block.
+        using (FormEditor editor = new FormEditor())
         {
-            // FormEditor modifies the structure – it can remove a field
-            var editor = new FormEditor();
+            // Bind the source PDF document.
             editor.BindPdf(inputPath);
-            editor.RemoveField("Comments");   // correct method name
+
+            // Remove the form field named "Comments". If the field does not exist, the call is ignored.
+            editor.RemoveField(fieldName);
+
+            // Save the modified PDF.
             editor.Save(outputPath);
-            editor.Close();
         }
-        else
-        {
-            // No "Comments" field – just copy the original PDF
-            File.Copy(inputPath, outputPath, true);
-        }
+
+        Console.WriteLine($"Field '{fieldName}' removed and saved to '{outputPath}'.");
     }
 }

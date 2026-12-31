@@ -1,63 +1,54 @@
 // Add Note TextBox Field to PDF
 //
-// Demonstrates opening an existing PDF, creating a multiline TextBox form field as a note,
-// customizing its appearance, adding it to the form, and saving the updated document.
+// Shows how to open an existing PDF, create a multiline TextBox form field as a note near the
+// title, set its value, and save the updated document using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing;
 using Aspose.Pdf;
 using Aspose.Pdf.Forms;
-using Aspose.Pdf.Annotations;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "NoteAdded.pdf";
+        const string fieldName  = "NoteField";
+        const string sampleNote = "This is a sample note.";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the existing PDF document
+        // Load the existing PDF document.
         Document doc = new Document(inputPath);
 
-        // Get the first page (pages are 1‑based in Aspose.Pdf)
-        Page page = doc.Pages[1];
+        // Define a rectangle (lower‑left X/Y, upper‑right X/Y) where the note field will be placed.
+        // Coordinates are in points (1 point = 1/72 inch).
+        Rectangle rect = new Rectangle(
+            llx: 50,   // lower‑left X
+            lly: 750,  // lower‑left Y
+            urx: 550,  // upper‑right X
+            ury: 800   // upper‑right Y
+        );
 
-        // Define the rectangle where the note field will be placed
-        var rect = new Aspose.Pdf.Rectangle(100, 700, 300, 750);
-
-        // Create the text box (multiline) field
-        TextBoxField noteField = new TextBoxField(page, rect)
+        // Create a multiline text box (note field).
+        TextBoxField noteField = new TextBoxField(doc.Pages[1], rect)
         {
-            PartialName = "NoteField",
-            Value = "Sample note text",
+            PartialName = fieldName,
+            Value = sampleNote,
             Multiline = true
         };
 
-        // ----- Decoration (visual appearance) -----
-        // Background and border colours are set via the Characteristics property
-        noteField.Characteristics.Background = System.Drawing.Color.LightYellow;
-        noteField.Characteristics.Border = System.Drawing.Color.Black;
-
-        // Border style/width is set via a Border object that requires the field as its parent
-        noteField.Border = new Border(noteField) { Width = 1, Style = BorderStyle.Solid };
-
-        // Font, size and text colour are set via DefaultAppearance (expects System.Drawing.Color)
-        noteField.DefaultAppearance = new DefaultAppearance("Helvetica", 12, System.Drawing.Color.Black);
-        // -------------------------------------------
-
-        // Add the field to the document's form collection on page 1
+        // Add the field to the document's form (page numbers are 1‑based).
         doc.Form.Add(noteField, 1);
 
-        // Save the modified PDF
+        // Save the modified PDF.
         doc.Save(outputPath);
 
         Console.WriteLine($"Note field added and saved to '{outputPath}'.");

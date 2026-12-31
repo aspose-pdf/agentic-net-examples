@@ -1,9 +1,9 @@
-// Check Agree Checkbox in PDF and Save
+// Check 'Agree' Checkbox in PDF and Save
 //
-// Demonstrates loading a PDF, accessing a form field, marking a checkbox as checked, and saving the
-// updated document using Aspose.Pdf.
+// Loads a PDF, locates the form field named "Agree", marks the checkbox as checked, and saves the
+// modified document as Agreement.pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,7 +16,6 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "Agreement.pdf";
-        const string checkBoxName = "Agree"; // name of the checkbox field in the PDF
 
         if (!File.Exists(inputPath))
         {
@@ -27,20 +26,19 @@ class Program
         // Load the PDF document
         Document doc = new Document(inputPath);
 
-        // Retrieve the checkbox field from the document's form collection
-        var checkBox = doc.Form[checkBoxName] as CheckboxField;
-        if (checkBox == null)
+        // Find the checkbox field named "Agree" and check it
+        if (doc.Form != null && doc.Form["Agree"] is CheckboxField checkBox)
         {
-            Console.Error.WriteLine($"Checkbox field '{checkBoxName}' not found.");
-            return;
+            checkBox.Checked = true; // set the checkbox to checked state
         }
-
-        // Mark the checkbox as checked
-        checkBox.Checked = true; // alternatively: checkBox.Value = "On";
+        else
+        {
+            Console.Error.WriteLine("Checkbox field 'Agree' not found.");
+        }
 
         // Save the updated PDF
         doc.Save(outputPath);
 
-        Console.WriteLine($"Checkbox '{checkBoxName}' checked and saved to '{outputPath}'.");
+        Console.WriteLine($"Agreement PDF saved to '{outputPath}'.");
     }
 }

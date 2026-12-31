@@ -1,9 +1,9 @@
 // Remove ListBox Field from PDF using FormEditor
 //
-// Demonstrates how to bind a PDF with Aspose.Pdf.Facades.FormEditor, remove a specific ListBox form
-// field, and save the updated document.
+// Shows how to load a PDF, bind it to Aspose.Pdf.Facades.FormEditor, remove a ListBox field named
+// "CountryList", and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,9 +13,9 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "output4.pdf";
-        const string fieldName  = "CountryList";
+        const string fieldName = "CountryList";
 
         if (!File.Exists(inputPath))
         {
@@ -23,25 +23,20 @@ class Program
             return;
         }
 
-        try
+        // FormEditor implements IDisposable, so we use a using block.
+        using (FormEditor editor = new FormEditor())
         {
-            // FormEditor does NOT implement IDisposable; do NOT wrap in using.
-            FormEditor formEditor = new FormEditor();
-
-            // Bind the PDF file to the editor.
-            formEditor.BindPdf(inputPath);
+            // Bind the PDF document to the editor.
+            editor.BindPdf(inputPath);
 
             // Remove the ListBox field named "CountryList".
-            formEditor.RemoveField(fieldName);
+            // The correct method name is RemoveField, not DeleteField.
+            editor.RemoveField(fieldName);
 
             // Save the modified PDF.
-            formEditor.Save(outputPath);
+            editor.Save(outputPath);
+        }
 
-            Console.WriteLine($"Field '{fieldName}' removed. Output saved to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Field \"{fieldName}\" removed. Output saved to \"{outputPath}\".");
     }
 }

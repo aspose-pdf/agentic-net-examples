@@ -1,9 +1,9 @@
 // Export Signature Field Rectangle to Text File
 //
-// Shows how to locate a signature field in a PDF with Aspose.Pdf, retrieve its rectangle
-// coordinates, and write them to a text file.
+// Shows how to locate a signature form field in a PDF with Aspose.Pdf, retrieve its rectangle
+// coordinates, and write those values to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,44 +15,38 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "signature_rect.txt";
-        const string signatureFieldName = "Signature1"; // change to your field name
+        const string inputPdfPath = "input.pdf";
+        const string outputTxtPath = "signature_rect.txt";
+        const string signatureFieldName = "Signature1"; // change to the actual field name
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        // Load the PDF document
-        Document doc = new Document(inputPath);
-
-        // Locate the signature field (case‑insensitive)
-        SignatureField sigField = doc.Form?.Fields?
-            .FirstOrDefault(f => f is SignatureField &&
-                                 string.Equals(f.Name, signatureFieldName, StringComparison.OrdinalIgnoreCase))
-            as SignatureField;
-
-        if (sigField == null)
+        // Load the PDF document (Document implements IDisposable)
+        using (Document doc = new Document(inputPdfPath))
         {
-            Console.Error.WriteLine($"Signature field '{signatureFieldName}' not found.");
-            return;
+            // Locate the signature field by its name
+            var field = doc.Form?.Fields?.FirstOrDefault(f => f.Name == signatureFieldName);
+            if (field == null)
+            {
+                Console.Error.WriteLine($"Signature field '{signatureFieldName}' not found.");
+                return;
+            }
+
+            // The rectangle is available via the field's Rect property
+            Rectangle rect = field.Rect;
+
+            string rectInfo = $"Signature Field: {signatureFieldName}{Environment.NewLine}" +
+                              $"LLX: {rect.LLX}{Environment.NewLine}" +
+                              $"LLY: {rect.LLY}{Environment.NewLine}" +
+                              $"URX: {rect.URX}{Environment.NewLine}" +
+                              $"URY: {rect.URY}";
+
+            File.WriteAllText(outputTxtPath, rectInfo);
+            Console.WriteLine($"Signature rectangle exported to '{outputTxtPath}'.");
         }
-
-        // Retrieve the rectangle of the signature field
-        Aspose.Pdf.Rectangle rect = sigField.Rect;
-
-        // Build the output text
-        string rectInfo = $"Signature field '{signatureFieldName}' rectangle:" + Environment.NewLine +
-                          $"LLX: {rect.LLX}" + Environment.NewLine +
-                          $"LLY: {rect.LLY}" + Environment.NewLine +
-                          $"URX: {rect.URX}" + Environment.NewLine +
-                          $"URY: {rect.URY}";
-
-        // Write rectangle data to a text file
-        File.WriteAllText(outputPath, rectInfo);
-
-        Console.WriteLine($"Rectangle exported to '{outputPath}'.");
     }
 }

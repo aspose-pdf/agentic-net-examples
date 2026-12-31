@@ -1,9 +1,9 @@
 // Add Required ListBox Field to PDF Form
 //
-// Shows how to load a PDF, bind a FormEditor, add a required ListBox field on page two, and save
-// the modified document.
+// Shows how to bind a PDF with FormEditor, add a required ListBox field on page two, and save the
+// modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,34 +19,35 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // FormEditor implements IDisposable, so we use a using block
-        using (FormEditor editor = new FormEditor())
+        // Bind the PDF to a FormEditor instance
+        using (var editor = new FormEditor())
         {
-            // Load the PDF document into the editor
             editor.BindPdf(inputPath);
 
-            // Define the items for the list box
-            string[] paymentOptions = new[] { "Credit Card", "Bank Transfer", "PayPal" };
+            // Items for the ListBox field (must be set before adding the field)
+            string[] items = { "Credit Card", "Bank Transfer", "Cash", "Check" };
+            editor.Items = items;
 
-            // Set the items that will be used for the next ComboBox/ListBox field
-            editor.Items = paymentOptions;
+            // Position and size of the ListBox on page 2 (float literals required)
+            float llx = 100f; // lower‑left X
+            float lly = 500f; // lower‑left Y
+            float urx = 250f; // upper‑right X
+            float ury = 550f; // upper‑right Y
 
-            // Add a ListBox field named "PaymentMethod" on page 2
-            // Coordinates are in points (1/72 inch): lower‑left (100,500), upper‑right (300,520)
-            editor.AddField(FieldType.ListBox, "PaymentMethod", 2, 100, 500, 300, 520);
+            // Add the ListBox field named "PaymentMethod"
+            editor.AddField(FieldType.ListBox, "PaymentMethod", 2, llx, lly, urx, ury);
 
-            // Mark the field as required.  The SetFieldAttribute method sets a property flag for a field.
-            // PropertyFlag.Required corresponds to the PDF "Required" flag.
+            // Mark the field as required (use SetFieldAttribute with PropertyFlag.Required)
             editor.SetFieldAttribute("PaymentMethod", PropertyFlag.Required);
 
-            // Save the modified PDF
+            // Save the updated PDF
             editor.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Saved required payment form to '{outputPath}'.");
     }
 }

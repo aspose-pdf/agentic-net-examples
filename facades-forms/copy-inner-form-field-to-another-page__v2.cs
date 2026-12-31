@@ -1,9 +1,9 @@
-// Copy Inner Form Field to Another Page
+// Copy Inner PDF Form Field to Another Page
 //
-// Demonstrates loading a PDF, using FormEditor to copy an inner form field to a new field on a
-// different page, and saving the result.
+// Demonstrates binding a PDF to FormEditor, copying an inner form field to a different page, and
+// saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,24 +16,26 @@ class Program
         const string inputPath = "source.pdf";
         const string outputPath = "result.pdf";
 
+        // Verify the source file exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // FormEditor works with the PDF structure; it does not implement IDisposable.
-        var editor = new FormEditor();
+        // FormEditor implements IDisposable in recent versions, so we can use a using block
+        using (var editor = new FormEditor())
+        {
+            // Bind the PDF document to the editor
+            editor.BindPdf(inputPath);
 
-        // Load the PDF into the editor.
-        editor.BindPdf(inputPath);
+            // Copy the inner definition of the field "LastName" to a new field "LastNameCopy" on page 2
+            // The correct method is CopyInnerField, not CopyField.
+            editor.CopyInnerField("LastName", "LastNameCopy", 2);
 
-        // Copy the inner field "LastName" to a new field "LastNameCopy" on page 2.
-        // The correct API is CopyInnerField(sourceName, destinationName, targetPage).
-        editor.CopyInnerField("LastName", "LastNameCopy", 2);
-
-        // Persist the changes.
-        editor.Save(outputPath);
+            // Save the modified PDF
+            editor.Save(outputPath);
+        }
 
         Console.WriteLine($"Field copied and saved to '{outputPath}'.");
     }

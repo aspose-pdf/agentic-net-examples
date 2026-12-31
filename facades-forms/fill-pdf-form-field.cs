@@ -1,14 +1,14 @@
-// Fill PDF Form Field Using Aspose.Pdf.Facades.Form
+// Fill PDF TextBox Form Field with Aspose.Pdf
 //
-// Demonstrates how to bind an existing PDF, fill a textbox form field, and save the updated
-// document using Aspose.Pdf.Facades.Form.
+// Loads a PDF, finds the textbox form field named 'Text1', sets its value to 'Sample text', and
+// saves the modified document as Filled.pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf.Forms;
 
 class Program
 {
@@ -17,33 +17,36 @@ class Program
         const string inputPath = "input.pdf";
         const string outputPath = "Filled.pdf";
         const string fieldName = "Text1";
-        const string fieldValue = "sample text";
+        const string fieldValue = "Sample text";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        try
+        // Load the PDF document
+        Document doc = new Document(inputPath);
+
+        // Set the value of the form field using the Document.Form indexer
+        // Prefer the specific field type (e.g., TextBoxField) when known
+        var textBox = doc.Form[fieldName] as TextBoxField;
+        if (textBox != null)
         {
-            using (Form form = new Form())
-            {
-                // Bind the existing PDF document
-                form.BindPdf(inputPath);
-
-                // Fill the textbox field
-                form.FillField(fieldName, fieldValue);
-
-                // Save the filled PDF
-                form.Save(outputPath);
-            }
-
-            Console.WriteLine($"Form field '{fieldName}' filled and saved to '{outputPath}'.");
+            textBox.Value = fieldValue;
         }
-        catch (Exception ex)
+        else
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            // Fallback to generic Field if the specific type is not available
+            var genericField = doc.Form[fieldName] as Field;
+            if (genericField != null)
+                genericField.Value = fieldValue;
+            else
+                Console.Error.WriteLine($"Form field '{fieldName}' not found.");
         }
+
+        // Save the modified PDF
+        doc.Save(outputPath);
+        Console.WriteLine($"Filled PDF saved to '{outputPath}'.");
     }
 }

@@ -1,9 +1,9 @@
-// Add List Item to PDF Form Field
+// Add List Item to PDF Form Field using FormEditor
 //
-// Demonstrates how to bind a PDF document with Aspose.Pdf.Facades.FormEditor, add a new item to a
-// list-type form field, and save the updated PDF.
+// Demonstrates how to load a PDF, bind it with Aspose.Pdf.Facades.FormEditor, add a new item to a
+// list box form field, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -25,19 +25,18 @@ class Program
             return;
         }
 
-        // FormEditor implements IDisposable, so wrap it in a using block.
-        using (FormEditor editor = new FormEditor())
-        {
-            // Bind the PDF document to the editor.
-            editor.BindPdf(inputPath);
+        // FormEditor does not implement IDisposable, so we instantiate it directly.
+        FormEditor formEditor = new FormEditor();
 
-            // Add the new list item to the specified list field.
-            editor.AddListItem(fieldName, newItem);
+        // Load the PDF into the editor.
+        formEditor.BindPdf(inputPath);
 
-            // Save the modified PDF.
-            editor.Save(outputPath);
-        }
+        // Add the new list item to the specified list field.
+        formEditor.AddListItem(fieldName, newItem);
 
-        Console.WriteLine($"Added \"{newItem}\" to list field \"{fieldName}\" and saved as \"{outputPath}\".");
+        // Save the modified PDF.
+        formEditor.Save(outputPath);
+
+        Console.WriteLine($"List item '{newItem}' added to field '{fieldName}' and saved as '{outputPath}'.");
     }
 }

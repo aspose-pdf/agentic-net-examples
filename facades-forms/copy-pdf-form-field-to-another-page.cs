@@ -1,13 +1,12 @@
-// Copy PDF Form Field to Another Page
+// Copy PDF Form Field to Another Page Using FormEditor
 //
-// Shows how to read a form field value using the Form facade and add a new text field with the same
-// value on a different page using FormEditor.
+// Shows how to load a PDF with FormEditor, copy an inner form field to a new field on a specific
+// page, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -16,55 +15,28 @@ class Program
     {
         const string inputPath = "source.pdf";
         const string outputPath = "modified.pdf";
-        const string sourceFieldName = "Email";
-        const string copyFieldName = "EmailCopy";
-        const int targetPage = 3;
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // -------------------------------------------------------------------
-        // 1. Read the current value of the source field using the Form facade.
-        // -------------------------------------------------------------------
-        string emailValue;
-        using (var form = new Form())
+        // FormEditor implements IDisposable, so use a using block.
+        using (FormEditor formEditor = new FormEditor())
         {
-            form.BindPdf(inputPath);
-            // GetField returns the field's value as a string (or null if not present).
-            emailValue = form.GetField(sourceFieldName) ?? string.Empty;
+            // Load the PDF into the FormEditor.
+            formEditor.BindPdf(inputPath);
+
+            // Copy the inner field named "Email" to a new field "EmailCopy" on page 3.
+            // FormEditor does not have a CopyField method; the correct API is CopyInnerField
+            // (or CopyOuterField) which copies the widget of the source field.
+            formEditor.CopyInnerField("Email", "EmailCopy", 3);
+
+            // Save the modified PDF.
+            formEditor.Save(outputPath);
         }
 
-        // -------------------------------------------------------------------
-        // 2. Add a new text field on the target page with the same value.
-        // -------------------------------------------------------------------
-        // Define the rectangle where the new field will be placed.
-        // Adjust the coordinates (llx, lly, urx, ury) to suit your layout.
-        var fieldRect = new Rectangle(100, 500, 300, 520);
-
-        using (var editor = new FormEditor())
-        {
-            editor.BindPdf(inputPath);
-
-            // AddField overload expects float values for the coordinates.
-            // Cast the double values from Rectangle to float.
-            editor.AddField(
-                FieldType.Text,
-                copyFieldName,
-                emailValue,
-                targetPage,
-                (float)fieldRect.LLX,
-                (float)fieldRect.LLY,
-                (float)fieldRect.URX,
-                (float)fieldRect.URY);
-
-            // Save the modified document.
-            editor.Save(outputPath);
-        }
-
-        Console.WriteLine($"Field '{sourceFieldName}' copied to '{copyFieldName}' on page {targetPage}.");
-        Console.WriteLine($"Modified PDF saved as '{outputPath}'.");
+        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
     }
 }

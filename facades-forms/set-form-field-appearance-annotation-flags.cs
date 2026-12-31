@@ -1,9 +1,9 @@
-// Set Form Field Appearance Using Annotation Flags
+// Set PDF Form Field Appearance Using Annotation Flags
 //
-// Shows how to open a PDF, bind a FormEditor, apply appearance flags to an existing form field, and
-// save the modified document.
+// Shows how to load a PDF with FormEditor, change the appearance of an existing form field by
+// applying AnnotationFlags (e.g., Print), and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,7 +16,7 @@ class Program
     {
         const string inputPath = "form.pdf";
         const string outputPath = "updated.pdf";
-        const string fieldName = "myField"; // replace with the actual field name in the PDF
+        const string fieldName = "ExistingFieldName"; // replace with the actual field name
 
         if (!File.Exists(inputPath))
         {
@@ -24,25 +24,17 @@ class Program
             return;
         }
 
-        try
-        {
-            // Create a FormEditor instance and bind it to the source PDF
-            var formEditor = new FormEditor();
-            formEditor.BindPdf(inputPath);
+        // Load the PDF into FormEditor
+        var formEditor = new FormEditor();
+        formEditor.BindPdf(inputPath);
 
-            // AnnotationFlags does not have a 'Visible' member. Visibility is the default state.
-            // Use 'Print' to make the field printable and optionally combine with 'Default'.
-            var flags = AnnotationFlags.Print | AnnotationFlags.Default;
+        // Set the appearance of the specified field.
+        // "Visible" is the default state, so only the Print flag is needed.
+        formEditor.SetFieldAppearance(fieldName, AnnotationFlags.Print);
 
-            // Apply the appearance flags to the existing form field
-            formEditor.SetFieldAppearance(fieldName, flags);
+        // Save the modified PDF
+        formEditor.Save(outputPath);
 
-            // Save the updated PDF
-            formEditor.Save(outputPath);
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Updated PDF saved to '{outputPath}'.");
     }
 }

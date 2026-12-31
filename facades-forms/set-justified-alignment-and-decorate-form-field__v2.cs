@@ -1,13 +1,14 @@
-// Set Justified Alignment and Decorate a PDF Form Field
+// Set Justified Alignment for a PDF Form Field
 //
-// Shows how to open a PDF with FormEditor, set a form field's horizontal alignment to justified,
-// apply a border and background using FormFieldFacade, and save the modified document.
+// Opens a PDF, configures a FormFieldFacade with justified text alignment and visual styling,
+// applies it to the "Description" form field, and saves the modified document as
+// DescriptionJustified.pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
+using System.Drawing;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -23,29 +24,37 @@ class Program
             return;
         }
 
-        // FormEditor works with form fields (no need to instantiate Form separately)
-        using (FormEditor formEditor = new FormEditor())
+        try
         {
-            // Load the PDF document
-            formEditor.BindPdf(inputPath);
-
-            // Set horizontal alignment of the "Description" field to Justify
-            formEditor.SetFieldAlignment("Description", (int)HorizontalAlignment.Justify);
-
-            // Prepare visual decoration via Facade (border + background)
-            formEditor.Facade = new FormFieldFacade
+            // FormEditor is the correct facade for editing form fields.
+            using (FormEditor editor = new FormEditor())
             {
-                BorderColor = System.Drawing.Color.Black,
-                BorderWidth = 1,
-                BackgroundColor = System.Drawing.Color.LightGray
-            };
+                editor.BindPdf(inputPath);
 
-            // Apply the decoration to the existing field
-            formEditor.DecorateField("Description");
+                // Decoration settings – System.Drawing.Color is required.
+                editor.Facade = new FormFieldFacade
+                {
+                    BorderColor = Color.Black,
+                    BackgroundColor = Color.LightGray,
+                    BorderWidth = FormFieldFacade.BorderWidthThin,
+                    BorderStyle = FormFieldFacade.BorderStyleSolid,
+                    // The library does not expose a named constant for justified alignment.
+                    // Use the integer value (3) that represents justification.
+                    Alignment = 3 // justified text alignment
+                };
 
-            // Save the modified PDF
-            formEditor.Save(outputPath);
-            Console.WriteLine($"Justified PDF saved to '{outputPath}'.");
+                // Apply the facade settings to the existing "Description" field.
+                editor.DecorateField("Description");
+
+                // Save the modified PDF.
+                editor.Save(outputPath);
+            }
+
+            Console.WriteLine($"Saved justified PDF to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

@@ -1,43 +1,48 @@
-// Set Character Limit for PDF Form Field Using FormEditor
+// Set Zip Code Field Character Limit in PDF Form
 //
-// Shows how to load a PDF, restrict a form field (zipCode) to a maximum of five characters with
-// FormEditor.SetFieldLimit, and save the updated document.
+// Demonstrates loading a PDF with Aspose.Pdf.Facades.FormEditor, applying a maximum character limit
+// to a form field, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;   // FormEditor is in this namespace
+using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "output.pdf";
-        const string fieldName  = "zipCode";
-        const int    maxLength  = 5;
+        const string fieldName = "zipCode";
+        const int maxLength = 5;
 
-        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Source file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // FormEditor implements IDisposable, so wrap it in a using block
-        using (FormEditor editor = new FormEditor())
+        try
         {
-            // Bind the PDF to the editor
-            editor.BindPdf(inputPath);
+            // Load the PDF into FormEditor
+            using (FormEditor formEditor = new FormEditor())
+            {
+                formEditor.BindPdf(inputPath);
 
-            // Set the character limit for the specified form field
-            editor.SetFieldLimit(fieldName, maxLength);
+                // Set the character limit for the zipCode field
+                formEditor.SetFieldLimit(fieldName, maxLength);
 
-            // Save the modified PDF
-            editor.Save(outputPath);
+                // Save the updated PDF
+                formEditor.Save(outputPath);
+            }
+
+            Console.WriteLine($"Field limit applied and saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Field \"{fieldName}\" limited to {maxLength} characters and saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

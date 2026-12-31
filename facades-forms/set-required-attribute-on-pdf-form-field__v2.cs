@@ -1,15 +1,13 @@
-// Set Required Attribute on PDF Form Field
+// Set Required Flag on PDF Form Field
 //
-// Demonstrates how to load a PDF, mark a form field as required using the PropertyFlag, and save
-// the updated document with Aspose.Pdf.
+// Shows how to load a PDF with FormEditor, mark the "InvoiceDate" field as required using
+// PropertyFlag, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Annotations;
 
 class Program
 {
@@ -24,18 +22,19 @@ class Program
             return;
         }
 
-        // FormEditor does not implement IDisposable, instantiate directly.
-        FormEditor formEditor = new FormEditor();
+        // Load the PDF into FormEditor
+        using (FormEditor formEditor = new FormEditor())
+        {
+            formEditor.BindPdf(inputPath);
 
-        // Load the PDF document.
-        formEditor.BindPdf(inputPath);
+            // Set the Required flag on the "InvoiceDate" field
+            // FormEditor uses SetFieldAttribute for property flags.
+            formEditor.SetFieldAttribute("InvoiceDate", PropertyFlag.Required);
 
-        // Set the Required attribute on the form field named "InvoiceDate".
-        formEditor.SetFieldAttribute("InvoiceDate", PropertyFlag.Required);
+            // Save the modified PDF
+            formEditor.Save(outputPath);
+        }
 
-        // Save the updated PDF.
-        formEditor.Save(outputPath);
-
-        Console.WriteLine($"PDF saved with required field: '{outputPath}'.");
+        Console.WriteLine($"Saved PDF with required field to '{outputPath}'.");
     }
 }

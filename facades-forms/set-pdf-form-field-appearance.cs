@@ -1,9 +1,9 @@
-// Set PDF Form Field Appearance Using FormEditor
+// Set Form Field Appearance Using Annotation Flags
 //
-// Shows how to load a PDF with FormEditor, change the appearance of a form field using
-// AnnotationFlags, and save the updated document.
+// Shows how to load a PDF with FormEditor, apply an AnnotationFlags appearance (e.g., printable) to
+// a specific form field, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath  = "contract_form_v4.pdf";
+        const string inputPath = "contract_form_v4.pdf";
         const string outputPath = "approval_appearance.pdf";
 
         if (!File.Exists(inputPath))
@@ -23,26 +23,19 @@ class Program
             return;
         }
 
-        try
-        {
-            // Load the PDF into FormEditor
-            using (FormEditor editor = new FormEditor())
-            {
-                editor.BindPdf(inputPath);
+        // FormEditor does not implement IDisposable.
+        FormEditor formEditor = new FormEditor();
 
-                // Set the appearance of the "Approval" field using AnnotationFlags
-                // Example: make the field printable
-                editor.SetFieldAppearance("Approval", AnnotationFlags.Print);
+        // Load the PDF.
+        formEditor.BindPdf(inputPath);
 
-                // Save the modified PDF
-                editor.Save(outputPath);
-            }
+        // Set appearance of the "Approval" field using annotation flags.
+        // We make the field printable. Visibility is the default, so no explicit flag is needed.
+        formEditor.SetFieldAppearance("Approval", AnnotationFlags.Print);
 
-            Console.WriteLine($"Saved PDF with updated field appearance to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        // Save the updated PDF.
+        formEditor.Save(outputPath);
+
+        Console.WriteLine($"Saved modified PDF to '{outputPath}'.");
     }
 }

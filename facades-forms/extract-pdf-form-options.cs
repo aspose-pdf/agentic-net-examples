@@ -1,9 +1,9 @@
-// Extract List/Combo Box Options from a PDF Form
+// Extract Options from a Choice Field in a PDF Form
 //
-// Loads a PDF form, locates a list or combo box field named SurveyQ, retrieves all selectable
-// options, and writes them to a text file.
+// Demonstrates how to load a PDF, locate a choice field named "SurveyQ", retrieve its option texts,
+// and write them to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,7 +16,6 @@ class Program
     static void Main()
     {
         const string pdfPath = "FormD.pdf";
-        const string fieldName = "SurveyQ";
         const string outputPath = "SurveyQOptions.txt";
 
         if (!File.Exists(pdfPath))
@@ -25,47 +24,22 @@ class Program
             return;
         }
 
-        try
+        // Load the PDF document
+        using (var doc = new Document(pdfPath))
         {
-            // Load the PDF document.
-            using (Document doc = new Document(pdfPath))
-            {
-                // Find the field by its full name (or partial name).
-                var field = doc.Form?.Fields?.FirstOrDefault(f =>
-                    string.Equals(f.FullName, fieldName, StringComparison.Ordinal) ||
-                    string.Equals(f.Name, fieldName, StringComparison.Ordinal));
+            // Locate the choice field named "SurveyQ"
+            var choiceField = doc.Form?.Fields?
+                .FirstOrDefault(f => f.FullName.Equals("SurveyQ", StringComparison.OrdinalIgnoreCase)) as ChoiceField;
 
-                if (field == null)
-                {
-                    Console.Error.WriteLine($"Field '{fieldName}' not found in the PDF.");
-                    return;
-                }
+            // Extract the option names (display text) from the field
+            var options = choiceField?.Options?
+                .Select(o => o.Name)
+                .ToArray() ?? Array.Empty<string>();
 
-                // The selectable options are available only on ListBoxField or ComboBoxField.
-                string[] options = null;
-                if (field is ListBoxField listBox)
-                {
-                    options = listBox.Options?.Select(o => o?.ToString()).Where(o => o != null).ToArray();
-                }
-                else if (field is ComboBoxField comboBox)
-                {
-                    options = comboBox.Options?.Select(o => o?.ToString()).Where(o => o != null).ToArray();
-                }
-                else
-                {
-                    Console.Error.WriteLine($"Field '{fieldName}' is not a list or combo box and has no selectable options.");
-                    return;
-                }
-
-                // Write the options to the output text file, one per line.
-                File.WriteAllLines(outputPath, options ?? Array.Empty<string>());
-            }
-
-            Console.WriteLine($"Options for field '{fieldName}' have been written to '{outputPath}'.");
+            // Write the options to a text file, one per line
+            File.WriteAllLines(outputPath, options);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Options for 'SurveyQ' have been written to '{outputPath}'.");
     }
 }

@@ -1,17 +1,15 @@
-// Set PDF Form Field to Read‑Only Using FormEditor
+// Set PDF Form Field to Read‑Only with FormEditor
 //
-// Loads a PDF, binds it to FormEditor, marks the "Version" form field as read‑only, and saves the
-// modified document. Includes fallback creation of a placeholder PDF if the source file is missing.
+// Demonstrates how to bind a PDF, mark a specific form field as read‑only using PropertyFlag, and
+// save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Forms;
-using Aspose.Pdf.Annotations;
-using Aspose.Pdf.Text; // Added missing namespace for TextFragment and Position
+using Aspose.Pdf.Annotations; // for PropertyFlag
 
 class Program
 {
@@ -19,43 +17,35 @@ class Program
     {
         const string inputPath  = "application_form_v7.pdf";
         const string outputPath = "readonly_version.pdf";
+        const string fieldName  = "Version";
 
-        // Load existing PDF or create a placeholder with a "Version" field.
-        Document pdfDoc;
-        if (File.Exists(inputPath))
+        if (!File.Exists(inputPath))
         {
-            pdfDoc = new Document(inputPath);
-        }
-        else
-        {
-            pdfDoc = CreatePlaceholderPdf();
-            pdfDoc.Save(inputPath);
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            return;
         }
 
-        // Bind the document to FormEditor and set the field as read‑only.
-        using (FormEditor formEditor = new FormEditor())
+        try
         {
-            formEditor.BindPdf(pdfDoc);
-            formEditor.SetFieldAttribute("Version", PropertyFlag.ReadOnly);
-            formEditor.Save(outputPath);
-        }
-    }
+            // FormEditor implements IDisposable, so use a using block.
+            using (FormEditor editor = new FormEditor())
+            {
+                // Bind the PDF file to the editor.
+                editor.BindPdf(inputPath);
 
-    // Creates a minimal PDF containing a single editable text box named "Version".
-    private static Document CreatePlaceholderPdf()
-    {
-        var doc = new Document();
-        var page = doc.Pages.Add();
-        var fieldRect = new Rectangle(100, 700, 300, 730);
-        var versionField = new TextBoxField(page, fieldRect)
+                // Set the ReadOnly attribute on the specified field.
+                // FormEditor does not have SetFieldProperty; the correct method is SetFieldAttribute.
+                editor.SetFieldAttribute(fieldName, PropertyFlag.ReadOnly);
+
+                // Save the modified PDF.
+                editor.Save(outputPath);
+            }
+
+            Console.WriteLine($"PDF saved with read‑only field '{fieldName}' to '{outputPath}'.");
+        }
+        catch (Exception ex)
         {
-            PartialName = "Version",
-            Value = "1.0",
-            ReadOnly = false // will be set to read‑only by FormEditor later
-        };
-        doc.Form.Add(versionField, 1);
-        // Add a label for visual clarity.
-        page.Paragraphs.Add(new TextFragment("Version:") { Position = new Position(100, 750) });
-        return doc;
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

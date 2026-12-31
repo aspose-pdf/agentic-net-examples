@@ -1,14 +1,15 @@
-// Set PDF Form Field Alignment to Center
+// Center Align a PDF Form Field with FormEditor
 //
-// Shows how to load a PDF, bind it with FormEditor, set the alignment of the "Comments" form field
-// to center, and save the updated document.
+// Demonstrates how to create a PDF containing a TextBox form field, bind it with FormEditor, set
+// the field's text alignment to center, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
-using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
+using Aspose.Pdf.Forms;      // <-- required for TextBoxField and other form types
+using Aspose.Pdf.Text;        // <-- required for HorizontalAlignment enum
 
 class Program
 {
@@ -18,26 +19,45 @@ class Program
         const string outputPath = "output8.pdf";
         const string fieldName = "Comments";
 
-        if (!File.Exists(inputPath))
+        // ------------------------------------------------------------
+        // Create a minimal PDF with a form field named "Comments".
+        // ------------------------------------------------------------
+        using (var seedDoc = new Document())
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
-            return;
+            // Add a single page.
+            Page page = seedDoc.Pages.Add();
+
+            // Define the rectangle where the form field will be placed.
+            // (left, bottom, right, top) – values are in points.
+            var fieldRect = new Rectangle(100, 600, 300, 650);
+
+            // Create a TextBox form field.
+            var commentsField = new TextBoxField(page, fieldRect)
+            {
+                PartialName = fieldName,
+                Value = "Initial comment"
+            };
+
+            // Add the field to the document's form collection.
+            seedDoc.Form.Add(commentsField);
+
+            // Save the placeholder PDF that will be edited later.
+            seedDoc.Save(inputPath);
         }
 
-        // FormEditor implements IDisposable – use a using block
+        // ------------------------------------------------------------
+        // Bind the PDF with FormEditor and set the field alignment.
+        // ------------------------------------------------------------
         using (FormEditor formEditor = new FormEditor())
         {
-            // Bind the PDF document to the editor
             formEditor.BindPdf(inputPath);
 
-            // Set the alignment of the "Comments" field to center.
-            // SetFieldAlignment expects an int, so cast the HorizontalAlignment enum.
+            // Set the alignment of the specified form field to Center.
+            // SetFieldAlignment expects an int, so cast the HorizontalAlignment enum value.
             formEditor.SetFieldAlignment(fieldName, (int)HorizontalAlignment.Center);
 
-            // Save the updated PDF
+            // Save the modified PDF.
             formEditor.Save(outputPath);
         }
-
-        Console.WriteLine($"Field '{fieldName}' alignment set to Center. Saved to '{outputPath}'.");
     }
 }

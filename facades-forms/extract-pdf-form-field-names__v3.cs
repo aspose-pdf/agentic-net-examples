@@ -1,13 +1,12 @@
-// Extract PDF Form Field Names and Save to Text File
+// Extract PDF Form Field Names to Text File
 //
-// Loads a PDF, binds it to the Aspose.Pdf.Facades.Form facade, retrieves all form field names, and
-// writes them to a text file.
+// Loads a PDF using Aspose.Pdf.Facades.Form, retrieves all AcroForm field names, and writes them to
+// a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -19,26 +18,20 @@ class Program
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
         try
         {
-            // Load the PDF document
-            Document doc = new Document(pdfPath);
-
-            // Bind the document to the Form facade to work with form fields
-            using (Form formFacade = new Form(doc))
+            // Form class from Aspose.Pdf.Facades works with AcroForm fields
+            using (Form form = new Form())
             {
-                // Retrieve all field names via the Form facade
-                string[] fieldNames = formFacade.FieldNames ?? Array.Empty<string>();
-
-                // Write the field names to a text file
-                File.WriteAllLines(outputPath, fieldNames);
+                form.BindPdf(pdfPath);                     // Load the PDF
+                string[] fieldNames = form.FieldNames;     // Retrieve all field names (property, not method)
+                File.WriteAllLines(outputPath, fieldNames); // Save names to a text file
+                Console.WriteLine($"Extracted {fieldNames.Length} field names to '{outputPath}'.");
             }
-
-            Console.WriteLine($"Field names saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {

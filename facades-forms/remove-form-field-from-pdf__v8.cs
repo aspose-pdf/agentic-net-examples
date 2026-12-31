@@ -1,9 +1,9 @@
 // Remove a Form Field from a PDF using FormEditor
 //
-// Demonstrates how to load a PDF, bind it to the FormEditor, delete a specific form field, and save
-// the updated document.
+// Demonstrates how to load a PDF with Aspose.Pdf.Facades.FormEditor, delete a specific form field,
+// and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,23 +19,29 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // FormEditor implements IDisposable, so wrap it in a using block.
-        using (FormEditor formEditor = new FormEditor())
+        try
         {
-            // Load the PDF file into the editor.
-            formEditor.BindPdf(inputPath);
+            using (FormEditor editor = new FormEditor())
+            {
+                // Load the PDF into the FormEditor
+                editor.BindPdf(inputPath);
 
-            // Remove the form field named "Email".
-            formEditor.RemoveField(fieldName);
+                // Remove the specified form field (FormEditor uses RemoveField, not DeleteField)
+                editor.RemoveField(fieldName);
 
-            // Save the modified PDF.
-            formEditor.Save(outputPath);
+                // Save the modified PDF
+                editor.Save(outputPath);
+            }
+
+            Console.WriteLine($"Field '{fieldName}' removed. Saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Field '{fieldName}' removed. Saved as '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

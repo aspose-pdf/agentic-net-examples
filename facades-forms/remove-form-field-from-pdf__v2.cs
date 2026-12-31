@@ -1,9 +1,9 @@
-// Remove Form Field from PDF
+// Remove PDF Form Field Using FormEditor
 //
-// Demonstrates how to bind a PDF to Aspose.Pdf.Facades.FormEditor, remove a specific form field,
-// and save the updated document.
+// Demonstrates how to delete a specific form field from a PDF document with Aspose.Pdf's FormEditor
+// and save the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,28 +13,29 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf  = "input.pdf";
-        const string outputPdf = "output.pdf";
-        const string fieldName = "radioOption";
+        const string inputPath  = "input.pdf";
+        const string outputPath = "output.pdf";
+        const string fieldName  = "radioOption";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // FormEditor does not implement IDisposable, so no using block.
-        FormEditor editor = new FormEditor();
+        // FormEditor implements IDisposable, so use a using block for deterministic disposal
+        using (FormEditor editor = new FormEditor())
+        {
+            // Load the PDF document into the editor
+            editor.BindPdf(inputPath);
 
-        // Bind the PDF file to the editor.
-        editor.BindPdf(inputPdf);
+            // Remove the form field named "radioOption"
+            editor.RemoveField(fieldName);
 
-        // Remove the form field named "radioOption".
-        editor.RemoveField(fieldName);
+            // Save the modified PDF to a new file
+            editor.Save(outputPath);
+        }
 
-        // Save the modified PDF.
-        editor.Save(outputPdf);
-
-        Console.WriteLine($"Field '{fieldName}' removed and PDF saved to '{outputPdf}'.");
+        Console.WriteLine($"Field '{fieldName}' removed and saved to '{outputPath}'.");
     }
 }

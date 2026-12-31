@@ -1,13 +1,12 @@
-// Set Form Field Appearance with FormEditor
+// Set Form Field Appearance Using FormEditor
 //
-// Loads a PDF, binds the FormEditor facade, sets the appearance of the "DateField" using the Print
-// annotation flag, and saves the modified document.
+// Shows how to load a PDF with FormEditor, apply AnnotationFlags to a form field (DateField) to
+// control its appearance, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 using Aspose.Pdf.Annotations;
 
@@ -24,21 +23,20 @@ class Program
             return;
         }
 
-        // Load the PDF document with deterministic disposal
-        using (Document doc = new Document(inputPath))
+        // FormEditor implements IDisposable – ensure deterministic disposal
+        using (FormEditor formEditor = new FormEditor())
         {
-            // Create a FormEditor facade and bind it to the document
-            FormEditor formEditor = new FormEditor();
-            formEditor.BindPdf(doc);
+            // Load the PDF into the editor
+            formEditor.BindPdf(inputPath);
 
-            // Set the appearance of the "DateField" using AnnotationFlags
-            // The field is visible by default; we add the Print flag to make it printable.
+            // Set appearance flags for the form field named "DateField".
+            // "Visible" is the default state, so we only need to set the Print flag (or any other desired flags).
             formEditor.SetFieldAppearance("DateField", AnnotationFlags.Print);
 
             // Save the modified PDF
-            doc.Save(outputPath);
+            formEditor.Save(outputPath);
         }
 
-        Console.WriteLine($"Saved modified PDF to '{outputPath}'.");
+        Console.WriteLine($"Saved PDF with updated field appearance to '{outputPath}'.");
     }
 }

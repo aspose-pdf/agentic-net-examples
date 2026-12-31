@@ -1,130 +1,113 @@
-// Fill PDF Form from Multiple DataTables and Combine PDFs
+// Fill PDF Form from DataTable Rows and Merge into Combined PDF
 //
-// Demonstrates populating a PDF form template with several independent DataTables using a fresh
-// AutoFiller for each set, saving the filled PDFs, and merging them into a single document with
-// PdfFileEditor.
+// Demonstrates using Aspose.Pdf's AutoFiller to populate a PDF form with each DataTable row, then
+// merging the filled pages into a single PDF for each dataset.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Data;
-using System.Collections.Generic;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Forms;
 
 class Program
 {
     static void Main()
     {
-        // Path to the PDF form template (must contain form fields matching the DataTable column names)
-        const string templatePath = "TemplateForm.pdf";
+        // Path to the PDF form template (must contain form fields that match the DataTable column names)
+        const string templatePath = "template.pdf";
 
-        // Ensure a template exists – create a minimal one if it does not.
-        EnsureTemplate(templatePath);
+        // Output directory for the combined PDFs (one per dataset)
+        const string outputDir = "CombinedOutputs";
 
-        // Directory to store intermediate filled PDFs
-        string tempDir = Path.Combine(Path.GetTempPath(), "AutoFillerTemp");
-        Directory.CreateDirectory(tempDir);
-
-        // Prepare several independent synthetic DataTables
-        List<DataTable> dataSets = new List<DataTable>
+        // Ensure the template exists
+        if (!File.Exists(templatePath))
         {
-            CreateSampleTable(1),
-            CreateSampleTable(2),
-            CreateSampleTable(3)
-        };
-
-        // List to hold paths of the filled PDFs
-        List<string> filledPdfPaths = new List<string>();
-
-        // Process each DataTable with a fresh AutoFiller instance
-        for (int i = 0; i < dataSets.Count; i++)
-        {
-            DataTable dt = dataSets[i];
-            string filledPath = Path.Combine(tempDir, $"Filled_{i + 1}.pdf");
-
-            // AutoFiller implements IDisposable, so wrap it in a using block
-            using (AutoFiller filler = new AutoFiller())
-            {
-                // Bind the template PDF
-                filler.BindPdf(templatePath);
-
-                // Import the DataTable – this is the correct method (not FillDataTable)
-                filler.ImportDataTable(dt);
-
-                // Save the filled PDF to a temporary file
-                filler.Save(filledPath);
-            }
-
-            filledPdfPaths.Add(filledPath);
-        }
-
-        // Combine all filled PDFs into a single output PDF using PdfFileEditor (Facades API)
-        const string combinedOutputPath = "CombinedFilled.pdf";
-        PdfFileEditor editor = new PdfFileEditor();
-
-        // Concatenate accepts an array of source file paths and the destination path
-        editor.Concatenate(filledPdfPaths.ToArray(), combinedOutputPath);
-
-        // Clean up temporary files
-        foreach (string file in filledPdfPaths)
-        {
-            try { File.Delete(file); } catch { /* ignore cleanup errors */ }
-        }
-        try { Directory.Delete(tempDir, true); } catch { /* ignore cleanup errors */ }
-
-        Console.WriteLine($"Combined filled PDF saved to '{combinedOutputPath}'.");
-    }
-
-    // Helper method to create a synthetic DataTable with sample data
-    static DataTable CreateSampleTable(int setNumber)
-    {
-        DataTable table = new DataTable("SampleData");
-        table.Columns.Add("FirstName", typeof(string));
-        table.Columns.Add("LastName", typeof(string));
-        table.Columns.Add("Email", typeof(string));
-
-        // Add a few rows; values can be customized per dataset
-        for (int i = 1; i <= 3; i++)
-        {
-            DataRow row = table.NewRow();
-            row["FirstName"] = $"First{setNumber}_{i}";
-            row["LastName"]  = $"Last{setNumber}_{i}";
-            row["Email"]     = $"user{setNumber}_{i}@example.com";
-            table.Rows.Add(row);
-        }
-
-        return table;
-    }
-
-    // Creates a minimal PDF form template if the file does not exist.
-    static void EnsureTemplate(string path)
-    {
-        if (File.Exists(path))
+            Console.Error.WriteLine($"Template not found: {templatePath}");
             return;
+        }
 
-        // Create a new PDF document with a single page.
-        Document doc = new Document();
-        Page page = doc.Pages.Add();
+        // Create output directory if it does not exist
+        Directory.CreateDirectory(outputDir);
 
-        // Define rectangles for the three text fields.
-        var rectFirst = new Rectangle(100, 700, 300, 720);
-        var rectLast  = new Rectangle(100, 660, 300, 680);
-        var rectEmail = new Rectangle(100, 620, 300, 640);
+        // -----------------------------------------------------------------
+        // Create several synthetic DataTables – each represents a separate dataset
+        // -----------------------------------------------------------------
+        DataTable[] dataSets = new DataTable[3];
 
-        // Create text box fields that match the DataTable column names.
-        var firstNameField = new TextBoxField(page, rectFirst) { PartialName = "FirstName", Value = "" };
-        var lastNameField  = new TextBoxField(page, rectLast)  { PartialName = "LastName",  Value = "" };
-        var emailField     = new TextBoxField(page, rectEmail) { PartialName = "Email",     Value = "" };
+        // Dataset 1
+        DataTable dt1 = new DataTable("Employees");
+        dt1.Columns.Add("Name", typeof(string));
+        dt1.Columns.Add("Position", typeof(string));
+        dt1.Columns.Add("Salary", typeof(decimal));
+        dt1.Rows.Add("Alice Johnson", "Manager", 85000);
+        dt1.Rows.Add("Bob Smith", "Developer", 72000);
+        dataSets[0] = dt1;
 
-        // Add fields to the document's form collection (page number is 1‑based).
-        doc.Form.Add(firstNameField, 1);
-        doc.Form.Add(lastNameField, 1);
-        doc.Form.Add(emailField, 1);
+        // Dataset 2
+        DataTable dt2 = new DataTable("Products");
+        dt2.Columns.Add("ProductID", typeof(int));
+        dt2.Columns.Add("ProductName", typeof(string));
+        dt2.Columns.Add("Price", typeof(decimal));
+        dt2.Rows.Add(101, "Laptop", 1199.99m);
+        dt2.Rows.Add(102, "Smartphone", 799.49m);
+        dt2.Rows.Add(103, "Tablet", 459.00m);
+        dataSets[1] = dt2;
 
-        // Save the template.
-        doc.Save(path);
+        // Dataset 3
+        DataTable dt3 = new DataTable("Students");
+        dt3.Columns.Add("StudentID", typeof(int));
+        dt3.Columns.Add("FullName", typeof(string));
+        dt3.Columns.Add("GPA", typeof(double));
+        dt3.Rows.Add(2001, "Carol White", 3.8);
+        dt3.Rows.Add(2002, "David Brown", 3.5);
+        dataSets[2] = dt3;
+
+        // -----------------------------------------------------------------
+        // Process each DataTable: fill the template with a fresh AutoFiller,
+        // then merge all filled instances into a single PDF for that dataset.
+        // -----------------------------------------------------------------
+        for (int dsIndex = 0; dsIndex < dataSets.Length; dsIndex++)
+        {
+            DataTable currentTable = dataSets[dsIndex];
+
+            // The merged document that will contain all filled pages for this dataset
+            using (Document mergedDoc = new Document())
+            {
+                // Iterate over each DataRow in the DataTable.
+                foreach (DataRow row in currentTable.Rows)
+                {
+                    // Build a temporary DataTable that contains only this row.
+                    DataTable singleRowTable = currentTable.Clone(); // copies schema
+                    singleRowTable.ImportRow(row);
+
+                    // Fill the template using AutoFiller (BindPdf -> ImportDataTable -> Save)
+                    using (AutoFiller filler = new AutoFiller())
+                    {
+                        filler.BindPdf(templatePath);
+                        filler.ImportDataTable(singleRowTable);
+
+                        using (MemoryStream filledStream = new MemoryStream())
+                        {
+                            filler.Save(filledStream);
+                            filler.Close(); // optional because of using, but keeps semantics clear
+                            filledStream.Position = 0;
+
+                            // Load the filled PDF into a Document so we can merge its pages
+                            using (Document filledDoc = new Document(filledStream))
+                            {
+                                mergedDoc.Pages.Add(filledDoc.Pages);
+                            }
+                        }
+                    }
+                }
+
+                // Save the combined PDF for this dataset.
+                string outputPath = Path.Combine(outputDir, $"Combined_Dataset_{dsIndex + 1}.pdf");
+                mergedDoc.Save(outputPath);
+                Console.WriteLine($"Dataset {dsIndex + 1} combined PDF saved to '{outputPath}'.");
+            }
+        }
     }
 }

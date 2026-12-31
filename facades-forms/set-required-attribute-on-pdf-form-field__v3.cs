@@ -1,14 +1,15 @@
 // Set Required Attribute on PDF Form Field
 //
-// Demonstrates how to bind a PDF to FormEditor, set the Required property flag on a form field, and
-// save the updated document.
+// Shows how to load a PDF, bind a FormEditor, mark the "Amount" form field as required using
+// PropertyFlag, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Annotations; // for PropertyFlag
 
 class Program
 {
@@ -19,24 +20,27 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // FormEditor implements IDisposable; use using for deterministic disposal
-        using (FormEditor editor = new FormEditor())
+        // Load the PDF document
+        using (Document doc = new Document(inputPath))
         {
-            // Bind the PDF document to the FormEditor
-            editor.BindPdf(inputPath);
+            // Bind FormEditor to the document
+            using (FormEditor formEditor = new FormEditor())
+            {
+                formEditor.BindPdf(doc);
 
-            // Set the Required flag on the form field named "Amount"
-            // The SetFieldAttribute overload accepts only the field name and the flag.
-            editor.SetFieldAttribute("Amount", PropertyFlag.Required);
+                // Set the Required attribute on the "Amount" field
+                // The overload takes only the field name and the flag; the flag is set to true.
+                formEditor.SetFieldAttribute("Amount", PropertyFlag.Required);
 
-            // Save the updated PDF
-            editor.Save(outputPath);
+                // Save the edited PDF directly (the overload with a destination path is the non‑obsolete one)
+                formEditor.Save(outputPath);
+            }
         }
 
-        Console.WriteLine($"Saved PDF with required field to '{outputPath}'.");
+        Console.WriteLine($"Saved required field PDF to '{outputPath}'.");
     }
 }

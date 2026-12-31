@@ -1,9 +1,9 @@
 // Add Text Field to PDF Using FormEditor
 //
-// Demonstrates how to bind an existing PDF, set a default field appearance, add a text field named
-// CustomerName on page 1, and save the modified document.
+// Demonstrates how to bind an existing PDF, insert a text form field named "CustomerName" on the
+// first page, and save the result using Aspose.Pdf's FormEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,33 +23,20 @@ class Program
             return;
         }
 
-        // FormEditor implements IDisposable, so wrap it in a using block.
+        // FormEditor implements IDisposable; ensure proper disposal
         using (FormEditor editor = new FormEditor())
         {
-            // Bind the existing PDF document.
+            // Bind the source PDF document
             editor.BindPdf(inputPath);
 
-            // Optional: define a default appearance for fields added after this point.
-            editor.Facade = new FormFieldFacade
-            {
-                BorderColor = System.Drawing.Color.Black,
-                BackgroundColor = System.Drawing.Color.White,
-                TextColor = System.Drawing.Color.Black,
-                BorderWidth = FormFieldFacade.BorderWidthThin,
-                BorderStyle = FormFieldFacade.BorderStyleSolid,
-                Alignment = FormFieldFacade.AlignLeft,
-                Font = FontStyle.Helvetica,
-                FontSize = 12F
-            };
-
-            // Add a text field named "CustomerName" on page 1.
-            // Rectangle coordinates: lower‑left (100,200), upper‑right (300,220)
+            // Add a text field named "CustomerName" on page 1
+            // Rectangle defined by lower‑left (100,200) and upper‑right (300,220)
             editor.AddField(FieldType.Text, "CustomerName", 1, 100, 200, 300, 220);
 
-            // Save the modified PDF.
+            // Save the modified PDF
             editor.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF with text field saved to '{outputPath}'.");
+        Console.WriteLine($"PDF saved to '{outputPath}'.");
     }
 }

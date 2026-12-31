@@ -1,9 +1,9 @@
-// Count Checkbox Fields in a PDF and Save to Text File
+// Count Checkbox Fields in PDF and Save to Text File
 //
-// Loads a PDF document, counts the checkbox form fields using Aspose.Pdf.Forms, and writes the
-// total count to a text file.
+// Shows how to load a PDF with Aspose.Pdf, iterate over its form fields to count checkbox fields,
+// and write the resulting count to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,34 +15,31 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputCountPath = "checkbox_count.txt";
+        const string pdfPath = "input.pdf";
+        const string outputTxt = "checkbox_count.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        // Load the PDF document.
-        using (Document pdfDoc = new Document(inputPdfPath))
+        // Load the PDF document
+        Document pdfDocument = new Document(pdfPath);
+
+        // Count checkbox fields using the Form.Fields collection
+        int checkboxCount = 0;
+        var fields = pdfDocument.Form?.Fields ?? Enumerable.Empty<Field>();
+        foreach (var field in fields)
         {
-            // Retrieve the collection of form fields (may be null if the PDF has no form).
-            var fields = pdfDoc.Form?.Fields;
-
-            // Count only the fields that are check‑boxes.
-            int checkboxCount = 0;
-            if (fields != null)
-            {
-                // The correct class name is CheckboxField (lower‑case 'b').
-                checkboxCount = fields.Count(f => f is CheckboxField);
-            }
-
-            // Write the count to a text file.
-            File.WriteAllText(outputCountPath, checkboxCount.ToString());
-
-            Console.WriteLine($"Checkbox fields counted: {checkboxCount}");
-            Console.WriteLine($"Count saved to: {outputCountPath}");
+            if (field is CheckboxField) // correct type name (lower‑case 'b')
+                checkboxCount++;
         }
+
+        // Save the count to a text file
+        File.WriteAllText(outputTxt, checkboxCount.ToString());
+
+        Console.WriteLine($"Checkbox fields: {checkboxCount}");
+        Console.WriteLine($"Count saved to {outputTxt}");
     }
 }

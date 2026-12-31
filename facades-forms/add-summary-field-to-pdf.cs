@@ -1,14 +1,15 @@
-// Add Summary Text Field to PDF and Populate It
+// Add Summary TextBox Field to PDF Page 2
 //
-// Demonstrates loading a PDF, adding a single‑line text field on page 2 with FormEditor, filling
-// the field with summary text using the Form facade, and saving the updated document.
+// Shows how to load an existing PDF, create a TextBox form field on page 2, set its appearance and
+// value, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf.Forms;
+using Aspose.Pdf.Annotations; // Required for DefaultAppearance
 
 class Program
 {
@@ -16,41 +17,45 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "SummaryAdded.pdf";
-        const string fieldName = "Summary";
-        const string summaryText = "This is the summary text that will appear in the PDF.";
+        const string summaryText = "This is the summary text that will appear in the Summary field.";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // 1. Add a new text field on page 2 using FormEditor.
-        using (FormEditor editor = new FormEditor())
+        try
         {
-            editor.BindPdf(inputPath);
+            // Load the existing PDF document.
+            Document pdfDoc = new Document(inputPath);
 
-            // Define rectangle coordinates as floats (the AddField overload expects float).
-            float llx = 100f;
-            float lly = 500f;
-            float urx = 400f;
-            float ury = 550f;
+            // Define the rectangle for the new text box field (coordinates in points).
+            // Rectangle(left, bottom, right, top)
+            Rectangle fieldRect = new Rectangle(100, 500, 300, 550);
 
-            // Add a single‑line text field.
-            editor.AddField(FieldType.Text, fieldName, 2, llx, lly, urx, ury);
+            // Create a TextBoxField on page 2.
+            TextBoxField summaryField = new TextBoxField(pdfDoc.Pages[2], fieldRect);
+            summaryField.PartialName = "Summary";
+            summaryField.Value = summaryText;
 
-            // Save the PDF that now contains the empty field.
-            editor.Save(outputPath);
+            // Set appearance – FontSize and TextAlignment are not direct members.
+            // Use DefaultAppearance for font name, size and colour.
+            summaryField.DefaultAppearance = new DefaultAppearance("Helvetica", 12, System.Drawing.Color.Black);
+            // Horizontal text alignment is set via TextHorizontalAlignment.
+            summaryField.TextHorizontalAlignment = Aspose.Pdf.HorizontalAlignment.Center;
+
+            // Add the field to the document's form (page numbers are 1‑based).
+            pdfDoc.Form.Add(summaryField, 2);
+
+            // Save the modified PDF.
+            pdfDoc.Save(outputPath);
+
+            Console.WriteLine($"Summary field added and PDF saved to '{outputPath}'.");
         }
-
-        // 2. Fill the newly added field with the summary text using the Form facade.
-        using (Form form = new Form())
+        catch (Exception ex)
         {
-            form.BindPdf(outputPath);
-            form.FillField(fieldName, summaryText);
-            form.Save(outputPath);
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
-
-        Console.WriteLine($"PDF with summary field saved to '{outputPath}'.");
     }
 }

@@ -1,13 +1,12 @@
-// Set Character Limit for PDF Form Field
+// Set Maximum Character Limit for PDF Form Field
 //
-// Demonstrates how to open a PDF form, apply a maximum character limit to a specific field using
-// FormEditor, and save the modified document.
+// Shows how to load a PDF with FormEditor, apply a 10‑character limit to the "ID" form field, and
+// save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -16,29 +15,24 @@ class Program
     {
         const string inputPath  = "registration.pdf";
         const string outputPath = "limited_id.pdf";
-        const string fieldName  = "ID";
-        const int    charLimit  = 10;
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
         try
         {
-            // FormEditor does not implement IDisposable; instantiate directly.
+            // Load the PDF into FormEditor
             FormEditor formEditor = new FormEditor();
-
-            // Load the PDF document.
             formEditor.BindPdf(inputPath);
 
-            // Apply a character limit of 10 to the "ID" field.
-            formEditor.SetFieldLimit(fieldName, charLimit);
+            // Set a maximum of 10 characters for the field named "ID"
+            formEditor.SetFieldLimit("ID", 10);
 
-            // Save the updated PDF.
+            // Save the modified PDF
             formEditor.Save(outputPath);
-
             Console.WriteLine($"PDF saved with field limit to '{outputPath}'.");
         }
         catch (Exception ex)

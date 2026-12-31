@@ -1,9 +1,9 @@
-// Copy Outer Form Field to Specific PDF Page
+// Copy Outer Form Field to Specific Page
 //
-// Shows how to bind a PDF with FormEditor, copy an outer form field from a template PDF onto a
-// designated page, and save the modified document.
+// Shows how to bind a PDF, copy an outer form field from a template PDF onto a designated page, and
+// save the modified document using Aspose.Pdf.Facades.FormEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -17,40 +17,34 @@ class Program
         const string templatePath = "template.pdf";
         const string outputPath   = "initials.pdf";
         const string fieldName    = "Initials";
-        const int    targetPage   = 4; // 1‑based page index
+        const int    targetPage   = 4;
 
-        // Verify input files exist
+        // Verify that the required files exist
         if (!File.Exists(sourcePath))
         {
-            Console.Error.WriteLine($"Source PDF not found: {sourcePath}");
+            Console.Error.WriteLine($"Source file not found: {sourcePath}");
             return;
         }
         if (!File.Exists(templatePath))
         {
-            Console.Error.WriteLine($"Template PDF not found: {templatePath}");
+            Console.Error.WriteLine($"Template file not found: {templatePath}");
             return;
         }
 
-        try
+        // FormEditor implements IDisposable – use a using block
+        using (var formEditor = new FormEditor())
         {
-            // FormEditor does NOT implement IDisposable, so no using block
-            FormEditor editor = new FormEditor();
+            // Bind the source PDF to the editor
+            formEditor.BindPdf(sourcePath);
 
-            // Load the destination PDF (source.pdf) into the editor
-            editor.BindPdf(sourcePath);
+            // Copy the outer field named "Initials" from the template PDF onto page 4 of the source PDF
+            // The correct method is CopyOuterField (there is no CopyField method).
+            formEditor.CopyOuterField(templatePath, fieldName, targetPage);
 
-            // Copy the outer field named "Initials" from template.pdf onto page 4 of source.pdf
-            // Use CopyOuterField (the correct method name) instead of the non‑existent CopyField.
-            editor.CopyOuterField(templatePath, fieldName, targetPage);
-
-            // Save the modified PDF
-            editor.Save(outputPath);
-
-            Console.WriteLine($"Field '{fieldName}' copied to page {targetPage} and saved as '{outputPath}'.");
+            // Save the resulting PDF
+            formEditor.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Field '{fieldName}' copied to page {targetPage} and saved as '{outputPath}'.");
     }
 }

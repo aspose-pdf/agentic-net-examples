@@ -1,9 +1,9 @@
 // Export PDF Form Field Border Thickness to JSON
 //
-// Loads a PDF, reads each form field's border width, and writes the field names with their
-// thickness values to a JSON file.
+// Loads a PDF, iterates over its form fields, extracts each field's border width, and writes a
+// name‑to‑thickness map to a JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.Collections.Generic;
@@ -14,62 +14,54 @@ using Aspose.Pdf.Forms;
 
 class Program
 {
-    // DTO to hold field name and its border thickness. Initialise Name to avoid CS8618 warning.
-    public class FieldBorderInfo
-    {
-        public string Name { get; set; } = string.Empty;
-        public double BorderThickness { get; set; }
-    }
-
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputJson = "borders.json";
+        const string pdfPath = "input.pdf";
+        const string jsonPath = "borders.json";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
-        // Load the PDF document
-        using (Document doc = new Document(inputPdf))
+        try
         {
-            // Ensure the document actually contains a form
-            if (doc.Form == null || doc.Form.Fields == null)
+            // Load the PDF document – Document implements IDisposable
+            using (Document doc = new Document(pdfPath))
             {
-                Console.Error.WriteLine("The PDF does not contain any form fields.");
-                return;
-            }
-
-            var borderInfoList = new List<FieldBorderInfo>();
-
-            // Iterate over each form field and capture its border thickness
-            foreach (Field field in doc.Form.Fields)
-            {
-                // Some field types may not expose a Border; treat missing as thickness 0
-                double thickness = 0;
-                if (field.Border != null)
+                // Ensure the document actually contains a form
+                if (doc.Form == null || doc.Form.Fields == null)
                 {
-                    // Border.Width is a double representing the thickness
-                    thickness = field.Border.Width;
+                    Console.Error.WriteLine("No form fields found in the PDF.");
+                    return;
                 }
 
-                borderInfoList.Add(new FieldBorderInfo
+                // Dictionary to hold field name -> border thickness
+                var borders = new Dictionary<string, double>();
+
+                foreach (Field field in doc.Form.Fields)
                 {
-                    Name = field.Name ?? field.FullName ?? string.Empty,
-                    BorderThickness = thickness
-                });
+                    // Field name – FullName is preferred, fallback to Name
+                    string name = field.FullName ?? field.Name ?? "<unnamed>";
+
+                    // Border thickness – Border may be null; Width defaults to 0 if not set
+                    double thickness = field.Border?.Width ?? 0.0;
+
+                    borders[name] = thickness;
+                }
+
+                // Serialize the dictionary to JSON with indentation for readability
+                var jsonOptions = new JsonSerializerOptions { WriteIndented = true };
+                string json = JsonSerializer.Serialize(borders, jsonOptions);
+                File.WriteAllText(jsonPath, json);
+
+                Console.WriteLine($"Border thickness exported to '{jsonPath}'.");
             }
-
-            // Serialize the list to JSON with indentation for readability
-            var jsonOptions = new JsonSerializerOptions { WriteIndented = true };
-            string json = JsonSerializer.Serialize(borderInfoList, jsonOptions);
-
-            // Write the JSON to the output file
-            File.WriteAllText(outputJson, json);
         }
-
-        Console.WriteLine($"Border thickness data exported to '{outputJson}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

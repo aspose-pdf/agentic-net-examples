@@ -1,9 +1,9 @@
-// Set Form Field Visibility with FormEditor
+// Set Form Field Visibility to Visible Using FormEditor
 //
-// Shows how to bind a PDF to FormEditor, change a form field's appearance to make it visible, and
+// Shows how to load a PDF, bind it with FormEditor, set a form field's appearance to visible, and
 // save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,26 +16,29 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "output9.pdf";
+        const string fieldName = "EmailAddress";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // FormEditor does not implement IDisposable, so we instantiate it directly.
-        var formEditor = new FormEditor();
+        // FormEditor implements IDisposable, so use a using block.
+        using (FormEditor formEditor = new FormEditor())
+        {
+            // Load the PDF document.
+            formEditor.BindPdf(inputPath);
 
-        // Bind the PDF document to the FormEditor.
-        formEditor.BindPdf(inputPath);
+            // Visibility is the default state for a form field. The "Visible" flag does not exist
+            // in Aspose.Pdf.Annotations.AnnotationFlags, so we use the default flag (value 0) or
+            // AnnotationFlags.Default to keep the field visible.
+            formEditor.SetFieldAppearance(fieldName, (int)AnnotationFlags.Default);
 
-        // Set the appearance of the form field named "EmailAddress" to Visible.
-        // Visibility is the default state, represented by no annotation flags (value 0).
-        formEditor.SetFieldAppearance("EmailAddress", (AnnotationFlags)0);
+            // Save the modified PDF.
+            formEditor.Save(outputPath);
+        }
 
-        // Save the modified PDF.
-        formEditor.Save(outputPath);
-
-        Console.WriteLine($"Saved modified PDF to '{outputPath}'.");
+        Console.WriteLine($"Field '{fieldName}' set to Visible and saved as '{outputPath}'.");
     }
 }

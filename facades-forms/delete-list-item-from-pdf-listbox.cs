@@ -1,9 +1,9 @@
-// Delete List Item from PDF ListBox using FormEditor
+// Delete List Item from PDF Form ListBox
 //
 // Shows how to open a PDF form, remove a specific list item from a ListBox field, and save the
-// modified document.
+// modified PDF using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,33 +16,27 @@ class Program
         const string inputPath = "feedback_template.pdf";
         const string outputPath = "cleaned_rating.pdf";
 
+        // Verify the source PDF exists.
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        try
+        // FormEditor implements IDisposable, so use a using block.
+        using (var editor = new FormEditor())
         {
-            // Create a FormEditor to manipulate form fields
-            using (FormEditor editor = new FormEditor())
-            {
-                // Load the PDF document
-                editor.BindPdf(inputPath);
+            // Load the PDF into the editor.
+            editor.BindPdf(inputPath);
 
-                // Delete the list item "Bad" from the ListBox named "Rating"
-                // Correct method name is DelListItem (not DeleteListBoxItem)
-                editor.DelListItem("Rating", "Bad");
+            // Remove the list item "Bad" from the ListBox field named "Rating".
+            // The correct method name is DelListItem, not DeleteListBoxItem.
+            editor.DelListItem("Rating", "Bad");
 
-                // Save the modified PDF
-                editor.Save(outputPath);
-            }
-
-            Console.WriteLine($"Cleaned PDF saved to '{outputPath}'.");
+            // Save the updated PDF.
+            editor.Save(outputPath);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Saved cleaned PDF to '{outputPath}'.");
     }
 }

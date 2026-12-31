@@ -1,9 +1,9 @@
-// Add ListBox Field to PDF Using FormEditor
+// Add ListBox Form Field to PDF using FormEditor
 //
-// Shows how to bind an existing PDF with FormEditor, create a ListBox form field on page three,
-// populate it with items, and save the updated document.
+// Demonstrates how to bind an existing PDF with FormEditor, set list items, add a ListBox field on
+// a specific page, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,38 +23,30 @@ class Program
             return;
         }
 
-        // Items to display in the list box
-        string[] items = new string[]
+        try
         {
-            "Term 1",
-            "Term 2",
-            "Term 3"
-        };
+            // Initialize FormEditor and bind the existing PDF document
+            using (FormEditor editor = new FormEditor())
+            {
+                editor.BindPdf(inputPath);
 
-        // Create a FormEditor, bind the PDF, add the ListBox, and save
-        using (FormEditor editor = new FormEditor())
-        {
-            editor.BindPdf(inputPath);
+                // Items to display in the ListBox (must be set before adding the field)
+                string[] listItems = { "Term 1", "Term 2", "Term 3" };
+                editor.Items = listItems;
 
-            // Rectangle coordinates for the ListBox on page 3 (float literals)
-            float llx = 100f; // lower‑left X
-            float lly = 500f; // lower‑left Y
-            float urx = 200f; // upper‑right X
-            float ury = 600f; // upper‑right Y
+                // Add a ListBox field named "Terms" on page 3.
+                // Parameters: field type, name, page (1‑based), llx, lly, urx, ury
+                editor.AddField(FieldType.ListBox, "Terms", 3, 100, 500, 300, 600);
 
-            // Set the items that will populate the ListBox (optional – can also use AddOption after creation)
-            editor.Items = items;
+                // Save the modified PDF
+                editor.Save(outputPath);
+            }
 
-            // Add a ListBox field (FieldType.ListBox) on page 3
-            editor.AddField(FieldType.ListBox, "Terms", 3, llx, lly, urx, ury);
-
-            // If you prefer adding items after the field is created, uncomment the following:
-            // foreach (var item in items)
-            //     editor.AddListItem("Terms", item);
-
-            editor.Save(outputPath);
+            Console.WriteLine($"ListBox added and saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"ListBox field added and saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

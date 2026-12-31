@@ -1,9 +1,9 @@
-// Add Text Form Field to PDF Page Using FormEditor
+// Add Text Form Field to PDF Using FormEditor
 //
-// Demonstrates loading a PDF, adding a single‑line text field named "AddressLine" on page 4, and
-// saving the modified document using the FormEditor facade.
+// Shows how to load an existing PDF, bind it to the FormEditor facade, add a single‑line text field
+// on a specific page, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,15 +23,15 @@ class Program
             return;
         }
 
-        // FormEditor is a Facades API for working with PDF forms.
-        // It implements IDisposable, so wrap it in a using block.
+        // FormEditor is a facade for form manipulation and implements IDisposable.
         using (FormEditor editor = new FormEditor())
         {
-            // Load the existing PDF document.
+            // Bind the existing PDF document.
             editor.BindPdf(inputPath);
 
             // Add a single‑line text field named "AddressLine" on page 4.
-            // Parameters: FieldType, name, pageNumber, llx, lly, urx, ury.
+            // Coordinates are lower‑left (200,250) and upper‑right (350,300).
+            // Use AddField with FieldType.Text – there is no AddTextField method.
             editor.AddField(FieldType.Text, "AddressLine", 4, 200, 250, 350, 300);
 
             // Save the modified PDF.

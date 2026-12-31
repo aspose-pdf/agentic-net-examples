@@ -1,15 +1,16 @@
-// Change PDF Form Header Field Color Using FormEditor
+// Change PDF Form Field Text Color and Style
 //
-// Shows how to open a PDF with FormEditor, set the border and background color of a specific form
-// field to blue, and save the updated document.
+// Loads a PDF, locates a text box form field, sets its text color to blue, adds a light‑gray
+// background and a thin border, then saves the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Drawing;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf.Forms;
+using Aspose.Pdf.Annotations; // Border, DefaultAppearance
+// System.Drawing is still referenced for colour values, but we fully qualify the type to avoid ambiguity.
 
 class Program
 {
@@ -25,26 +26,37 @@ class Program
             return;
         }
 
-        // FormEditor implements IDisposable, so we use a using block.
-        using (FormEditor editor = new FormEditor())
+        try
         {
             // Load the PDF document.
-            editor.BindPdf(inputPath);
+            Document pdf = new Document(inputPath);
 
-            // Configure the appearance that will be applied to the field.
-            editor.Facade.BorderColor = System.Drawing.Color.Blue;               // fully qualified to avoid ambiguity
-            editor.Facade.BackgroundColor = System.Drawing.Color.Blue;           // fully qualified to avoid ambiguity
-            // Optional: set border width and style.
-            editor.Facade.BorderWidth = FormFieldFacade.BorderWidthThin; // float constant
-            editor.Facade.BorderStyle = FormFieldFacade.BorderStyleSolid; // int constant
+            // Retrieve the form field named "Header".
+            // It is assumed to be a text box; adjust the cast if the field type differs.
+            var field = pdf.Form[fieldName] as TextBoxField;
+            if (field == null)
+            {
+                Console.Error.WriteLine($"Form field '{fieldName}' not found or not a text box.");
+                return;
+            }
 
-            // Apply the decoration to the specific field.
-            editor.DecorateField(fieldName);
+            // Change the text colour to blue. DefaultAppearance expects a System.Drawing.Color.
+            field.DefaultAppearance = new DefaultAppearance("Helvetica", 12, System.Drawing.Color.Blue);
 
-            // Save the updated PDF.
-            editor.Save(outputPath);
+            // Optional decoration: light‑gray background and a thin border.
+            field.Characteristics.Background = System.Drawing.Color.LightGray; // background colour
+            // You can also set the border colour if desired:
+            // field.Characteristics.Border = System.Drawing.Color.Black;
+            field.Border = new Border(field) { Width = 1 };
+
+            // Save the modified PDF.
+            pdf.Save(outputPath);
+
+            Console.WriteLine($"Updated PDF saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Field '{fieldName}' color updated and saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

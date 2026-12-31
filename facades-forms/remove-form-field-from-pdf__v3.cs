@@ -1,9 +1,9 @@
 // Remove Form Field from PDF using FormEditor
 //
-// Demonstrates how to load a PDF, delete a specific form field (referralId) with Aspose.Pdf's
-// FormEditor, and save the updated document.
+// Demonstrates how to load a PDF, remove a specific form field (e.g., referralId) with
+// Aspose.Pdf.Facades.FormEditor, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,19 +23,26 @@ class Program
             return;
         }
 
-        // FormEditor implements IDisposable; use using for deterministic disposal
-        using (FormEditor editor = new FormEditor())
+        try
         {
-            // Load the PDF document
-            editor.BindPdf(inputPath);
+            // FormEditor implements IDisposable; wrap it in a using block for deterministic cleanup
+            using (FormEditor editor = new FormEditor())
+            {
+                // Load the PDF document
+                editor.BindPdf(inputPath);
 
-            // Remove the specified form field
-            editor.RemoveField(fieldName);
+                // Remove the specified form field
+                editor.RemoveField(fieldName);
 
-            // Save the modified PDF
-            editor.Save(outputPath);
+                // Save the modified PDF
+                editor.Save(outputPath);
+            }
+
+            Console.WriteLine($"Field '{fieldName}' removed and saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Field '{fieldName}' removed and saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

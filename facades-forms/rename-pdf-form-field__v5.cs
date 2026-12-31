@@ -1,9 +1,9 @@
-// Rename PDF Form Field with FormEditor
+// Rename PDF Form Field Using FormEditor
 //
-// Demonstrates how to load a PDF, bind it to a FormEditor, rename an existing form field, and save
-// the updated document using Aspose.Pdf.
+// Demonstrates how to load a PDF, bind it to a FormEditor, rename a form field, and save the
+// updated document using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -18,21 +18,25 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        try
-        {
-            FormEditor formEditor = new FormEditor();
-            formEditor.BindPdf(inputPath);
-            formEditor.RenameField("LastName", "FamilyName");
-            formEditor.Save(outputPath);
-            Console.WriteLine($"Field renamed and saved to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        // FormEditor does not implement IDisposable, so we manage its lifecycle manually
+        FormEditor formEditor = new FormEditor();
+
+        // Load the PDF document
+        formEditor.BindPdf(inputPath);
+
+        // Rename the form field
+        formEditor.RenameField("LastName", "FamilyName");
+
+        // Save the updated PDF
+        formEditor.Save(outputPath);
+
+        // Release resources
+        formEditor.Close();
+
+        Console.WriteLine($"Field renamed and saved to '{outputPath}'.");
     }
 }

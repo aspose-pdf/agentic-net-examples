@@ -1,17 +1,16 @@
-// Add Terms Text Field to PDF
+// Add Terms TextBox Form Field to PDF
 //
-// Demonstrates loading an existing PDF, creating a TextBoxField named "Terms", setting its font to
-// Arial, adding it to the document's form, and saving the result as a new PDF.
+// Shows how to load an existing PDF, create a TextBox form field named "Terms" with Arial font, add
+// it to the first page, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
+using Aspose.Pdf.Annotations;   // DefaultAppearance, Border, etc.
 using Aspose.Pdf.Forms;
-using Aspose.Pdf.Annotations;
-using Aspose.Pdf.Text;
-using System.Drawing;
+using Aspose.Pdf.Text;          // FontRepository if needed
 
 class Program
 {
@@ -29,26 +28,24 @@ class Program
         // Load the existing PDF document
         Document doc = new Document(inputPath);
 
-        // Ensure the document has at least one page
-        if (doc.Pages.Count == 0)
-            doc.Pages.Add();
+        // Ensure the target page exists (page numbers are 1‑based)
+        if (doc.Pages.Count < 1)
+        {
+            Console.Error.WriteLine("The source PDF does not contain any pages.");
+            return;
+        }
+        Page page = doc.Pages[1];
 
-        // Define the rectangle for the new text field (lower‑left X,Y – upper‑right X,Y)
-        // Here we place it on page 1 at (100,100) – (300,150)
-        Aspose.Pdf.Rectangle rect = new Aspose.Pdf.Rectangle(100, 100, 300, 150);
+        // Define the rectangle for the new text field (llx, lly, urx, ury)
+        Aspose.Pdf.Rectangle fieldRect = new Aspose.Pdf.Rectangle(100, 500, 300, 530);
 
-        // Create the text field (TextBoxField) and give it a partial name "Terms"
-        TextBoxField termsField = new TextBoxField(doc.Pages[1], rect)
+        // Create a text box field, set its name and default appearance (Arial, 12pt, black)
+        TextBoxField termsField = new TextBoxField(page, fieldRect)
         {
             PartialName = "Terms"
         };
-
-        // Set the field's font to Arial, size 12, black colour
-        // DefaultAppearance expects a System.Drawing.Color, so fully qualify it
+        // DefaultAppearance constructor accepts font name, size and colour
         termsField.DefaultAppearance = new DefaultAppearance("Arial", 12, System.Drawing.Color.Black);
-
-        // Optionally set a default value (placeholder text)
-        termsField.Value = "Enter terms here...";
 
         // Add the field to the document's form on page 1
         doc.Form.Add(termsField, 1);

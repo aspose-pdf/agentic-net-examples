@@ -1,9 +1,9 @@
 // Add Text Field to PDF Using FormEditor
 //
-// Demonstrates how to bind an existing PDF to a FormEditor, add a new text field at specific
-// coordinates, and save the updated document.
+// Shows how to bind an existing PDF with the FormEditor facade, add a new text field at recorded
+// coordinates, and save the modified document as a new PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,30 +19,31 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Bind the existing PDF to a FormEditor instance
-        using (var formEditor = new FormEditor())
+        // Bind the existing PDF to the FormEditor facade and add a new text field
+        using (FormEditor editor = new FormEditor())
         {
-            formEditor.BindPdf(inputPath);
+            editor.BindPdf(inputPath);
 
-            // Coordinates for the new text field (example values)
-            // llx,lly = lower‑left corner; urx,ury = upper‑right corner
-            // Aspose.Pdf.Facades.FormEditor.AddField expects *float* values, not double.
-            float llx = 100f; // X‑position of left edge
-            float lly = 150f; // Y‑position of bottom edge (below existing fields)
-            float urx = 300f; // X‑position of right edge
-            float ury = 170f; // Y‑position of top edge
+            // -----------------------------------------------------------------
+            // Coordinates for the new text field (replace with your recorded values)
+            // -----------------------------------------------------------------
+            const int    pageNumber = 1;   // page where the field will be added
+            const float  llx        = 100f; // lower‑left X
+            const float  lly        = 150f; // lower‑left Y
+            const float  urx        = 300f; // upper‑right X
+            const float  ury        = 170f; // upper‑right Y
 
-            // Add a new empty text field named "NewField" on page 1
-            formEditor.AddField(FieldType.Text, "NewField", 1, llx, lly, urx, ury);
+            // Add a new empty text field at the specified location using AddField
+            editor.AddField(FieldType.Text, "NewTextField", pageNumber, llx, lly, urx, ury);
 
-            // Save the modified PDF
-            formEditor.Save(outputPath);
+            // Save the modified PDF to a new file
+            editor.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF with new text field saved to '{outputPath}'.");
+        Console.WriteLine($"PDF with new field saved to '{outputPath}'.");
     }
 }

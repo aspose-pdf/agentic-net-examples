@@ -1,15 +1,16 @@
-// Add Text Field with Print Flag to PDF
+// Add Text Field with Appearance Flag to PDF
 //
-// Demonstrates how to open an existing PDF, add a text form field named "Comments", set its Print
-// appearance flag, and save the result using Aspose.Pdf's FormEditor.
+// Shows how to use FormEditor to insert a text box field into an existing PDF, set an annotation
+// appearance flag (e.g., Print), and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades forms), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades forms), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Forms; // needed for TextBoxField
 
 class Program
 {
@@ -24,26 +25,36 @@ class Program
             return;
         }
 
-        // FormEditor implements IDisposable, so wrap it in a using block
+        // ---------------------------------------------------------------------
+        // 1. Use FormEditor to add a new text field named "Comments" and set
+        //    an appearance flag (e.g., Print) on its underlying annotation.
+        // ---------------------------------------------------------------------
         using (FormEditor editor = new FormEditor())
         {
-            // Load the existing PDF
+            // Bind the source PDF.
             editor.BindPdf(inputPath);
 
-            // Define the rectangle (llx, lly, urx, ury) for the new text field
-            int pageNumber = 1; // pages are 1‑based
-            float llx = 100f, lly = 600f, urx = 300f, ury = 650f;
+            // Rectangle coordinates for the field (float values are required).
+            float llx = 100f, lly = 500f, urx = 300f, ury = 520f;
+            int pageNumber = 1;
+            string fieldName = "Comments";
 
-            // Add a text field named "Comments"
-            editor.AddField(FieldType.Text, "Comments", pageNumber, llx, lly, urx, ury);
+            // Add an empty text field.
+            editor.AddField(FieldType.Text, fieldName, pageNumber, llx, lly, urx, ury);
 
-            // Set the Print appearance flag using AnnotationFlags
-            editor.SetFieldAppearance("Comments", AnnotationFlags.Print);
+            // Retrieve the field that was just added. The Form collection is
+            // available via editor.Document.Form.
+            if (editor.Document?.Form != null && editor.Document.Form[fieldName] is TextBoxField txtField)
+            {
+                // TextBoxField itself is a WidgetAnnotation (and therefore an Annotation).
+                // Set the desired appearance flag(s). Here we set the Print flag as an example.
+                txtField.Flags = AnnotationFlags.Print;
+            }
 
-            // Save the modified PDF
+            // Save the PDF with the flag applied.
             editor.Save(outputPath);
         }
 
-        Console.WriteLine($"Text field 'Comments' added and saved to '{outputPath}'.");
+        Console.WriteLine($"Flagged PDF saved to '{outputPath}'.");
     }
 }
