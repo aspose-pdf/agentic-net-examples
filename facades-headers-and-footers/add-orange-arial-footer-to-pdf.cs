@@ -1,16 +1,16 @@
 // Add Orange Arial Footer to PDF
 //
 // Demonstrates loading a PDF with PdfFileStamp, creating an orange Arial footer using
-// FormattedText, applying it to all pages with an 8‑point bottom margin, and saving the stamped
-// document.
+// FormattedText, positioning it 8 points from the bottom, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// Aspose.PDF for .NET 26.12.0 example (Facades headers and footers), compile-tested before
 // publishing.
 
 using System;
-using System.IO;
 using System.Drawing;
+using System.IO;
 using Aspose.Pdf.Facades;
+using Aspose.Pdf.Text;
 
 class Program
 {
@@ -21,31 +21,36 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF and prepare for stamping
-        using (PdfFileStamp stamp = new PdfFileStamp())
-        {
-            stamp.BindPdf(inputPath);
+        // Load the source PDF.
+        var fileStamp = new PdfFileStamp();
+        fileStamp.BindPdf(inputPath);
 
-            // Create an orange Arial footer (font size 12) using FormattedText constructor
-            FormattedText footer = new FormattedText(
-                "Footer text",                 // text
-                Color.Orange,                   // text color (System.Drawing.Color)
-                "Arial",                       // font name
-                EncodingType.Winansi,           // encoding
-                false,                          // embed flag
-                12f);                           // font size
+        // Create the formatted text for the footer.
+        // Constructor: (text, textColor, fontName, encoding, embed, size)
+        var footerText = new FormattedText(
+            "This is an orange Arial footer.",
+            Color.Orange,
+            "Arial",
+            EncodingType.Winansi,
+            false,
+            12);
 
-            // Add the footer to all pages with a bottom margin of 8 points
-            stamp.AddFooter(footer, 8f);
+        // Create a Stamp, bind the formatted text, and position it.
+        var stamp = new Stamp();
+        stamp.BindLogo(footerText);
+        // Origin is measured from the lower‑left corner. Bottom margin = 8 points.
+        stamp.SetOrigin(0, 8);
+        // By default the stamp is applied to all pages; no need to set stamp.Pages.
 
-            // Save the stamped PDF
-            stamp.Save(outputPath);
-        }
+        // Apply the stamp and save.
+        fileStamp.AddStamp(stamp);
+        fileStamp.Save(outputPath);
+        fileStamp.Close();
 
-        Console.WriteLine($"Stamped PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Footer added and saved to '{outputPath}'.");
     }
 }

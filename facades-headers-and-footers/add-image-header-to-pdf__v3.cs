@@ -1,14 +1,13 @@
-// Add Image Header to PDF Using ImageStamp
+// Replace PDF Header with Image Using PdfFileStamp
 //
-// Demonstrates loading a PDF, creating an ImageStamp from a PNG, positioning it as a top header
-// with a 5‑point margin, applying it to all pages, and saving the result.
+// Shows how to bind a PDF, replace its header on every page with an image loaded from a FileStream
+// using PdfFileStamp, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// Aspose.PDF for .NET 26.12.0 example (Facades headers and footers), compile-tested before
 // publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -16,8 +15,8 @@ class Program
     static void Main()
     {
         const string inputPdfPath = "input.pdf";
-        const string headerImgPath = "header.png";
         const string outputPdfPath = "output.pdf";
+        const string headerImagePath = "header.png";
 
         if (!File.Exists(inputPdfPath))
         {
@@ -25,39 +24,35 @@ class Program
             return;
         }
 
-        if (!File.Exists(headerImgPath))
+        if (!File.Exists(headerImagePath))
         {
-            Console.Error.WriteLine($"Header image not found: {headerImgPath}");
+            Console.Error.WriteLine($"Header image not found: {headerImagePath}");
             return;
         }
 
-        // Load the PDF document (binding with PdfFileStamp is not required for image stamps)
-        Document doc;
-        using (FileStream pdfStream = File.OpenRead(inputPdfPath))
+        // PdfFileStamp does not implement IDisposable, but we can still use a try/finally block
+        var pdfStamp = new PdfFileStamp();
+        try
         {
-            doc = new Document(pdfStream);
+            // Bind the source PDF file
+            pdfStamp.BindPdf(inputPdfPath);
+
+            // Replace the header on every page with the image from a FileStream.
+            // PdfFileStamp provides AddHeader overloads that accept a Stream and a top margin.
+            using (FileStream imgStream = File.OpenRead(headerImagePath))
+            {
+                pdfStamp.AddHeader(imgStream, 5f); // 5 points from the top edge
+            }
+
+            // Save the modified PDF
+            pdfStamp.Save(outputPdfPath);
+        }
+        finally
+        {
+            // Release internal resources
+            pdfStamp.Close();
         }
 
-        // Create an ImageStamp from the header image stream
-        ImageStamp headerStamp;
-        using (FileStream imgStream = File.OpenRead(headerImgPath))
-        {
-            headerStamp = new ImageStamp(imgStream);
-        }
-
-        // Configure the stamp to act as a header (top margin = 5 points)
-        headerStamp.HorizontalAlignment = HorizontalAlignment.Center;
-        headerStamp.VerticalAlignment   = VerticalAlignment.Top;
-        headerStamp.YIndent = 5; // top margin in points
-
-        // Apply the stamp to every page of the document
-        foreach (Page page in doc.Pages)
-        {
-            page.AddStamp(headerStamp);
-        }
-
-        // Save the modified PDF
-        doc.Save(outputPdfPath);
         Console.WriteLine($"Header replaced and saved to '{outputPdfPath}'.");
     }
 }

@@ -1,18 +1,18 @@
 {
   "category": "facades-headers-and-footers",
-  "nuget_version": "26.11.0",
-  "last_updated": "2026-11-28T08:40:03Z",
+  "nuget_version": "26.12.0",
+  "last_updated": "2027-01-01T00:55:12Z",
   "examples": {
     "add-red-header-to-pdf": {
-      "title": "Add Red Header to PDF Using PdfFileStamp",
+      "title": "Add Red Arial Header to PDF with PdfFileStamp",
       "filename": "add-red-header-to-pdf.cs",
-      "description": "Shows how to bind a PDF with PdfFileStamp, create a red Arial header via FormattedText, add it with a 20‑point top margin, and save the stamped document.",
+      "description": "Shows how to bind a PDF, create a red Arial header using FormattedText, add it with a 20‑point top margin, and save the modified document with PdfFileStamp.",
       "tags": [
-        "pdf",
         "header",
-        "Aspose.Pdf",
-        "PdfFileStamp",
-        "FormattedText"
+        "pdf",
+        "aspose",
+        "formattedtext",
+        "csharp"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileStamp",
@@ -20,53 +20,796 @@
         "Aspose.Pdf.Facades.PdfFileStamp.AddHeader",
         "Aspose.Pdf.Facades.PdfFileStamp.Save",
         "Aspose.Pdf.Text.FormattedText",
-        "Aspose.Pdf.Text.EncodingType",
-        "Aspose.Pdf.Facades.FontStyle"
+        "Aspose.Pdf.Text.EncodingType"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
+      "generated_at": "2027-01-01T00:55:12Z",
       "status": "verified",
       "task_id": "75329"
     },
     "add-image-header-to-pdf": {
-      "title": "Add Image Header to PDF Using PdfFileStamp",
+      "title": "Add Logo Header to PDF Using PdfFileStamp",
       "filename": "add-image-header-to-pdf.cs",
-      "description": "Shows how to bind a PDF, load a logo image via FileStream, configure its size and top‑margin placement as a header, and save the stamped document using Aspose.Pdf.Facades.",
+      "description": "Shows how to bind a PDF, create an image stamp from a logo file stream, position it as a top‑left header with a 15‑point margin, and save the stamped document.",
+      "tags": [
+        "pdf",
+        "header",
+        "logo",
+        "stamp",
+        "image"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetImageSize",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75330"
+    },
+    "add-blue-times-new-roman-footer": {
+      "title": "Add Blue Times New Roman Footer to PDF using PdfFileStamp",
+      "filename": "add-blue-times-new-roman-footer.cs",
+      "description": "Demonstrates binding a PDF with PdfFileStamp, creating a blue Times New Roman footer via FormattedText with a 30‑point bottom margin, and saving the stamped document.",
+      "tags": [
+        "pdf",
+        "footer",
+        "aspose.pdf",
+        "formattedtext",
+        "c#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddFooter",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.FormattedText",
+        "Aspose.Pdf.EncodingType"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75331"
+    },
+    "add-green-helvetica-header-to-pdf": {
+      "title": "Add Green Helvetica Header to PDF using PdfFileStamp",
+      "filename": "add-green-helvetica-header-to-pdf.cs",
+      "description": "Shows how to bind a PDF with PdfFileStamp, create a green Helvetica header via FormattedText, add it with a 10‑point top margin, and save the modified document.",
+      "tags": [
+        "header",
+        "pdf",
+        "aspose",
+        "formattedtext",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.FormattedText",
+        "Aspose.Pdf.Facades.FontStyle",
+        "Aspose.Pdf.Facades.EncodingType",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddHeader",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75332"
+    },
+    "add-gray-helvetica-footer-to-pdf": {
+      "title": "Add Gray Helvetica Footer to PDF using PdfFileStamp",
+      "filename": "add-gray-helvetica-footer-to-pdf.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, creating a gray Helvetica footer via FormattedText with a 10‑point bottom margin, and saving the result.",
+      "tags": [
+        "footer",
+        "pdf",
+        "Aspose.Pdf",
+        "FormattedText",
+        "PdfFileStamp"
+      ],
+      "apis_used": [
+        "PdfFileStamp",
+        "PdfFileStamp.BindPdf",
+        "FormattedText",
+        "PdfFileStamp.AddFooter",
+        "PdfFileStamp.Save",
+        "PdfFileStamp.Close"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75333"
+    },
+    "add-image-header-to-pdf__v2": {
+      "title": "Add Image Header to PDF Using PdfFileStamp",
+      "filename": "add-image-header-to-pdf__v2.cs",
+      "description": "Shows how to bind an existing PDF, insert an image header from a FileStream with a top margin, and save the stamped document using Aspose.Pdf.Facades.PdfFileStamp.",
       "tags": [
         "pdf",
         "header",
         "image",
+        "Aspose.Pdf",
+        "PdfFileStamp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddHeader",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.PdfFileStamp.Dispose"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75334"
+    },
+    "add-image-footer-to-pdf": {
+      "title": "Add Image Footer to PDF Using PdfFileStamp",
+      "filename": "add-image-footer-to-pdf.cs",
+      "description": "Demonstrates how to bind a PDF with PdfFileStamp, add an image footer from a file stream with a 40‑point bottom margin, and save the modified document.",
+      "tags": [
+        "pdf",
+        "footer",
+        "image",
+        "aspose-pdf",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddFooter",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75335"
+    },
+    "add-page-footer-with-pdffilemend": {
+      "title": "Add Blue Page Footer to PDF Using PdfFileStamp",
+      "filename": "add-page-footer-with-pdffilemend.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, creating a blue \"Page X of Y\" footer using FormattedText, applying it to all pages with a bottom margin, and saving the result.",
+      "tags": [
+        "pdf",
+        "footer",
+        "aspose-pdf",
+        "formatted-text",
+        "blue"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.FormattedText",
+        "Aspose.Pdf.Facades.FontStyle",
+        "Aspose.Pdf.Facades.EncodingType",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddFooter",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75337"
+    },
+    "add-header-image-to-pdf": {
+      "title": "Add Header Image to PDF Using PdfFileStamp",
+      "filename": "add-header-image-to-pdf.cs",
+      "description": "Demonstrates how to bind a PDF, create an image stamp from a FileStream, position it as a header with a top margin, and save the stamped document.",
+      "tags": [
+        "header",
+        "image",
         "stamp",
-        "aspose"
+        "pdf",
+        "facades"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75338"
+    },
+    "add-confidential-footer-to-pdf": {
+      "title": "Add Black Confidential Footer to PDF using PdfFileStamp",
+      "filename": "add-confidential-footer-to-pdf.cs",
+      "description": "Demonstrates binding a PDF with PdfFileStamp, creating a black \"Company Confidential\" footer via FormattedText with a 20‑point bottom margin, and saving the modified file.",
+      "tags": [
+        "footer",
+        "pdf",
+        "Aspose.Pdf",
+        "PdfFileStamp",
+        "FormattedText"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddFooter",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.FormattedText"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75339"
+    },
+    "add-green-times-new-roman-header": {
+      "title": "Add Green Times New Roman Header to PDF",
+      "filename": "add-green-times-new-roman-header.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, creating a green Times New Roman header via FormattedText with a 12‑point top margin, and saving the modified document.",
+      "tags": [
+        "header",
+        "pdf",
+        "formattedtext",
+        "aspose",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Text.FormattedText",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddHeader",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.PdfFileStamp.Close"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75340"
+    },
+    "add-orange-arial-footer-to-pdf": {
+      "title": "Add Orange Arial Footer to PDF",
+      "filename": "add-orange-arial-footer-to-pdf.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, creating an orange Arial footer using FormattedText, positioning it 8 points from the bottom, and saving the updated document.",
+      "tags": [
+        "footer",
+        "pdf",
+        "Aspose.Pdf",
+        "formatted-text",
+        "stamp"
+      ],
+      "apis_used": [
+        "PdfFileStamp",
+        "PdfFileStamp.BindPdf",
+        "FormattedText",
+        "Stamp",
+        "Stamp.BindLogo",
+        "Stamp.SetOrigin",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75341"
+    },
+    "add-image-header-to-pdf__v3": {
+      "title": "Replace PDF Header with Image Using PdfFileStamp",
+      "filename": "add-image-header-to-pdf__v3.cs",
+      "description": "Shows how to bind a PDF, replace its header on every page with an image loaded from a FileStream using PdfFileStamp, and save the modified document.",
+      "tags": [
+        "pdf",
+        "header",
+        "image",
+        "aspose",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddHeader",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.PdfFileStamp.Close"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75342"
+    },
+    "add-magenta-draft-footer-to-pdf": {
+      "title": "Add Magenta Draft Footer to PDF using PdfFileStamp",
+      "filename": "add-magenta-draft-footer-to-pdf.cs",
+      "description": "Demonstrates how to bind a PDF, create a formatted magenta \"Draft\" footer with a 5‑point bottom margin using PdfFileStamp, and save the stamped document.",
+      "tags": [
+        "footer",
+        "stamp",
+        "formattedtext",
+        "pdf",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Text.FormattedText",
+        "Aspose.Pdf.Facades.Stamp.BindLogo",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75343"
+    },
+    "add-header-image-to-pdf__v2": {
+      "title": "Add Header Image to PDF Using PdfFileStamp",
+      "filename": "add-header-image-to-pdf__v2.cs",
+      "description": "Demonstrates how to load a PDF with PdfFileStamp, create a background stamp containing an image, position it at the top of each page, and save the result.",
+      "tags": [
+        "header",
+        "image",
+        "stamp",
+        "pdf",
+        "facades"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75344"
+    },
+    "add-footer-image-to-pdf": {
+      "title": "Add Footer Image to PDF Using PdfFileStamp",
+      "filename": "add-footer-image-to-pdf.cs",
+      "description": "Shows how to load a PDF with PdfFileStamp, create an image stamp positioned at the bottom as a footer, and save the modified document.",
+      "tags": [
+        "pdf",
+        "footer",
+        "image",
+        "stamp",
+        "Aspose.Pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileStamp",
         "Aspose.Pdf.Facades.Stamp",
         "PdfFileStamp.BindPdf",
         "Stamp.BindImage",
-        "Stamp.SetImageSize",
         "Stamp.SetOrigin",
         "PdfFileStamp.AddStamp",
         "PdfFileStamp.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-28T08:40:03Z",
+      "generated_at": "2027-01-01T00:55:12Z",
       "status": "verified",
-      "task_id": "75330"
+      "task_id": "75345"
     },
-    "add-blue-times-new-roman-footer": {
-      "title": "Add Blue Times New Roman Footer to PDF",
-      "filename": "add-blue-times-new-roman-footer.cs",
-      "description": "Demonstrates binding an existing PDF with PdfFileStamp, creating a blue Times New Roman footer using FormattedText, adding it to each page with a 30‑point bottom margin, and saving the result.",
+    "add-header-to-pdf-using-pdffilestamp": {
+      "title": "Add Header to PDF Using PdfFileStamp",
+      "filename": "add-header-to-pdf-using-pdffilestamp.cs",
+      "description": "Demonstrates binding an existing PDF, creating a multi‑line formatted header, adding it with a top margin, and saving the stamped document.",
       "tags": [
-        "footer",
-        "PdfFileStamp",
-        "FormattedText",
-        "Aspose.Pdf",
-        "C#"
+        "pdf",
+        "header",
+        "aspose",
+        "formattedtext",
+        "pdffilestamp"
       ],
       "apis_used": [
         "PdfFileStamp",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.AddHeader",
+        "PdfFileStamp.Save",
+        "FormattedText",
+        "FormattedText.AddNewLineText",
+        "EncodingType"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75346"
+    },
+    "add-footer-to-pdf-using-pdffilestamp": {
+      "title": "Add Footer to PDF Using PdfFileMend and FormattedText",
+      "filename": "add-footer-to-pdf-using-pdffilestamp.cs",
+      "description": "Demonstrates how to bind an existing PDF, create a multi‑line footer with FormattedText, and apply it to every page using PdfFileMend before saving the result.",
+      "tags": [
+        "footer",
+        "pdf",
+        "formattedtext",
+        "Aspose.Pdf",
+        "facades"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileMend.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileMend.AddText",
+        "Aspose.Pdf.Facades.PdfFileMend.Save",
+        "Aspose.Pdf.Text.FormattedText"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75347"
+    },
+    "add-japanese-header-to-pdf": {
+      "title": "Add Japanese Header to PDF using PdfFileStamp",
+      "filename": "add-japanese-header-to-pdf.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, creating a FormattedText header containing Japanese characters, adding it with a top margin, and saving the result.",
+      "tags": [
+        "header",
+        "japanese",
+        "pdf",
+        "aspose",
+        "formattedtext"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddHeader",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Text.FormattedText"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75348"
+    },
+    "add-arabic-footer-to-pdf": {
+      "title": "Add Arabic Footer to PDF using PdfFileStamp",
+      "filename": "add-arabic-footer-to-pdf.cs",
+      "description": "Shows how to load an existing PDF, create a FormattedText footer with Arabic text, add it with a bottom margin of 10 points, and save the modified document.",
+      "tags": [
+        "footer",
+        "arabic",
+        "pdf",
+        "Aspose.Pdf",
+        "PdfFileStamp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Text.FormattedText",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddFooter",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.FontStyle",
+        "Aspose.Pdf.Text.EncodingType"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75349"
+    },
+    "add-svg-header-to-pdf": {
+      "title": "Add Header Image to PDF Using PdfFileStamp",
+      "filename": "add-svg-header-to-pdf.cs",
+      "description": "Demonstrates how to bind a PDF with PdfFileStamp, attach an SVG header image via FileStream, position it with a top margin of 25 units, and save the stamped document.",
+      "tags": [
+        "pdf",
+        "header",
+        "stamp",
+        "svg",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Document"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75350"
+    },
+    "add-footer-image-to-pdf__v2": {
+      "title": "Add Footer Image Stamp to PDF Using PdfFileStamp",
+      "filename": "add-footer-image-to-pdf__v2.cs",
+      "description": "Demonstrates binding a PDF, creating an image stamp from a TIF file via FileStream, positioning it 30 points from the bottom of each page, and saving the stamped PDF.",
+      "tags": [
+        "pdf",
+        "footer",
+        "image-stamp",
+        "aspose-pdf",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75351"
+    },
+    "add-navy-calibri-header-to-pdf": {
+      "title": "Add Navy Header to PDF with PdfFileStamp",
+      "filename": "add-navy-calibri-header-to-pdf.cs",
+      "description": "Shows how to load a PDF, create a navy-colored formatted text header, add it to each page with a top margin, and save the updated document using Aspose.Pdf.Facades.",
+      "tags": [
+        "pdf",
+        "header",
+        "aspose",
+        "formattedtext",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.FormattedText",
+        "Aspose.Pdf.Facades.EncodingType",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.AddHeader",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75352"
+    },
+    "add-maroon-verdana-footer-to-pdf": {
+      "title": "Add Maroon Verdana Footer to PDF with PdfFileStamp",
+      "filename": "add-maroon-verdana-footer-to-pdf.cs",
+      "description": "Demonstrates loading a PDF, creating a FormattedText footer in maroon Verdana, adding it with a bottom margin, and saving the result using the PdfFileStamp facade.",
+      "tags": [
+        "footer",
+        "pdf",
+        "aspose",
+        "formattedtext",
+        "stamp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.FormattedText",
+        "Aspose.Pdf.Facades.EncodingType",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddFooter",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75353"
+    },
+    "add-header-image-to-pdf__v3": {
+      "title": "Add Header Image to PDF Using PdfFileStamp",
+      "filename": "add-header-image-to-pdf__v3.cs",
+      "description": "Demonstrates how to bind an existing PDF, insert a header image from a BMP file via a FileStream with a top margin, and save the stamped document using Aspose.Pdf.Facades.",
+      "tags": [
+        "pdf",
+        "header",
+        "image",
+        "aspose-pdf",
+        "facade"
+      ],
+      "apis_used": [
+        "PdfFileStamp",
+        "PdfFileStamp.BindPdf",
+        "PdfFileStamp.AddHeader",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75354"
+    },
+    "add-orange-symbol-header-pdf": {
+      "title": "Add Orange Symbol Header to PDF using PdfFileStamp",
+      "filename": "add-orange-symbol-header-pdf.cs",
+      "description": "Shows how to load a PDF with PdfFileStamp, create an orange Symbol‑font header using FormattedText, add it with a top margin, and save the modified document.",
+      "tags": [
+        "header",
+        "pdf",
+        "aspose",
+        "formattedtext",
+        "pdffilestamp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddHeader",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.FormattedText"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75356"
+    },
+    "add-teal-footer-to-pdf": {
+      "title": "Add Teal Courier New Footer to PDF",
+      "filename": "add-teal-footer-to-pdf.cs",
+      "description": "Demonstrates loading a PDF with PdfFileStamp, creating a teal Courier New footer via FormattedText, applying it to all pages with a 9‑point bottom margin, and saving the result.",
+      "tags": [
+        "footer",
+        "pdf",
+        "Aspose.Pdf",
+        "FormattedText",
+        "PdfFileStamp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddFooter",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Text.FormattedText"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75357"
+    },
+    "add-header-image-to-pdf__v4": {
+      "title": "Add Header Image to PDF Using PdfFileStamp",
+      "filename": "add-header-image-to-pdf__v4.cs",
+      "description": "Shows how to bind an existing PDF, insert a header image from a file stream with a top margin, and save the stamped document using Aspose.Pdf.Facades.PdfFileStamp.",
+      "tags": [
+        "pdf",
+        "header",
+        "image",
+        "aspose",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddHeader",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save",
+        "Aspose.Pdf.Facades.PdfFileStamp.Close"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75358"
+    },
+    "add-footer-image-to-pdf__v3": {
+      "title": "Add Footer Image to PDF Using PdfFileStamp",
+      "filename": "add-footer-image-to-pdf__v3.cs",
+      "description": "Shows how to bind a PDF, stamp a footer image from a FileStream with a 3‑point bottom margin, and save the result using Aspose.Pdf.Facades.",
+      "tags": [
+        "pdf",
+        "footer",
+        "image",
+        "stamp",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.Stamp",
+        "Aspose.Pdf.Facades.Stamp.BindImage",
+        "Aspose.Pdf.Facades.Stamp.SetOrigin",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75359"
+    },
+    "add-dark-green-georgia-header": {
+      "title": "Add Dark Green Georgia Header to PDF",
+      "filename": "add-dark-green-georgia-header.cs",
+      "description": "Shows how to bind a PDF with PdfFileStamp, create a dark‑green Georgia header using FormattedText, apply a top margin, and save the modified document.",
+      "tags": [
+        "pdf",
+        "header",
+        "formattedtext",
+        "aspose-pdf",
+        "facades"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Text.FormattedText",
+        "Aspose.Pdf.Text.EncodingType",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddHeader",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75360"
+    },
+    "add-dark-red-footer-pdffilestamp": {
+      "title": "Add Dark Red Tahoma Footer to PDF with PdfFileStamp",
+      "filename": "add-dark-red-footer-pdffilestamp.cs",
+      "description": "Demonstrates loading a PDF, creating a dark‑red Tahoma footer using FormattedText, and stamping it on every page with PdfFileStamp.",
+      "tags": [
+        "footer",
+        "stamp",
+        "formattedtext",
+        "pdf",
+        "aspnet"
+      ],
+      "apis_used": [
+        "PdfFileStamp",
+        "PdfFileStamp.BindPdf",
+        "FormattedText",
+        "Stamp",
+        "Stamp.BindLogo",
+        "Stamp.SetOrigin",
+        "PdfFileStamp.AddStamp",
+        "PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75361"
+    },
+    "add-header-image-to-pdf-using-pdffilestamp": {
+      "title": "Add Header Image to PDF Using PdfFileStamp",
+      "filename": "add-header-image-to-pdf-using-pdffilestamp.cs",
+      "description": "Demonstrates how to bind an existing PDF, add a header image from a TIFF file with a top margin of 6 points using PdfFileStamp, and save the stamped document.",
+      "tags": [
+        "pdf",
+        "header",
+        "image",
+        "aspose-pdf",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddHeader",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75362"
+    },
+    "add-header-image-to-pdf-using-pdffilestamp__v2": {
+      "title": "Add Header Image to PDF Using PdfFileStamp",
+      "filename": "add-header-image-to-pdf-using-pdffilestamp__v2.cs",
+      "description": "Demonstrates how to bind a PDF, add a header image from a TIFF file via FileStream with a top margin, and save the result using Aspose.Pdf.Facades.PdfFileStamp.",
+      "tags": [
+        "pdf",
+        "header",
+        "image",
+        "aspose",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileStamp",
+        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileStamp.AddHeader",
+        "Aspose.Pdf.Facades.PdfFileStamp.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T00:55:12Z",
+      "status": "verified",
+      "task_id": "75363"
+    },
+    "add-gray-footer-to-pdf": {
+      "title": "Add Gray Footer to PDF Using PdfFileStamp",
+      "filename": "add-gray-footer-to-pdf.cs",
+      "description": "Demonstrates how to bind a PDF with PdfFileStamp, create a gray \"Internal Use Only\" footer using FormattedText, and save the stamped document.",
+      "tags": [
+        "pdf",
+        "footer",
+        "stamp",
+        "aspose",
+        "formattedtext"
+      ],
+      "apis_used": [
         "PdfFileStamp.BindPdf",
         "PdfFileStamp.AddFooter",
         "PdfFileStamp.Save",
@@ -76,750 +819,9 @@
         "EncodingType"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
+      "generated_at": "2027-01-01T00:55:12Z",
       "status": "verified",
-      "task_id": "75331"
-    },
-    "add-green-helvetica-header-to-pdf": {
-      "title": "Add Green Helvetica Header to PDF using PdfFileStamp",
-      "filename": "add-green-helvetica-header-to-pdf.cs",
-      "description": "Demonstrates loading a PDF with PdfFileStamp, creating a green Helvetica header using FormattedText with a top margin, and saving the modified document.",
-      "tags": [
-        "header",
-        "pdf",
-        "aspose",
-        "facade",
-        "formattedtext"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfFileStamp",
-        "Aspose.Pdf.Facades.FormattedText",
-        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
-        "Aspose.Pdf.Facades.PdfFileStamp.AddHeader",
-        "Aspose.Pdf.Facades.PdfFileStamp.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75332"
-    },
-    "add-gray-helvetica-footer-to-pdf": {
-      "title": "Add Gray Helvetica Footer to PDF Using PdfFileStamp",
-      "filename": "add-gray-helvetica-footer-to-pdf.cs",
-      "description": "Demonstrates loading a PDF with PdfFileStamp, creating a gray Helvetica footer via FormattedText, applying it with a 10‑point bottom margin, and saving the result.",
-      "tags": [
-        "footer",
-        "pdf",
-        "Aspose.Pdf",
-        "FormattedText",
-        "PdfFileStamp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfFileStamp",
-        "Aspose.Pdf.Facades.FormattedText",
-        "Aspose.Pdf.Facades.FontStyle",
-        "Aspose.Pdf.Facades.EncodingType",
-        "Aspose.Pdf.Facades.PdfFileStamp.AddFooter",
-        "Aspose.Pdf.Facades.PdfFileStamp.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75333"
-    },
-    "add-image-header-to-pdf__v2": {
-      "title": "Add Image Header to PDF with ImageStamp",
-      "filename": "add-image-header-to-pdf__v2.cs",
-      "description": "Shows how to load a PDF, create an ImageStamp from a logo file using a FileStream, set a top margin, apply it as a header on each page, and save the stamped document.",
-      "tags": [
-        "pdf",
-        "header",
-        "image",
-        "aspose-pdf",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.ImageStamp",
-        "Aspose.Pdf.Page.AddStamp",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Drawing.HorizontalAlignment",
-        "Aspose.Pdf.Drawing.VerticalAlignment"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75334"
-    },
-    "add-image-footer-to-pdf": {
-      "title": "Add Image Footer to PDF Using PdfFileStamp",
-      "filename": "add-image-footer-to-pdf.cs",
-      "description": "Shows how to bind a PDF, create an image stamp from a FileStream, position it 40 points above the bottom edge as a footer, and save the stamped document.",
-      "tags": [
-        "pdf",
-        "footer",
-        "image-stamp",
-        "aspose-pdf",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfFileStamp",
-        "Aspose.Pdf.Facades.Stamp",
-        "Aspose.Pdf.Facades.Stamp.BindImage",
-        "Aspose.Pdf.Facades.Stamp.SetOrigin",
-        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
-        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
-        "Aspose.Pdf.Facades.PdfFileStamp.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75335"
-    },
-    "add-red-confidential-header-to-pdf": {
-      "title": "Add Red Confidential Header to PDF Using PdfFileStamp",
-      "filename": "add-red-confidential-header-to-pdf.cs",
-      "description": "Demonstrates loading a PDF, creating a red \"Confidential\" header with FormattedText, positioning it with a 5‑point top margin using a Stamp, and saving the result via PdfFileStamp.",
-      "tags": [
-        "header",
-        "confidential",
-        "formattedtext",
-        "pdf-stamp",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Facades.FormattedText",
-        "Aspose.Pdf.Facades.Stamp",
-        "Aspose.Pdf.Facades.PdfFileStamp",
-        "Aspose.Pdf.Facades.Stamp.SetOrigin",
-        "Aspose.Pdf.Facades.Stamp.BindLogo",
-        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
-        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75336"
-    },
-    "add-page-footer-with-pdffilemend": {
-      "title": "Add Page Footer with Formatted Text Using PdfFileMend",
-      "filename": "add-page-footer-with-pdffilemend.cs",
-      "description": "Shows how to load a PDF, create a blue \"Page 1 of 10\" footer with FormattedText, add it to all pages using PdfFileMend, and save the result.",
-      "tags": [
-        "footer",
-        "pdf",
-        "formatted-text",
-        "aspose-pdf",
-        "pdffilemend"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Facades.PdfFileMend.BindPdf",
-        "Aspose.Pdf.Facades.PdfFileMend.AddText",
-        "Aspose.Pdf.Facades.PdfFileMend.Save",
-        "Aspose.Pdf.Facades.FormattedText",
-        "Aspose.Pdf.Facades.FontStyle",
-        "Aspose.Pdf.Facades.EncodingType"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75337"
-    },
-    "add-header-image-to-pdf": {
-      "title": "Add Header Image to PDF Using PdfFileStamp",
-      "filename": "add-header-image-to-pdf.cs",
-      "description": "Demonstrates binding a PDF, inserting a header image from a FileStream with a top margin, and saving the stamped document using Aspose.Pdf.Facades.PdfFileStamp.",
-      "tags": [
-        "pdf",
-        "header",
-        "image",
-        "aspose",
-        "facade"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfFileStamp",
-        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
-        "Aspose.Pdf.Facades.PdfFileStamp.AddHeader",
-        "Aspose.Pdf.Facades.PdfFileStamp.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75338"
-    },
-    "add-confidential-footer-to-pdf": {
-      "title": "Add Confidential Footer to PDF using TextStamp",
-      "filename": "add-confidential-footer-to-pdf.cs",
-      "description": "Shows how to load a PDF, create a black \"Company Confidential\" footer with a 20‑point bottom margin using TextStamp, apply it to every page, and save the modified document.",
-      "tags": [
-        "pdf",
-        "footer",
-        "textstamp",
-        "aspose-pdf",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Text.TextStamp",
-        "Aspose.Pdf.Text.FontRepository.FindFont",
-        "Aspose.Pdf.Page.AddStamp",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Color"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75339"
-    },
-    "add-green-times-new-roman-header": {
-      "title": "Add Green Times New Roman Header to PDF",
-      "filename": "add-green-times-new-roman-header.cs",
-      "description": "Shows how to load a PDF with Aspose.Pdf, create a green Times New Roman header using FormattedText, add it as a header with a 12‑point top margin, and save the modified document.",
-      "tags": [
-        "header",
-        "formattedtext",
-        "pdf",
-        "aspose",
-        "stamp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Facades.PdfFileStamp",
-        "Aspose.Pdf.Facades.FormattedText",
-        "Aspose.Pdf.Facades.PdfFileStamp.AddHeader",
-        "Aspose.Pdf.Facades.PdfFileStamp.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75340"
-    },
-    "add-orange-arial-footer-to-pdf": {
-      "title": "Add Orange Arial Footer to PDF",
-      "filename": "add-orange-arial-footer-to-pdf.cs",
-      "description": "Demonstrates loading a PDF with PdfFileStamp, creating an orange Arial footer using FormattedText, applying it to all pages with an 8‑point bottom margin, and saving the stamped document.",
-      "tags": [
-        "footer",
-        "pdf",
-        "aspose",
-        "formattedtext",
-        "stamp"
-      ],
-      "apis_used": [
-        "PdfFileStamp",
-        "PdfFileStamp.BindPdf",
-        "FormattedText",
-        "EncodingType",
-        "PdfFileStamp.AddFooter",
-        "PdfFileStamp.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75341"
-    },
-    "add-image-header-to-pdf__v3": {
-      "title": "Add Image Header to PDF Using ImageStamp",
-      "filename": "add-image-header-to-pdf__v3.cs",
-      "description": "Demonstrates loading a PDF, creating an ImageStamp from a PNG, positioning it as a top header with a 5‑point margin, applying it to all pages, and saving the result.",
-      "tags": [
-        "pdf",
-        "header",
-        "image",
-        "stamp",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Facades.ImageStamp",
-        "Aspose.Pdf.Page.AddStamp",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.HorizontalAlignment",
-        "Aspose.Pdf.VerticalAlignment"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75342"
-    },
-    "add-magenta-draft-footer-to-pdf": {
-      "title": "Add Magenta Draft Footer to PDF with PdfFileStamp",
-      "filename": "add-magenta-draft-footer-to-pdf.cs",
-      "description": "Demonstrates how to bind an existing PDF, create a magenta \"Draft\" footer using FormattedText, add it with a bottom margin, and save the stamped document.",
-      "tags": [
-        "pdf",
-        "footer",
-        "formattedtext",
-        "aspose-pdf",
-        "stamp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfFileStamp",
-        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
-        "Aspose.Pdf.Facades.PdfFileStamp.AddFooter",
-        "Aspose.Pdf.Facades.PdfFileStamp.Save",
-        "Aspose.Pdf.Facades.FormattedText",
-        "Aspose.Pdf.Facades.EncodingType"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75343"
-    },
-    "add-header-image-to-pdf__v2": {
-      "title": "Add Header Image to PDF Pages",
-      "filename": "add-header-image-to-pdf__v2.cs",
-      "description": "Demonstrates loading a PDF with Aspose.Pdf, creating an ImageStamp for a header image, applying it to every page, and saving the modified document.",
-      "tags": [
-        "pdf",
-        "header",
-        "image",
-        "stamp",
-        "aspose"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Drawing.ImageStamp",
-        "Aspose.Pdf.Page.AddStamp",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Drawing.HorizontalAlignment",
-        "Aspose.Pdf.Drawing.VerticalAlignment"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75344"
-    },
-    "add-footer-image-to-pdf": {
-      "title": "Add Footer Image to PDF Using ImageStamp",
-      "filename": "add-footer-image-to-pdf.cs",
-      "description": "Demonstrates loading a PDF, creating an ImageStamp positioned at the bottom center with zero margin, applying it to every page, and saving the result.",
-      "tags": [
-        "footer",
-        "image-stamp",
-        "pdf",
-        "aspose-pdf",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.ImageStamp",
-        "Aspose.Pdf.Page.AddStamp",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.HorizontalAlignment",
-        "Aspose.Pdf.VerticalAlignment"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75345"
-    },
-    "add-header-to-pdf-using-pdffilestamp": {
-      "title": "Add Header to PDF Using PdfFileStamp",
-      "filename": "add-header-to-pdf-using-pdffilestamp.cs",
-      "description": "Demonstrates how to bind an existing PDF, create formatted header lines with specific margins, add them as headers, and save the stamped PDF using Aspose.Pdf.Facades.",
-      "tags": [
-        "header",
-        "pdf",
-        "aspose",
-        "facades",
-        "formatted-text"
-      ],
-      "apis_used": [
-        "PdfFileStamp",
-        "PdfFileStamp.BindPdf",
-        "PdfFileStamp.AddHeader",
-        "PdfFileStamp.Save",
-        "PdfFileStamp.Close",
-        "FormattedText",
-        "EncodingType"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75346"
-    },
-    "add-footer-to-pdf-using-pdffilestamp": {
-      "title": "Add Footer to PDF Using PdfFileStamp",
-      "filename": "add-footer-to-pdf-using-pdffilestamp.cs",
-      "description": "Shows how to bind an existing PDF, create a multi‑line formatted footer, add it with a bottom margin, and save the updated document using Aspose.Pdf.Facades.",
-      "tags": [
-        "footer",
-        "pdf",
-        "Aspose.Pdf",
-        "PdfFileStamp",
-        "FormattedText"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfFileStamp",
-        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
-        "Aspose.Pdf.Facades.PdfFileStamp.AddFooter",
-        "Aspose.Pdf.Facades.PdfFileStamp.Save",
-        "Aspose.Pdf.Facades.FormattedText",
-        "Aspose.Pdf.Text.EncodingType"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75347"
-    },
-    "add-japanese-header-to-pdf": {
-      "title": "Add Japanese Header to PDF with PdfFileStamp",
-      "filename": "add-japanese-header-to-pdf.cs",
-      "description": "Demonstrates loading a PDF, creating a FormattedText header containing Japanese characters, applying it as a top header using PdfFileStamp, and saving the result.",
-      "tags": [
-        "header",
-        "japanese",
-        "pdf",
-        "aspose-pdf",
-        "formattedtext"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Text.FormattedText",
-        "Aspose.Pdf.Facades.PdfFileStamp",
-        "Aspose.Pdf.Facades.PdfFileStamp.AddHeader",
-        "Aspose.Pdf.Facades.PdfFileStamp.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75348"
-    },
-    "add-arabic-footer-to-pdf": {
-      "title": "Add Arabic Footer to PDF with PdfFileStamp",
-      "filename": "add-arabic-footer-to-pdf.cs",
-      "description": "Demonstrates loading a PDF using PdfFileStamp, creating a FormattedText object with Arabic characters, adding it as a footer with a bottom margin, and saving the result.",
-      "tags": [
-        "footer",
-        "arabic",
-        "pdf",
-        "aspose-pdf",
-        "formattedtext"
-      ],
-      "apis_used": [
-        "PdfFileStamp",
-        "PdfFileStamp.BindPdf",
-        "FormattedText",
-        "PdfFileStamp.AddFooter",
-        "PdfFileStamp.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75349"
-    },
-    "add-svg-header-to-pdf": {
-      "title": "Add SVG Header Image to PDF Using ImageStamp",
-      "filename": "add-svg-header-to-pdf.cs",
-      "description": "Shows how to load a PDF, create an ImageStamp from an SVG file via FileStream, set a top margin of 25 points, apply the stamp as a centered header on every page, and save the modified document.",
-      "tags": [
-        "pdf",
-        "header",
-        "svg",
-        "imagestamp",
-        "aspose"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.ImageStamp",
-        "Aspose.Pdf.Page.AddStamp",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Drawing.HorizontalAlignment",
-        "Aspose.Pdf.Drawing.VerticalAlignment"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75350"
-    },
-    "add-footer-image-to-pdf__v2": {
-      "title": "Add Footer Image to PDF Using PdfFileStamp",
-      "filename": "add-footer-image-to-pdf__v2.cs",
-      "description": "Demonstrates binding a PDF, creating a stamp from an image stream, positioning it 30 points above the bottom edge, and saving the stamped document.",
-      "tags": [
-        "pdf",
-        "footer",
-        "stamp",
-        "image",
-        "Aspose.Pdf"
-      ],
-      "apis_used": [
-        "PdfFileStamp",
-        "PdfFileStamp.BindPdf",
-        "Stamp",
-        "Stamp.BindImage",
-        "Stamp.SetOrigin",
-        "PdfFileStamp.AddStamp",
-        "PdfFileStamp.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75351"
-    },
-    "add-navy-calibri-header-to-pdf": {
-      "title": "Add Navy Calibri Header to PDF",
-      "filename": "add-navy-calibri-header-to-pdf.cs",
-      "description": "Loads an existing PDF, creates a navy Calibri header using FormattedText, adds it with a top margin of 18 points via PdfFileStamp, and saves the modified document.",
-      "tags": [
-        "pdf",
-        "header",
-        "formattedtext",
-        "pdffilestamp",
-        "aspose"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfFileStamp",
-        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
-        "Aspose.Pdf.Facades.PdfFileStamp.AddHeader",
-        "Aspose.Pdf.Facades.PdfFileStamp.Save",
-        "Aspose.Pdf.Text.FormattedText",
-        "Aspose.Pdf.Facades.FontStyle",
-        "Aspose.Pdf.Text.EncodingType"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75352"
-    },
-    "add-maroon-verdana-footer-to-pdf": {
-      "title": "Add Maroon Verdana Footer to PDF using PdfFileStamp",
-      "filename": "add-maroon-verdana-footer-to-pdf.cs",
-      "description": "Demonstrates loading a PDF with PdfFileStamp, creating a maroon Verdana footer via FormattedText, applying it with a 22‑point bottom margin, and saving the result.",
-      "tags": [
-        "footer",
-        "PdfFileStamp",
-        "FormattedText",
-        "Aspose.Pdf",
-        "C#"
-      ],
-      "apis_used": [
-        "PdfFileStamp",
-        "FormattedText",
-        "PdfFileStamp.BindPdf",
-        "PdfFileStamp.AddFooter",
-        "PdfFileStamp.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75353"
-    },
-    "add-header-image-to-pdf__v3": {
-      "title": "Add Header Image to PDF Using PdfFileStamp",
-      "filename": "add-header-image-to-pdf__v3.cs",
-      "description": "Shows how to bind a PDF, create a header stamp from an image stream with a top margin, apply it to all pages, and save the stamped document using Aspose.Pdf.Facades.",
-      "tags": [
-        "pdf",
-        "header",
-        "image",
-        "stamp",
-        "facades"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfFileStamp",
-        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
-        "Aspose.Pdf.Facades.PdfFileStamp.AddStamp",
-        "Aspose.Pdf.Facades.PdfFileStamp.Save",
-        "Aspose.Pdf.Facades.PdfFileStamp.Close",
-        "Aspose.Pdf.Facades.Stamp",
-        "Aspose.Pdf.Facades.Stamp.BindImage",
-        "Aspose.Pdf.Facades.Stamp.SetOrigin"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75354"
-    },
-    "add-orange-symbol-header-pdf": {
-      "title": "Add Orange Symbol Header to PDF with PdfFileStamp",
-      "filename": "add-orange-symbol-header-pdf.cs",
-      "description": "Demonstrates loading a PDF, creating a formatted orange \"Symbol\" header using FormattedText, adding it with a top margin via PdfFileStamp, and saving the result.",
-      "tags": [
-        "header",
-        "pdf",
-        "aspose",
-        "formattedtext",
-        "facade"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Facades.PdfFileStamp",
-        "Aspose.Pdf.Text.FormattedText",
-        "Aspose.Pdf.Facades.PdfFileStamp.AddHeader",
-        "Aspose.Pdf.Facades.PdfFileStamp.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75356"
-    },
-    "add-teal-footer-to-pdf": {
-      "title": "Add Teal Footer to PDF Using PdfFileStamp",
-      "filename": "add-teal-footer-to-pdf.cs",
-      "description": "Demonstrates loading a PDF with PdfFileStamp, creating a teal Courier New footer via FormattedText, adding it to each page with a bottom margin, and saving the modified document.",
-      "tags": [
-        "footer",
-        "pdf",
-        "Aspose.Pdf",
-        "FormattedText",
-        "PdfFileStamp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfFileStamp",
-        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
-        "Aspose.Pdf.Facades.PdfFileStamp.AddFooter",
-        "Aspose.Pdf.Facades.PdfFileStamp.Save",
-        "Aspose.Pdf.Text.FormattedText",
-        "Aspose.Pdf.Text.EncodingType"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75357"
-    },
-    "add-header-image-to-pdf__v4": {
-      "title": "Add Header Image to PDF Using ImageStamp",
-      "filename": "add-header-image-to-pdf__v4.cs",
-      "description": "Loads a PDF, creates an ImageStamp from a FileStream, positions it as a top‑centered header with a 3‑point margin, applies it to every page, and saves the result.",
-      "tags": [
-        "pdf",
-        "header",
-        "image",
-        "stamp",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.ImageStamp",
-        "Aspose.Pdf.Page.AddStamp",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Drawing.HorizontalAlignment",
-        "Aspose.Pdf.Drawing.VerticalAlignment"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75358"
-    },
-    "add-footer-image-to-pdf__v3": {
-      "title": "Add Footer Image to PDF Using ImageStamp",
-      "filename": "add-footer-image-to-pdf__v3.cs",
-      "description": "Demonstrates how to load a PDF, create an ImageStamp from a file stream, position it as a bottom‑center footer with a 3‑point margin, apply it to all pages, and save the result.",
-      "tags": [
-        "pdf",
-        "footer",
-        "image-stamp",
-        "aspose-pdf",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.ImageStamp",
-        "Aspose.Pdf.Page.AddStamp",
-        "Aspose.Pdf.ImageStamp.HorizontalAlignment",
-        "Aspose.Pdf.ImageStamp.VerticalAlignment",
-        "Aspose.Pdf.ImageStamp.BottomMargin",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75359"
-    },
-    "add-dark-green-georgia-header": {
-      "title": "Add Dark Green Georgia Header to PDF using PdfFileStamp",
-      "filename": "add-dark-green-georgia-header.cs",
-      "description": "Demonstrates loading a PDF with PdfFileStamp, creating a FormattedText header in dark‑green Georgia font, adding it with a top margin of 14 points, and saving the modified document.",
-      "tags": [
-        "header",
-        "formattedtext",
-        "pdfstamp",
-        "georgia",
-        "aspnet"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfFileStamp",
-        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
-        "Aspose.Pdf.Facades.PdfFileStamp.AddHeader",
-        "Aspose.Pdf.Facades.PdfFileStamp.Save",
-        "Aspose.Pdf.Text.FormattedText",
-        "Aspose.Pdf.Text.EncodingType"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75360"
-    },
-    "add-dark-red-footer-pdffilestamp": {
-      "title": "Add Dark Red Footer to PDF with PdfFileStamp",
-      "filename": "add-dark-red-footer-pdffilestamp.cs",
-      "description": "Shows how to load a PDF, create a dark‑red FormattedText footer with a 14‑point bottom margin, and stamp it onto every page using PdfFileStamp.",
-      "tags": [
-        "pdf",
-        "footer",
-        "aspose",
-        "pdffilestamp",
-        "formattedtext"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Facades.PdfFileStamp",
-        "Aspose.Pdf.Text.FormattedText",
-        "Aspose.Pdf.Facades.PdfFileStamp.AddFooter",
-        "Aspose.Pdf.Facades.PdfFileStamp.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75361"
-    },
-    "add-header-image-to-pdf-using-pdffilestamp": {
-      "title": "Add Header Image to PDF Using PdfFileStamp",
-      "filename": "add-header-image-to-pdf-using-pdffilestamp.cs",
-      "description": "Shows how to bind an existing PDF, insert a header image from a TIFF file via a FileStream with a top margin, and save the stamped PDF using Aspose.Pdf.Facades.",
-      "tags": [
-        "pdf",
-        "header",
-        "image",
-        "aspose",
-        "facade"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfFileStamp",
-        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
-        "Aspose.Pdf.Facades.PdfFileStamp.AddHeader",
-        "Aspose.Pdf.Facades.PdfFileStamp.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75362"
-    },
-    "add-header-image-to-pdf-using-pdffilestamp__v2": {
-      "title": "Add Header Image to PDF Using PdfFileStamp",
-      "filename": "add-header-image-to-pdf-using-pdffilestamp__v2.cs",
-      "description": "Demonstrates how to bind a PDF, add a header image from a TIFF file via FileStream with a top margin, and save the stamped document using Aspose.Pdf.Facades.PdfFileStamp.",
-      "tags": [
-        "pdf",
-        "header",
-        "image",
-        "aspose",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfFileStamp",
-        "Aspose.Pdf.Facades.PdfFileStamp.BindPdf",
-        "Aspose.Pdf.Facades.PdfFileStamp.AddHeader",
-        "Aspose.Pdf.Facades.PdfFileStamp.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-28T08:40:03Z",
-      "status": "verified",
-      "task_id": "75363"
+      "task_id": "75355"
     }
   }
 }

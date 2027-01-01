@@ -1,9 +1,9 @@
 // Add Header to PDF Using PdfFileStamp
 //
-// Demonstrates how to bind an existing PDF, create formatted header lines with specific margins,
-// add them as headers, and save the stamped PDF using Aspose.Pdf.Facades.
+// Demonstrates binding an existing PDF, creating a multi‑line formatted header, adding it with a
+// top margin, and saving the stamped document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// Aspose.PDF for .NET 26.12.0 example (Facades headers and footers), compile-tested before
 // publishing.
 
 using System;
@@ -21,39 +21,27 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Bind the source PDF to PdfFileStamp
-        var stamp = new PdfFileStamp();
-        stamp.BindPdf(inputPath);
-
-        // Create formatted text for the first header line using the Facades namespace and System.Drawing.Color
-        var ftReport = new FormattedText(
-            "Report",               // text
-            Color.Black,             // text color (System.Drawing.Color)
-            "Helvetica",            // font name
-            EncodingType.Winansi,    // encoding
-            false,                   // embed font flag
-            14f);                    // font size (float)
-
-        // Create formatted text for the second header line
-        var ftConfidential = new FormattedText(
-            "Confidential",
-            Color.Red,
-            "Helvetica",
+        // Create formatted header text. The first line is supplied to the constructor;
+        // additional lines are added with AddNewLineText.
+        var header = new FormattedText(
+            "Report",
+            Color.Black,
+            "Arial",
             EncodingType.Winansi,
             false,
-            14f);
+            12);
+        header.AddNewLineText("Confidential");
 
-        // Add the header lines. The first line uses a top margin of 15 points; the second line uses a larger margin so it appears below the first.
-        stamp.AddHeader(ftReport, 15f);
-        stamp.AddHeader(ftConfidential, 30f);
-
-        // Save the stamped PDF
-        stamp.Save(outputPath);
-        stamp.Close();
+        // Bind the source PDF, add the header with a top margin of 15 points, and save.
+        var stamper = new PdfFileStamp();
+        stamper.BindPdf(inputPath);
+        stamper.AddHeader(header, 15);
+        stamper.Save(outputPath);
+        stamper.Close();
 
         Console.WriteLine($"Stamped PDF saved to '{outputPath}'.");
     }

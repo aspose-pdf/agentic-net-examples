@@ -1,15 +1,14 @@
-// Add Footer Image to PDF Using ImageStamp
+// Add Footer Image to PDF Using PdfFileStamp
 //
-// Demonstrates loading a PDF, creating an ImageStamp positioned at the bottom center with zero
-// margin, applying it to every page, and saving the result.
+// Shows how to load a PDF with PdfFileStamp, create an image stamp positioned at the bottom as a
+// footer, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// Aspose.PDF for .NET 26.12.0 example (Facades headers and footers), compile-tested before
 // publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
-using Aspose.Pdf.Text;
+using Aspose.Pdf.Facades;
 
 class Program
 {
@@ -19,39 +18,40 @@ class Program
         const string outputPdf = "output.pdf";
         const string sealImage = "seal.jpg";
 
+        // Verify required files exist
         if (!File.Exists(inputPdf))
         {
             Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
             return;
         }
-
         if (!File.Exists(sealImage))
         {
             Console.Error.WriteLine($"Seal image not found: {sealImage}");
             return;
         }
 
-        // Load the PDF document
-        Document doc = new Document(inputPdf);
-
-        // Create an ImageStamp (core API) and configure its position
-        ImageStamp stamp = new ImageStamp(sealImage)
+        // PdfFileStamp implements IDisposable, so wrap it in a using block
+        using (PdfFileStamp pdfStamp = new PdfFileStamp())
         {
-            // Center horizontally, align to the bottom of the page
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment   = VerticalAlignment.Bottom,
-            // Zero bottom margin places the image flush with the page edge
-            BottomMargin = 0
-        };
+            // Bind the existing PDF document
+            pdfStamp.BindPdf(inputPdf);
 
-        // Apply the stamp to every page in the document
-        foreach (Page page in doc.Pages)
-        {
-            page.AddStamp(stamp);
+            // Create a Facade Stamp for the footer image
+            var footerStamp = new Aspose.Pdf.Facades.Stamp();
+            footerStamp.BindImage(sealImage);
+            // Position the stamp at the bottom of the page (origin is lower‑left corner)
+            // X = 0 for left edge; Y = 0 for bottom edge. Adjust if you need a different offset.
+            footerStamp.SetOrigin(0f, 0f);
+            // Optional: set explicit size if you want to scale the image
+            // footerStamp.SetImageSize(100f, 50f);
+            footerStamp.IsBackground = false; // draw on top of page content
+
+            // Add the stamp to all pages
+            pdfStamp.AddStamp(footerStamp);
+
+            // Save the modified PDF
+            pdfStamp.Save(outputPdf);
         }
-
-        // Save the stamped PDF
-        doc.Save(outputPdf);
 
         Console.WriteLine($"Footer image added and saved to '{outputPdf}'.");
     }

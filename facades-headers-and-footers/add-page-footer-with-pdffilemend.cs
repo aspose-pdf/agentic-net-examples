@@ -1,15 +1,13 @@
-// Add Page Footer with Formatted Text Using PdfFileMend
+// Add Blue Page Footer to PDF Using PdfFileStamp
 //
-// Shows how to load a PDF, create a blue "Page 1 of 10" footer with FormattedText, add it to all
-// pages using PdfFileMend, and save the result.
+// Demonstrates loading a PDF with PdfFileStamp, creating a blue "Page X of Y" footer using
+// FormattedText, applying it to all pages with a bottom margin, and saving the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// Aspose.PDF for .NET 26.12.0 example (Facades headers and footers), compile-tested before
 // publishing.
 
 using System;
 using System.IO;
-using System.Linq;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -18,9 +16,6 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "output.pdf";
-        const float bottomMargin = 15f; // points
-        const float fontSize = 12f;
-        const string footerText = "Page 1 of 10";
 
         if (!File.Exists(inputPath))
         {
@@ -28,38 +23,28 @@ class Program
             return;
         }
 
-        // Load the document to obtain page count and dimensions.
-        Document doc = new Document(inputPath);
-        int pageCount = doc.Pages.Count;
-        // Assume all pages have the same width; use the first page.
-        double pageWidth = doc.Pages[1].PageInfo.Width;
-
-        // Build the array of page numbers (1‑based) to which the footer will be added.
-        int[] pages = Enumerable.Range(1, pageCount).ToArray();
-
-        // Create the formatted text. Use fully‑qualified System.Drawing.Color and the correct FontStyle enum.
-        FormattedText footer = new FormattedText(
-            footerText,
-            System.Drawing.Color.Blue,
-            Aspose.Pdf.Facades.FontStyle.Helvetica,
-            Aspose.Pdf.Facades.EncodingType.Winansi,
-            false,
-            fontSize);
-
-        // Define the rectangle where the footer will be placed.
-        float lowerLeftX = 0f;
-        float lowerLeftY = bottomMargin; // 15 points from the bottom edge
-        float upperRightX = (float)pageWidth;
-        float upperRightY = bottomMargin + fontSize + 2f; // a little extra height for the text
-
-        // Use PdfFileMend (the class that supports AddText with FormattedText).
-        using (PdfFileMend mend = new PdfFileMend())
+        // Load the PDF and apply a footer stamp
+        using (PdfFileStamp stamp = new PdfFileStamp())
         {
-            mend.BindPdf(inputPath);
-            mend.AddText(footer, pages, lowerLeftX, lowerLeftY, upperRightX, upperRightY);
-            mend.Save(outputPath);
+            // Bind the source PDF file
+            stamp.BindPdf(inputPath);
+
+            // Create formatted text for the footer. Fully qualify ambiguous types.
+            var footer = new FormattedText(
+                "Page {0} of {1}",                // text with placeholders
+                System.Drawing.Color.Blue,        // colour – fully qualified
+                Aspose.Pdf.Facades.FontStyle.Helvetica, // font style – fully qualified
+                EncodingType.Winansi,             // encoding
+                false,                            // embed the font?
+                12);                              // font size
+
+            // Add the footer to every page with a bottom margin of 15 points.
+            stamp.AddFooter(footer, 15f);
+
+            // Save the stamped PDF
+            stamp.Save(outputPath);
         }
 
-        Console.WriteLine($"Footer added and saved to '{outputPath}'.");
+        Console.WriteLine($"Stamped PDF saved to '{outputPath}'.");
     }
 }

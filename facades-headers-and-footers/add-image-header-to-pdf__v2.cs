@@ -1,28 +1,26 @@
-// Add Image Header to PDF with ImageStamp
+// Add Image Header to PDF Using PdfFileStamp
 //
-// Shows how to load a PDF, create an ImageStamp from a logo file using a FileStream, set a top
-// margin, apply it as a header on each page, and save the stamped document.
+// Shows how to bind an existing PDF, insert an image header from a FileStream with a top margin,
+// and save the stamped document using Aspose.Pdf.Facades.PdfFileStamp.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// Aspose.PDF for .NET 26.12.0 example (Facades headers and footers), compile-tested before
 // publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
-using Aspose.Pdf.Drawing;
+using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputPdfPath = "output.pdf";
+        const string inputPdf = "input.pdf";
         const string logoPath = "logo.png";
+        const string outputPdf = "output.pdf";
 
-        // Verify files exist
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
             return;
         }
         if (!File.Exists(logoPath))
@@ -31,32 +29,23 @@ class Program
             return;
         }
 
-        // Load the target PDF document
-        Document pdfDocument = new Document(inputPdfPath);
-
-        // Create an image stamp from the logo using a FileStream
-        using (FileStream imgStream = File.OpenRead(logoPath))
+        // PdfFileStamp implements IDisposable; use using for deterministic disposal.
+        using (PdfFileStamp stamper = new PdfFileStamp())
         {
-            ImageStamp imgStamp = new ImageStamp(imgStream)
-            {
-                Background = false,
-                // Align the image to the top centre of the page
-                HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment = VerticalAlignment.Top,
-                // Top margin of 25 points (distance from the top edge)
-                YIndent = 25
-            };
+            // Bind the source PDF.
+            stamper.BindPdf(inputPdf);
 
-            // Add the image stamp to every page in the document
-            foreach (Page page in pdfDocument.Pages)
+            // Add image header from a FileStream with a top margin of 25 points.
+            using (FileStream imgStream = File.OpenRead(logoPath))
             {
-                page.AddStamp(imgStamp);
+                // Correct method: AddHeader (image overload) – not AddImageHeader.
+                stamper.AddHeader(imgStream, 25f);
             }
+
+            // Save the stamped PDF.
+            stamper.Save(outputPdf);
         }
 
-        // Save the stamped PDF
-        pdfDocument.Save(outputPdfPath);
-
-        Console.WriteLine($"Stamped PDF saved to '{outputPdfPath}'.");
+        Console.WriteLine($"Stamped PDF saved to '{outputPdf}'.");
     }
 }

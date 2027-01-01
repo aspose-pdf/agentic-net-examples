@@ -1,54 +1,52 @@
 // Add Green Times New Roman Header to PDF
 //
-// Shows how to load a PDF with Aspose.Pdf, create a green Times New Roman header using
-// FormattedText, add it as a header with a 12‑point top margin, and save the modified document.
+// Demonstrates loading a PDF with PdfFileStamp, creating a green Times New Roman header via
+// FormattedText with a 12‑point top margin, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// Aspose.PDF for .NET 26.12.0 example (Facades headers and footers), compile-tested before
 // publishing.
 
 using System;
 using System.IO;
-using System.Drawing;                     // for System.Drawing.Color
-using Aspose.Pdf;                         // for Document
-using Aspose.Pdf.Facades;                 // for PdfFileStamp, FormattedText, EncodingType
+using System.Drawing;
+using Aspose.Pdf;
+using Aspose.Pdf.Facades;
+using Aspose.Pdf.Text; // optional, not required for this sample
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "input.pdf";
+        const string inputPath = "input.pdf";
         const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document
-        using (Document pdfDoc = new Document(inputPath))
-        {
-            // Initialise the stamp facade with the loaded document
-            using (PdfFileStamp stamp = new PdfFileStamp(pdfDoc))
-            {
-                // Create formatted text for the header using the string‑font overload.
-                // System.Drawing.Color is fully qualified to avoid the ambiguous reference
-                // with Aspose.Pdf.Color.
-                FormattedText header = new FormattedText(
-                    "Document Header",          // text
-                    System.Drawing.Color.Green,   // text colour (System.Drawing.Color)
-                    "Times New Roman",          // font name (string overload)
-                    EncodingType.Winansi,        // encoding
-                    false,                       // embed the font?
-                    12);                         // font size
+        // Load the source PDF with PdfFileStamp (does not implement IDisposable)
+        var stamp = new PdfFileStamp();
+        stamp.BindPdf(inputPath);
 
-                // Add the header with a top margin of 12 points
-                stamp.AddHeader(header, 12f);
+        // Create FormattedText for the header.
+        // Use System.Drawing.Color (fully qualified) to avoid ambiguity with Aspose.Pdf.Color.
+        // Use the string‑font overload ("Times New Roman") and the float‑margin overload of AddHeader.
+        var header = new FormattedText(
+            "Document Header",
+            System.Drawing.Color.Green,
+            "Times New Roman",
+            EncodingType.Winansi,
+            false,
+            12f);
 
-                // Save the modified PDF
-                stamp.Save(outputPath);
-            }
-        }
+        // Add the header to each page with a top margin of 12 points.
+        stamp.AddHeader(header, 12f);
+
+        // Save the modified PDF.
+        stamp.Save(outputPath);
+        stamp.Close();
 
         Console.WriteLine($"Header added and saved to '{outputPath}'.");
     }

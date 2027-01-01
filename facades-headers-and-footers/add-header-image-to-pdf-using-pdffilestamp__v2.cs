@@ -1,9 +1,9 @@
 // Add Header Image to PDF Using PdfFileStamp
 //
 // Demonstrates how to bind a PDF, add a header image from a TIFF file via FileStream with a top
-// margin, and save the stamped document using Aspose.Pdf.Facades.PdfFileStamp.
+// margin, and save the result using Aspose.Pdf.Facades.PdfFileStamp.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// Aspose.PDF for .NET 26.12.0 example (Facades headers and footers), compile-tested before
 // publishing.
 
 using System;
@@ -14,37 +14,37 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath   = "input.pdf";
-        const string headerImagePath = "header2.tiff";
-        const string outputPdfPath  = "output.pdf";
+        const string inputPdf = "input.pdf";
+        const string headerImage = "header2.tiff";
+        const string outputPdf = "output.pdf";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
             return;
         }
 
-        if (!File.Exists(headerImagePath))
+        if (!File.Exists(headerImage))
         {
-            Console.Error.WriteLine($"Header image not found: {headerImagePath}");
+            Console.Error.WriteLine($"Header image not found: {headerImage}");
             return;
         }
 
-        // PdfFileStamp does not implement IDisposable, so it is not wrapped in a using block.
-        PdfFileStamp pdfStamp = new PdfFileStamp();
+        // Create PdfFileStamp instance (does not implement IDisposable)
+        PdfFileStamp stamp = new PdfFileStamp();
 
-        // Bind the source PDF document.
-        pdfStamp.BindPdf(inputPdfPath);
+        // Bind the source PDF document
+        stamp.BindPdf(inputPdf);
 
-        // Add the header image using a FileStream with a top margin of 6 units.
-        using (FileStream headerStream = File.OpenRead(headerImagePath))
+        // Add header image from a FileStream with a top margin of 6 units
+        using (FileStream imgStream = File.OpenRead(headerImage))
         {
-            pdfStamp.AddHeader(headerStream, 6);
+            stamp.AddHeader(imgStream, 6);
         }
 
-        // Save the stamped PDF to the output file.
-        pdfStamp.Save(outputPdfPath);
+        // Save the stamped PDF to the output path
+        stamp.Save(outputPdf);
 
-        Console.WriteLine($"Stamped PDF saved to '{outputPdfPath}'.");
+        Console.WriteLine($"Stamped PDF saved to '{outputPdf}'.");
     }
 }

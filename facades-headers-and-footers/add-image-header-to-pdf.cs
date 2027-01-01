@@ -1,9 +1,9 @@
-// Add Image Header to PDF Using PdfFileStamp
+// Add Logo Header to PDF Using PdfFileStamp
 //
-// Shows how to bind a PDF, load a logo image via FileStream, configure its size and top‑margin
-// placement as a header, and save the stamped document using Aspose.Pdf.Facades.
+// Shows how to bind a PDF, create an image stamp from a logo file stream, position it as a top‑left
+// header with a 15‑point margin, and save the stamped document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// Aspose.PDF for .NET 26.12.0 example (Facades headers and footers), compile-tested before
 // publishing.
 
 using System;
@@ -14,62 +14,55 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputPdfPath = "output.pdf";
-        const string logoImagePath = "logo.png";
+        const string inputPdf = "input.pdf";
+        const string outputPdf = "output.pdf";
+        const string logoPath = "logo.png";
 
-        // Verify required files exist
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
-            return;
-        }
-        if (!File.Exists(logoImagePath))
-        {
-            Console.Error.WriteLine($"Logo image not found: {logoImagePath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
             return;
         }
 
-        // PdfFileStamp implements IDisposable, so use a using block
-        using (PdfFileStamp fileStamp = new PdfFileStamp())
+        if (!File.Exists(logoPath))
         {
-            // Bind the source PDF document
-            fileStamp.BindPdf(inputPdfPath);
+            Console.Error.WriteLine($"Logo image not found: {logoPath}");
+            return;
+        }
 
-            // Create a Stamp object that will hold the image header
-            var stamp = new Stamp();
+        // Bind the source PDF
+        using (PdfFileStamp pdfStamp = new PdfFileStamp())
+        {
+            pdfStamp.BindPdf(inputPdf);
 
-            // Load the logo image via FileStream and bind it to the stamp
-            using (FileStream logoStream = File.OpenRead(logoImagePath))
+            // Create a stamp that contains the logo image
+            var logoStamp = new Aspose.Pdf.Facades.Stamp();
+
+            // Bind the image – you can pass a stream or a file path
+            using (FileStream imgStream = File.OpenRead(logoPath))
             {
-                stamp.BindImage(logoStream);
-
-                // Desired image size (points). Adjust as needed.
-                stamp.SetImageSize(100, 50);
-
-                // Position the stamp.
-                // The older Aspose.Pdf.Facades versions do not expose HorizontalAlignment,
-                // VerticalAlignment or TopMargin properties. To place the image at the top
-                // with a 15‑point margin you would normally calculate the Y‑coordinate based
-                // on the page height:
-                //   Y = pageHeight - topMargin - imageHeight
-                // For simplicity and to keep the code version‑agnostic we set the origin
-                // to (0,0) which places the stamp at the bottom‑left corner. If precise
-                // top‑margin placement is required, compute the origin per page using the
-                // page dimensions (fileStamp.GetPageSize, etc.) and call stamp.SetOrigin(x, y).
-                stamp.SetOrigin(0, 0);
-
-                // Apply the stamp to all pages (default). Set IsBackground = false to place it in front.
-                stamp.IsBackground = false;
-
-                // Add the configured stamp to the PdfFileStamp instance
-                fileStamp.AddStamp(stamp);
+                logoStamp.BindImage(imgStream);
             }
 
-            // Save the modified PDF with the header logo
-            fileStamp.Save(outputPdfPath);
+            // Optional: set a fixed size for the logo (width, height) in points
+            const float logoWidth = 100f;   // adjust as needed
+            const float logoHeight = 50f;   // adjust as needed
+            logoStamp.SetImageSize(logoWidth, logoHeight);
+
+            // Position the logo at the top‑left corner with a 15‑point top margin.
+            // SetOrigin uses the lower‑left corner of the stamp, therefore we
+            // subtract the logo height and the top margin from the page height.
+            float originX = 0f;
+            float originY = pdfStamp.PageHeight - logoHeight - 15f;
+            logoStamp.SetOrigin(originX, originY);
+
+            // Apply the stamp to every page (default behaviour)
+            pdfStamp.AddStamp(logoStamp);
+
+            // Save the result
+            pdfStamp.Save(outputPdf);
         }
 
-        Console.WriteLine($"Stamped PDF saved to '{outputPdfPath}'.");
+        Console.WriteLine($"Stamped PDF saved to '{outputPdf}'.");
     }
 }

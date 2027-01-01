@@ -1,16 +1,14 @@
-// Add Navy Calibri Header to PDF
+// Add Navy Header to PDF with PdfFileStamp
 //
-// Loads an existing PDF, creates a navy Calibri header using FormattedText, adds it with a top
-// margin of 18 points via PdfFileStamp, and saves the modified document.
+// Shows how to load a PDF, create a navy-colored formatted text header, add it to each page with a
+// top margin, and save the updated document using Aspose.Pdf.Facades.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// Aspose.PDF for .NET 26.12.0 example (Facades headers and footers), compile-tested before
 // publishing.
 
 using System;
 using System.IO;
-using System.Drawing;
-using Aspose.Pdf.Facades;
-using Aspose.Pdf.Text;
+using Aspose.Pdf.Facades; // FormattedText, EncodingType, PdfFileStamp
 
 class Program
 {
@@ -25,23 +23,27 @@ class Program
             return;
         }
 
-        // Create a FormattedText object for the header.
-        // NOTE: Use fully‑qualified System.Drawing.Color to avoid ambiguity with Aspose.Pdf.Color.
-        //       Use Aspose.Pdf.Facades.FontStyle enum (not a string) for the font style argument.
-        FormattedText header = new FormattedText(
-            "Navy Calibri Header",                 // text
-            System.Drawing.Color.Navy,              // text color (System.Drawing.Color)
-            Aspose.Pdf.Facades.FontStyle.Helvetica, // font style enum (Aspose.Pdf.Facades.FontStyle)
-            EncodingType.Winansi,                   // encoding
-            false,                                   // embed font flag
-            12);                                     // font size
-
-        // Use PdfFileStamp to add the header and save the PDF.
-        using (PdfFileStamp stamp = new PdfFileStamp())
+        // Load the PDF and prepare a stamp operation
+        using (var stamp = new PdfFileStamp())
         {
-            stamp.BindPdf(inputPath);   // Load the PDF
-            stamp.AddHeader(header, 18); // Add header with top margin of 18 points
-            stamp.Save(outputPath);      // Save the modified PDF
+            // Bind the source PDF file
+            stamp.BindPdf(inputPath);
+
+            // Create formatted text for the header.
+            // Use the string‑font overload to avoid the ambiguous FontStyle enum.
+            var header = new FormattedText(
+                "Document Header",                 // header content
+                System.Drawing.Color.Navy,          // colour (fully qualified)
+                "Helvetica",                       // font name (string overload)
+                EncodingType.Winansi,               // encoding
+                false,                              // embed flag
+                12f);                               // font size
+
+            // Add the header to each page with a top margin of 18 points.
+            stamp.AddHeader(header, 18f);
+
+            // Save the modified PDF
+            stamp.Save(outputPath);
         }
 
         Console.WriteLine($"Header added and saved to '{outputPath}'.");

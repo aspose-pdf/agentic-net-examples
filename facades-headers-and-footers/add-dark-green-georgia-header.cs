@@ -1,17 +1,17 @@
-// Add Dark Green Georgia Header to PDF using PdfFileStamp
+// Add Dark Green Georgia Header to PDF
 //
-// Demonstrates loading a PDF with PdfFileStamp, creating a FormattedText header in dark‑green
-// Georgia font, adding it with a top margin of 14 points, and saving the modified document.
+// Shows how to bind a PDF with PdfFileStamp, create a dark‑green Georgia header using
+// FormattedText, apply a top margin, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// Aspose.PDF for .NET 26.12.0 example (Facades headers and footers), compile-tested before
 // publishing.
 
 using System;
 using System.IO;
-using System.Text;
+using System.Drawing; // for System.Drawing.Color
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Text; // FormattedText, EncodingType
+using Aspose.Pdf.Text;
 
 class Program
 {
@@ -26,24 +26,25 @@ class Program
             return;
         }
 
-        // Load the PDF with PdfFileStamp facade
-        using (PdfFileStamp stamp = new PdfFileStamp())
+        // PdfFileStamp works with a bound PDF, not directly with a file path.
+        using (var stamp = new PdfFileStamp())
         {
             stamp.BindPdf(inputPath);
 
-            // Build formatted text for the header (dark‑green Georgia, size 12)
-            FormattedText header = new FormattedText(
-                "Document Header",                 // text
-                System.Drawing.Color.DarkGreen,    // foreground color (System.Drawing.Color)
-                "Georgia",                        // font family name
-                EncodingType.Winansi,              // encoding
-                false,                             // embed the font? false = use system font
-                12);                               // font size
+            // FormattedText constructor – use the overload that accepts a font name string.
+            // Fully qualify System.Drawing.Color to avoid ambiguity with Aspose.Pdf.Color.
+            var header = new FormattedText(
+                "Document Header",
+                System.Drawing.Color.DarkGreen,
+                "Georgia",
+                EncodingType.Winansi,
+                false,
+                12f);
 
-            // Add the header with a top margin of 14 points
-            stamp.AddHeader(header, 14);
+            // Add the header with a top margin of 14 points.
+            stamp.AddHeader(header, 14f);
 
-            // Save the stamped PDF
+            // Save the modified PDF.
             stamp.Save(outputPath);
         }
 

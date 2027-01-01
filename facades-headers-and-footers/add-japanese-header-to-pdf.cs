@@ -1,14 +1,14 @@
-// Add Japanese Header to PDF with PdfFileStamp
+// Add Japanese Header to PDF using PdfFileStamp
 //
-// Demonstrates loading a PDF, creating a FormattedText header containing Japanese characters,
-// applying it as a top header using PdfFileStamp, and saving the result.
+// Demonstrates loading a PDF with PdfFileStamp, creating a FormattedText header containing Japanese
+// characters, adding it with a top margin, and saving the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// Aspose.PDF for .NET 26.12.0 example (Facades headers and footers), compile-tested before
 // publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using System.Drawing;
 using Aspose.Pdf.Facades;
 using Aspose.Pdf.Text;
 
@@ -25,23 +25,23 @@ class Program
             return;
         }
 
-        // Load the PDF document (PdfFileStamp works with a Document instance)
-        Document doc = new Document(inputPath);
-
-        // Prepare formatted text for the header (Japanese characters "機密")
-        // Fully qualify ambiguous types and use the correct FontStyle enum value.
+        // Create formatted header text with Japanese characters.
+        // FormattedText is immutable; all styling must be supplied via its constructor.
         var header = new FormattedText(
-            "機密",
-            System.Drawing.Color.Black,
-            Aspose.Pdf.Facades.FontStyle.Helvetica,
-            Aspose.Pdf.Facades.EncodingType.Winansi,
-            false,
-            12f);
+            "機密",                     // text
+            Color.Black,                // text colour (System.Drawing.Color)
+            "MS Gothic",               // font name that supports Japanese glyphs
+            EncodingType.Winansi,       // encoding
+            false,                      // embed the font (false = use system font)
+            12f);                       // font size
 
-        // Apply the header stamp with a top margin of 10 points
-        PdfFileStamp stamp = new PdfFileStamp(doc);
-        stamp.AddHeader(header, 10f);
-        stamp.Save(outputPath);
+        // Bind the PDF, add the header with a top margin of 10 points, and save.
+        using (var stamp = new PdfFileStamp())
+        {
+            stamp.BindPdf(inputPath);
+            stamp.AddHeader(header, 10f); // top margin = 10 points
+            stamp.Save(outputPath);
+        }
 
         Console.WriteLine($"Header added and saved to '{outputPath}'.");
     }

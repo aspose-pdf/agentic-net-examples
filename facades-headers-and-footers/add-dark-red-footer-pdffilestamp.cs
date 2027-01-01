@@ -1,14 +1,14 @@
-// Add Dark Red Footer to PDF with PdfFileStamp
+// Add Dark Red Tahoma Footer to PDF with PdfFileStamp
 //
-// Shows how to load a PDF, create a dark‑red FormattedText footer with a 14‑point bottom margin,
-// and stamp it onto every page using PdfFileStamp.
+// Demonstrates loading a PDF, creating a dark‑red Tahoma footer using FormattedText, and stamping
+// it on every page with PdfFileStamp.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// Aspose.PDF for .NET 26.12.0 example (Facades headers and footers), compile-tested before
 // publishing.
 
 using System;
+using System.Drawing;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 using Aspose.Pdf.Text;
 
@@ -25,30 +25,36 @@ class Program
             return;
         }
 
-        // Load the PDF document – PdfFileStamp works with a Document instance.
-        Document doc = new Document(inputPath);
-
-        // PdfFileStamp implements IDisposable – wrap it in a using block.
-        using (PdfFileStamp stamp = new PdfFileStamp(doc))
+        // Load the PDF and apply a footer using PdfFileStamp
+        using (PdfFileStamp fileStamp = new PdfFileStamp())
         {
-            // Use System.Drawing.Color (fully qualified) to avoid ambiguity with Aspose.Pdf.Color.
-            // The FormattedText constructor that matches the provided arguments expects a FontStyle enum.
-            // Tahoma is not a built‑in FontStyle; we fall back to a standard style (e.g., Helvetica).
+            // Bind the source PDF
+            fileStamp.BindPdf(inputPath);
+
+            // Create formatted text for the footer (constructor sets text, colour, font name, encoding, embed flag, size)
             FormattedText footer = new FormattedText(
-                "Confidential Footer",
-                System.Drawing.Color.DarkRed,   // text color
-                FontStyle.Helvetica,            // font style (fallback for Tahoma)
-                EncodingType.Winansi,
-                false,                           // embed the font?
-                12);                             // font size
+                "Confidential",                // text
+                Color.DarkRed,                  // text colour (System.Drawing.Color)
+                "Tahoma",                      // font name (string, not Font object)
+                EncodingType.Winansi,           // encoding
+                false,                          // embed font?
+                12);                            // font size (points)
 
-            // Add the footer to every page with a bottom margin of 14 points.
-            stamp.AddFooter(footer, 14f);
+            // Create a Stamp, bind the FormattedText as a logo, and position it at the bottom margin (14 points from the page bottom)
+            Stamp stamp = new Stamp();
+            stamp.BindLogo(footer);
+            // Origin is the lower‑left corner of the text. Placing it at (0,14) gives a 14‑point bottom margin.
+            stamp.SetOrigin(0, 14);
+            // Ensure the stamp is drawn on top of the page content (default is foreground).
+            stamp.IsBackground = false;
 
-            // Save the stamped PDF.
-            stamp.Save(outputPath);
+            // Add the stamp (footer) to all pages
+            fileStamp.AddStamp(stamp);
+
+            // Save the modified PDF
+            fileStamp.Save(outputPath);
         }
 
-        Console.WriteLine($"Stamped PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Footer added and saved to '{outputPath}'.");
     }
 }

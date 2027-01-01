@@ -1,16 +1,16 @@
-// Add Red Header to PDF Using PdfFileStamp
+// Add Red Arial Header to PDF with PdfFileStamp
 //
-// Shows how to bind a PDF with PdfFileStamp, create a red Arial header via FormattedText, add it
-// with a 20‑point top margin, and save the stamped document.
+// Shows how to bind a PDF, create a red Arial header using FormattedText, add it with a 20‑point
+// top margin, and save the modified document with PdfFileStamp.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// Aspose.PDF for .NET 26.12.0 example (Facades headers and footers), compile-tested before
 // publishing.
 
 using System;
+using System.Drawing;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Text; // EncodingType
+using Aspose.Pdf.Text;
 
 class Program
 {
@@ -25,30 +25,31 @@ class Program
             return;
         }
 
-        // PdfFileStamp implements IDisposable – wrap in using for deterministic disposal
-        using (PdfFileStamp stamper = new PdfFileStamp())
+        // PdfFileStamp implements IDisposable – use a using block for deterministic cleanup
+        using (var stamp = new PdfFileStamp())
         {
-            // Bind the source PDF document
-            stamper.BindPdf(inputPath);
+            // Bind the source PDF
+            stamp.BindPdf(inputPath);
 
-            // Create formatted text for the header.
-            // Constructor: (string text, System.Drawing.Color textColor, FontStyle fontStyle,
-            //               EncodingType encoding, bool embedFont, float fontSize, float lineSpacing = 0)
-            FormattedText header = new FormattedText(
+            // Build the header text. Constructor order is:
+            // (string text, System.Drawing.Color colour, string fontNameOrStyle,
+            //  EncodingType encoding, bool embed, float fontSize)
+            var header = new FormattedText(
                 "Document Header",
-                System.Drawing.Color.Red,                     // fully‑qualified System.Drawing.Color
-                Aspose.Pdf.Facades.FontStyle.Helvetica,       // FontStyle enum, not a string
+                Color.Red,
+                "Arial",
                 EncodingType.Winansi,
                 false,
-                14);
+                12f);
 
-            // Add the header with a top margin of 20 points
-            stamper.AddHeader(header, 20);
+            // Add the header with a top margin of 20 points. PdfFileStamp does NOT have SetHeaderMargin;
+            // the margin is supplied to AddHeader.
+            stamp.AddHeader(header, 20f);
 
-            // Save the stamped PDF
-            stamper.Save(outputPath);
+            // Save the modified PDF
+            stamp.Save(outputPath);
         }
 
-        Console.WriteLine($"Stamped PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Header added and saved to '{outputPath}'.");
     }
 }

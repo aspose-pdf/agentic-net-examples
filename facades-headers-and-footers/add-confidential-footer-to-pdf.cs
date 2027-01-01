@@ -1,15 +1,15 @@
-// Add Confidential Footer to PDF using TextStamp
+// Add Black Confidential Footer to PDF using PdfFileStamp
 //
-// Shows how to load a PDF, create a black "Company Confidential" footer with a 20‑point bottom
-// margin using TextStamp, apply it to every page, and save the modified document.
+// Demonstrates binding a PDF with PdfFileStamp, creating a black "Company Confidential" footer via
+// FormattedText with a 20‑point bottom margin, and saving the modified file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// Aspose.PDF for .NET 26.12.0 example (Facades headers and footers), compile-tested before
 // publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Text;
+using Aspose.Pdf.Facades; // FormattedText, FontStyle, EncodingType
 
 class Program
 {
@@ -20,30 +20,29 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document
-        var document = new Document(inputPath);
+        // PdfFileStamp does not implement IDisposable – do NOT wrap in using
+        var stamp = new PdfFileStamp();
+        stamp.BindPdf(inputPath);
 
-        // Create a TextStamp for the footer
-        var footerStamp = new TextStamp("Company Confidential");
-        footerStamp.TextState.Font = FontRepository.FindFont("Helvetica");
-        footerStamp.TextState.FontSize = 12f;
-        footerStamp.TextState.ForegroundColor = Aspose.Pdf.Color.Black;
-        footerStamp.HorizontalAlignment = HorizontalAlignment.Center;
-        footerStamp.VerticalAlignment = VerticalAlignment.Bottom;
-        footerStamp.YIndent = 20f; // 20 points from the bottom edge
+        // Build the footer using the FormattedText constructor (no mutable properties)
+        var footer = new FormattedText(
+            "Company Confidential",                // text
+            System.Drawing.Color.Black,              // text colour (System.Drawing.Color to avoid ambiguity)
+            FontStyle.Helvetica,                     // built‑in font style (or a font name string)
+            EncodingType.Winansi,                    // encoding
+            false,                                    // embed flag
+            12);                                      // font size (points)
 
-        // Add the stamp to every page
-        foreach (Page page in document.Pages)
-        {
-            page.AddStamp(footerStamp);
-        }
+        // Add the footer with a bottom margin of 20 points
+        stamp.AddFooter(footer, 20f);
 
-        // Save the modified PDF
-        document.Save(outputPath);
+        // Save the modified PDF and release resources
+        stamp.Save(outputPath);
+        stamp.Close();
 
         Console.WriteLine($"Footer added and saved to '{outputPath}'.");
     }
