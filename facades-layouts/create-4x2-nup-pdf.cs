@@ -1,9 +1,9 @@
-// Create 4×2 N-up PDF with PdfFileEditor
+// Create 4×2 N‑up PDF with PdfFileEditor
 //
-// Loads a source PDF, generates a 4‑row by 2‑column N‑up layout using
-// Aspose.Pdf.Facades.PdfFileEditor, and saves the combined document.
+// Shows how to load a PDF, apply a 4‑by‑2 N‑up layout using Aspose.Pdf.Facades.PdfFileEditor, and
+// save the resulting document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades layouts), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,18 +22,24 @@ class Program
             return;
         }
 
-        // PdfFileEditor does not implement IDisposable, so we instantiate it directly.
-        PdfFileEditor editor = new PdfFileEditor();
+        try
+        {
+            // PdfFileEditor does not implement IDisposable; instantiate directly.
+            var editor = new PdfFileEditor();
 
-        // Create a 4×2 N‑up layout (4 rows, 2 columns) from the source PDF.
-        // The correct method is MakeNUp, which expects an array of source files and a landscape flag.
-        string[] sourceFiles = new[] { inputPath };
-        bool isLandscape = false; // set to true if you need landscape orientation
-        bool success = editor.MakeNUp(sourceFiles, outputPath, isLandscape);
+            // Create a 4×2 N‑up layout (4 rows, 2 columns).
+            // Use MakeNUp which expects an array of source PDFs and a landscape flag.
+            // For a single source PDF we pass a one‑element array.
+            bool success = editor.MakeNUp(new[] { inputPath }, outputPath, false);
 
-        if (success)
-            Console.WriteLine($"N‑up PDF saved to '{outputPath}'.");
-        else
-            Console.Error.WriteLine("Failed to create N‑up PDF.");
+            if (success)
+                Console.WriteLine($"N‑up PDF saved to '{outputPath}'.");
+            else
+                Console.Error.WriteLine("Failed to create N‑up PDF.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

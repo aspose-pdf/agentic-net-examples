@@ -1,9 +1,9 @@
-// Create A5 Booklet PDF Using PdfFileEditor
+// Create A5 Booklet PDF Using Streams
 //
-// Shows how to open a PDF via FileStream and use Aspose.Pdf.Facades.PdfFileEditor.MakeBooklet to
-// generate an A5 booklet saved as a new PDF file.
+// Shows how to use Aspose.Pdf.Facades.PdfFileEditor with FileStream objects and custom left/right
+// page arrays to generate an A5 booklet PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades layouts), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,7 +13,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "booklet_stream_custom.pdf";
 
         if (!File.Exists(inputPath))
@@ -22,20 +22,22 @@ class Program
             return;
         }
 
-        // Open streams to satisfy the "use FileStream" requirement.
-        // PdfFileEditor works with file paths, so the streams are only kept alive for disposal.
+        // Custom page order for the booklet (example values)
+        int[] leftPages  = new int[] { 2, 3, 6, 7 };
+        int[] rightPages = new int[] { 1, 4, 5, 8 };
+
+        // Use streams with PdfFileEditor. The correct method is MakeBooklet – the older CreateBooklet
+        // overload does not exist in recent Aspose.PDF versions.  An overload that accepts streams and
+        // custom left/right page arrays is available, so we use it.
         using (FileStream inputStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
         using (FileStream outputStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
         {
-            // PdfFileEditor does not implement IDisposable and has no BindPdf/CreateBooklet methods.
-            // Use the overload of MakeBooklet that accepts input and output file paths.
             PdfFileEditor editor = new PdfFileEditor();
-            bool success = editor.MakeBooklet(inputPath, outputPath);
-            if (!success)
-            {
-                Console.Error.WriteLine("Failed to create booklet.");
-                return;
-            }
+            // The overload signature is: MakeBooklet(Stream input, Stream output, int[] leftPages, int[] rightPages)
+            // It creates a booklet using the supplied page order.  No PageSize argument is required –
+            // the source pages keep their original size (A5 in this example).  If the source PDF is not A5,
+            // you can resize it beforehand with a Document, but that is outside the scope of this task.
+            editor.MakeBooklet(inputStream, outputStream, leftPages, rightPages);
         }
 
         Console.WriteLine($"Booklet created successfully: {outputPath}");

@@ -1,9 +1,9 @@
-// Create Booklet PDF Using PdfFileEditor
+// Create Booklet PDF with Custom Page Order
 //
-// Demonstrates how to load a PDF, specify left‑ and right‑hand page arrays, and generate a booklet
-// PDF using Aspose.Pdf's PdfFileEditor.MakeBooklet method.
+// Shows how to use Aspose.Pdf.Facades.PdfFileEditor to generate a booklet PDF by providing
+// left‑page and right‑page arrays and saving the output.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades layouts), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,30 +16,26 @@ class Program
         const string inputPath  = "source.pdf";
         const string outputPath = "booklet_lr.pdf";
 
-        // Verify the source file exists
+        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"Error: File not found – {inputPath}");
             return;
         }
 
-        // Define the page numbers for the left and right sides of the booklet.
-        // Aspose.Pdf uses 1‑based page indexing, so page 1 is the first page.
-        int[] leftPages  = new int[] { 1, 3, 5, 7 }; // example left‑hand pages
-        int[] rightPages = new int[] { 2, 4, 6, 8 }; // example right‑hand pages
+        // Define the page order for left and right pages in the booklet.
+        // Example: for a 4‑page booklet, left pages are 4,2 and right pages are 1,3.
+        // Adjust the arrays to match the desired pagination.
+        int[] leftPagesArray  = { 4, 2 };
+        int[] rightPagesArray = { 1, 3 };
 
-        // PdfFileEditor does NOT implement IDisposable – do NOT wrap it in a using block.
+        // PdfFileEditor does NOT implement IDisposable; do NOT wrap it in a using block.
         PdfFileEditor editor = new PdfFileEditor();
 
-        try
-        {
-            // Create the booklet using the specified page arrays.
-            editor.MakeBooklet(inputPath, outputPath, leftPages, rightPages);
-            Console.WriteLine($"Booklet created successfully: {outputPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error creating booklet: {ex.Message}");
-        }
+        // The MakeBooklet overload expects the output file path as the second argument,
+        // followed by the left‑page and right‑page collections.
+        editor.MakeBooklet(inputPath, outputPath, leftPagesArray, rightPagesArray);
+
+        Console.WriteLine($"Booklet created successfully: {outputPath}");
     }
 }

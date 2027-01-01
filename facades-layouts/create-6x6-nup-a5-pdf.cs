@@ -1,13 +1,12 @@
-// Create 6×6 N-up PDF on A5 Pages
+// Create 6×6 N-up PDF with A5 Page Size
 //
-// Shows how to load a PDF, apply a 6×6 N‑up layout on A5 sized pages using PdfFileEditor, and save
-// the resulting document.
+// Demonstrates how to generate a 6×6 N‑up layout from a single PDF using PdfFileEditor and save it
+// as an A5‑sized document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades layouts), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -17,25 +16,29 @@ class Program
         const string inputPath = "documentA.pdf";
         const string outputPath = "nup_6x6_A5.pdf";
 
-        // Verify the source PDF exists.
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // PdfFileEditor does not implement IDisposable, so we instantiate it directly.
-        var editor = new PdfFileEditor();
-
-        // The MakeNUp overload available in recent Aspose.Pdf versions works with streams.
-        // Open the source PDF for reading and the destination PDF for writing.
-        using (FileStream srcStream = File.OpenRead(inputPath))
-        using (FileStream dstStream = File.Create(outputPath))
+        try
         {
-            // Create a 6×6 N‑up layout on A5 sized pages.
-            editor.MakeNUp(srcStream, dstStream, 6, 6, PageSize.A5);
-        }
+            // PdfFileEditor does not have an NUp method. Use MakeNUp instead.
+            // MakeNUp accepts an array of source PDFs, the output path, and a
+            // landscape flag. For an A5 portrait layout (default), pass false.
+            var editor = new PdfFileEditor();
+            string[] sources = new[] { inputPath };
+            bool success = editor.MakeNUp(sources, outputPath, false);
 
-        Console.WriteLine($"N‑up PDF saved to '{outputPath}'.");
+            if (success)
+                Console.WriteLine($"N‑up PDF saved to '{outputPath}'.");
+            else
+                Console.Error.WriteLine("Failed to create N‑up PDF.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

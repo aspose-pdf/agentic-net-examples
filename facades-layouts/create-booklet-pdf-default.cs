@@ -1,9 +1,9 @@
 // Create Booklet PDF with Default Settings
 //
 // Demonstrates how to use Aspose.Pdf.Facades.PdfFileEditor to convert an existing PDF into a
-// booklet using the default settings.
+// booklet using the default configuration.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades layouts), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -16,19 +16,18 @@ class Program
         const string inputPath = "source.pdf";
         const string outputPath = "booklet_default.pdf";
 
-        // Verify the source PDF exists.
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // PdfFileEditor does not implement IDisposable, so we instantiate it directly.
+        // PdfFileEditor does not implement IDisposable; instantiate normally.
         PdfFileEditor editor = new PdfFileEditor();
 
-        // Create a booklet using the default settings.
-        editor.MakeBooklet(inputPath, outputPath);
+        // Create booklet with default settings (null).
+        editor.MakeBooklet(inputPath, outputPath, null);
 
-        Console.WriteLine($"Booklet created successfully: {outputPath}");
+        Console.WriteLine($"Booklet created: {outputPath}");
     }
 }

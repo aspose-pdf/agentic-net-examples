@@ -1,9 +1,8 @@
-// Create 5x5 N-up PDF Layout
+// Create 5×5 N-up PDF using PdfFileEditor
 //
-// Demonstrates how to use Aspose.Pdf.Facades.PdfFileEditor to generate a 5×5 N‑up layout from a
-// single PDF and save it as a new document.
+// Loads a PDF file, arranges its pages in a 5‑by‑5 N‑up layout, and saves the resulting document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades layouts), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,14 +21,14 @@ class Program
             return;
         }
 
-        // PdfFileEditor does not implement IDisposable; instantiate directly.
-        PdfFileEditor editor = new PdfFileEditor();
+        // PdfFileEditor does not implement IDisposable, so we instantiate it directly.
+        var editor = new PdfFileEditor();
 
-        // MakeNUp expects an array of source PDFs, the output path, and a landscape flag.
-        string[] sourceFiles = new[] { inputPath };
-        bool isLandscape = false; // 5×5 layout is portrait by default
-
-        bool success = editor.MakeNUp(sourceFiles, outputPath, isLandscape);
+        // Create a 5×5 N‑up layout.
+        // MakeNUp expects an array of source PDFs, the output path, and a flag indicating
+        // whether the resulting pages should be in landscape orientation.
+        // For a single‑source N‑up we pass an array with one element and set isLandscape to false.
+        bool success = editor.MakeNUp(new[] { inputPath }, outputPath, false);
 
         if (success)
             Console.WriteLine($"N‑up PDF saved to '{outputPath}'.");
