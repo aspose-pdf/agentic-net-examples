@@ -1,15 +1,15 @@
-// Convert PDF to Multi‑Page TIFF
+// Convert PDF to Multi‑Page TIFF using PdfFileMend
 //
-// Demonstrates how to bind a PDF document, configure resolution and TIFF settings, and render the
-// entire PDF as a multi‑page TIFF file using Aspose.Pdf.
+// Shows how to bind a PDF with PdfFileMend and then convert the entire document into a multi‑page
+// TIFF image using PdfConverter.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades images), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Devices; // Added for Resolution, TiffDevice, TiffSettings, CompressionType
+using Aspose.Pdf.Devices; // Added for Resolution
 
 class Program
 {
@@ -20,38 +20,33 @@ class Program
 
         if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Error: File not found – {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
         try
         {
-            // Load the PDF document.
-            Document pdfDoc = new Document(inputPdfPath);
+            // Bind the PDF using PdfFileMend (no modifications required for this task)
+            var pdfMend = new PdfFileMend();
+            pdfMend.BindPdf(inputPdfPath);
 
-            // Set the desired resolution (DPI).
-            Resolution resolution = new Resolution(300);
+            // Load the document to obtain page count (required for the converter)
+            var pdfDocument = new Document(inputPdfPath);
 
-            // Configure TIFF settings – here we use LZW compression, you can adjust as needed.
-            TiffSettings tiffSettings = new TiffSettings
-            {
-                Compression = CompressionType.LZW,
-                Depth = ColorDepth.Format8bpp,
-                Shape = ShapeType.Portrait,
-                SkipBlankPages = false
-            };
+            // Convert the bound PDF to a multi‑page TIFF using PdfConverter
+            var converter = new PdfConverter();
+            converter.BindPdf(inputPdfPath);
+            converter.StartPage = 1;
+            converter.EndPage   = pdfDocument.Pages.Count; // convert all pages
+            converter.Resolution = new Resolution(300);    // 300 DPI (Resolution comes from Aspose.Pdf.Devices)
+            converter.DoConvert();
+            converter.SaveAsTIFF(outputTiffPath);
 
-            // Create a TiffDevice which can render the whole document into a multi‑page TIFF.
-            TiffDevice tiffDevice = new TiffDevice(resolution, tiffSettings);
-
-            // Process all pages (from 1 to pdfDoc.Pages.Count) and write the result to the output file.
-            tiffDevice.Process(pdfDoc, 1, pdfDoc.Pages.Count, outputTiffPath);
-
-            Console.WriteLine($"PDF successfully converted to multi‑page TIFF: {outputTiffPath}");
+            Console.WriteLine($"PDF converted to multi‑page TIFF: '{outputTiffPath}'");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Conversion failed: {ex.Message}");
+            Console.Error.WriteLine($"An error occurred: {ex.Message}");
         }
     }
 }

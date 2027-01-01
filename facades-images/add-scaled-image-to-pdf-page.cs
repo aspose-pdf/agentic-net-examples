@@ -1,9 +1,9 @@
-// Add Scaled Image to Specific PDF Page
+// Add Image to Specific PDF Page Using PdfFileMend
 //
-// Demonstrates loading a PDF, inserting an image onto page four with custom width and height using
-// PdfFileMend, and saving the modified document.
+// Loads a PDF, binds it to PdfFileMend, adds an image to page 4 with scaled width and height, and
+// saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades images), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -30,26 +30,30 @@ class Program
             return;
         }
 
-        // Target page and placement parameters (1‑based page index)
-        int pageNumber = 4;          // page to modify
-        float x = 50f;               // lower‑left X coordinate
-        float y = 700f;              // lower‑left Y coordinate
-        float width = 200f;          // scaled width of the image
-        float height = 150f;         // scaled height of the image
-
-        // Bind the source PDF, add the image, and save the result
-        using (Document doc = new Document(inputPdf))
+        try
         {
-            PdfFileMend mend = new PdfFileMend();
-            mend.BindPdf(doc);
+            // Load the source PDF and bind it to PdfFileMend
+            using (Document doc = new Document(inputPdf))
+            {
+                PdfFileMend mend = new PdfFileMend();
+                mend.BindPdf(doc);
 
-            // AddImage overload expects an int[] of page numbers and float values for coordinates/sizes
-            mend.AddImage(imagePath, new int[] { pageNumber }, x, y, width, height);
+                // Define image placement (coordinates are in points, origin at bottom‑left)
+                float x = 100f;      // distance from left edge
+                float y = 500f;      // distance from bottom edge
+                float width = 200f;  // scaled width of the image
+                float height = 150f; // scaled height of the image
 
-            // Save the modified PDF
-            mend.Save(outputPdf);
+                // Add the image to page 4 using the overload that accepts an int[] of page numbers
+                mend.AddImage(imagePath, new int[] { 4 }, x, y, width, height);
+
+                // Save the modified PDF to the output file
+                mend.Save(outputPdf);
+            }
         }
-
-        Console.WriteLine($"Image added to page {pageNumber} and saved as '{outputPdf}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

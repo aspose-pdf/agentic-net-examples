@@ -1,84 +1,79 @@
-// Extract PDF Images and Generate CSV Manifest with PdfFileMend
+// Extract Images from PDF and Create CSV Manifest
 //
-// The example binds a PDF using PdfFileMend, iterates through each page to extract embedded images,
-// saves them to disk, and creates a CSV manifest listing image file names with their page numbers.
+// Shows how to load a PDF with Aspose.Pdf, extract each page's images to PNG files, and generate a
+// CSV manifest that maps image file names to their page numbers.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades images), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Text;
-using System.Collections.Generic;
-using Aspose.Pdf;
-using Aspose.Pdf.Facades;
 using System.Drawing.Imaging;
+using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string imagesDir = "ExtractedImages";
-        const string csvPath   = "manifest.csv";
+        const string pdfPath = "input.pdf";
+        const string imagesFolder = "ExtractedImages";
+        const string csvPath = "image_manifest.csv";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
 
-        // Bind the PDF using PdfFileMend as required.
-        // PdfFileMend only supports AddImage / AddText; we just bind here.
-        PdfFileMend mend = new PdfFileMend();
-        mend.BindPdf(inputPath);
-
         // Ensure the folder for extracted images exists.
-        Directory.CreateDirectory(imagesDir);
+        Directory.CreateDirectory(imagesFolder);
 
-        // List to hold CSV rows.
-        List<string> csvLines = new List<string>();
-        csvLines.Add("ImageName,PageNumber");
-
-        // Open the document to enumerate pages and images.
-        using (Document doc = new Document(inputPath))
+        // Load the PDF and walk through each page's image resources.
+        var document = new Document(pdfPath);
+        int pageCount = document.Pages.Count;
+        for (int pageNumber = 1; pageNumber <= pageCount; pageNumber++)
         {
-            // Iterate pages (1‑based indexing).
-            for (int pageNum = 1; pageNum <= doc.Pages.Count; pageNum++)
+            XImageCollection images = document.Pages[pageNumber].Resources.Images;
+            int imageIndex = 0;
+            foreach (string imageName in images.Names)
             {
-                Page page = doc.Pages[pageNum];
-                int imageIndex = 1;
-
-                // Iterate images on the current page.
-                foreach (XImage img in page.Resources.Images)
+                // Save every image as PNG with a deterministic name: image_{page}_{index}.png
+                imageIndex++;
+                string fileName = $"image_{pageNumber}_{imageIndex}.png";
+                string fullPath = Path.Combine(imagesFolder, fileName);
+                using (var fs = File.Create(fullPath))
                 {
-                    // Default to PNG extension.
-                    string extension = ".png";
-
-                    // Build a deterministic file name.
-                    string imageName = $"Page{pageNum}_Image{imageIndex}{extension}";
-                    string imagePath = Path.Combine(imagesDir, imageName);
-
-                    // Save the image to disk using a FileStream (XImage.Save expects a Stream).
-                    using (FileStream fs = File.Create(imagePath))
-                    {
-                        img.Save(fs, ImageFormat.Png);
-                    }
-
-                    // Record the image name and its page number in the CSV.
-                    csvLines.Add($"{imageName},{pageNum}");
-
-                    imageIndex++;
+                    images[imageName].Save(fs, ImageFormat.Png);
                 }
             }
         }
 
-        // Write the CSV manifest.
-        File.WriteAllLines(csvPath, csvLines, Encoding.UTF8);
+        // Generate a CSV manifest containing image file names and their page numbers.
+        using (var writer = new StreamWriter(csvPath, false, Encoding.UTF8))
+        {
+            writer.WriteLine("ImageName,PageNumber");
+            foreach (string filePath in Directory.GetFiles(imagesFolder))
+            {
+                string fileName = Path.GetFileName(filePath);
+                int pageNumber = ParsePageNumberFromFileName(fileName);
+                writer.WriteLine($"{fileName},{pageNumber}");
+            }
+        }
 
-        // Unbind is not required/available for PdfFileMend; the object will be disposed when out of scope.
-        // mend.UnbindPdf(); // Removed because the method does not exist.
-
-        Console.WriteLine($"Images extracted to '{imagesDir}'.");
+        Console.WriteLine($"Images extracted to '{imagesFolder}'.");
         Console.WriteLine($"CSV manifest saved to '{csvPath}'.");
+    }
+
+    // Parses the page number from the image file name produced by this program.
+    // Expected pattern: image_{page}_{index}.ext (page is 1‑based).
+    static int ParsePageNumberFromFileName(string fileName)
+    {
+        string nameWithoutExt = Path.GetFileNameWithoutExtension(fileName);
+        string[] parts = nameWithoutExt.Split('_');
+        if (parts.Length >= 3 && int.TryParse(parts[1], out int page))
+        {
+            return page; // already 1‑based
+        }
+        return -1; // Unknown page.
     }
 }

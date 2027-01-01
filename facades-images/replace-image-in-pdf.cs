@@ -1,9 +1,9 @@
-// Replace Image in PDF using PdfContentEditor
+// Replace Image in PDF with PdfContentEditor
 //
-// Demonstrates how to load a PDF with PdfContentEditor, replace an existing image on a page, and
-// save the modified document.
+// Demonstrates how to bind an existing PDF, replace a specific image on a page using
+// Aspose.Pdf.Facades.PdfContentEditor, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades images), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,34 +13,41 @@ class Program
 {
     static void Main()
     {
-        const string sourcePath = "source.pdf";
-        const string newImagePath = "newImage.jpg";
-        const string outputPath = "revised.pdf";
+        const string sourcePdf = "source.pdf";
+        const string newImage  = "newImage.jpg";
+        const string outputPdf = "revised.pdf";
 
-        if (!File.Exists(sourcePath))
+        if (!File.Exists(sourcePdf))
         {
-            Console.Error.WriteLine($"Source PDF not found: {sourcePath}");
+            Console.Error.WriteLine($"Source PDF not found: {sourcePdf}");
             return;
         }
-        if (!File.Exists(newImagePath))
+        if (!File.Exists(newImage))
         {
-            Console.Error.WriteLine($"Replacement image not found: {newImagePath}");
+            Console.Error.WriteLine($"Image file not found: {newImage}");
             return;
         }
 
-        // PdfContentEditor does not implement IDisposable, so no using block is needed.
-        PdfContentEditor editor = new PdfContentEditor();
+        try
+        {
+            // PdfContentEditor does not implement IDisposable; instantiate directly.
+            var editor = new PdfContentEditor();
 
-        // Load the source PDF.
-        editor.BindPdf(sourcePath);
+            // Bind the existing PDF document.
+            editor.BindPdf(sourcePdf);
 
-        // Replace the first image on the first page with the new image.
-        // Page numbers and image indexes are 1‑based.
-        editor.ReplaceImage(1, 1, newImagePath);
+            // Replace the first image on page 1.
+            // Correct overload signature: ReplaceImage(int pageNumber, int imageIndex, string imagePath)
+            editor.ReplaceImage(1, 1, newImage);
 
-        // Save the modified PDF.
-        editor.Save(outputPath);
+            // Save the modified PDF to a new file.
+            editor.Save(outputPdf);
 
-        Console.WriteLine($"Modified PDF saved to '{outputPath}'.");
+            Console.WriteLine($"Image replaced and PDF saved to '{outputPdf}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

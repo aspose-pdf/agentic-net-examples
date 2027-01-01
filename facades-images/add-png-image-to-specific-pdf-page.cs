@@ -1,9 +1,9 @@
 // Add PNG Image to Specific PDF Page Using PdfFileMend
 //
-// Demonstrates binding an existing PDF, inserting a PNG image from a memory stream onto page 24 at
-// (120,120) with a 200×200 size, and saving the modified document.
+// Shows how to bind an existing PDF with PdfFileMend, insert a PNG image from a memory stream onto
+// page 24 at given coordinates, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades images), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,43 +13,36 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputPdfPath = "output.pdf";
+        const string pdfPath = "input.pdf";      // source PDF
+        const string outputPath = "output.pdf";  // destination PDF
 
         // Verify that the source PDF exists before trying to bind it.
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(pdfPath))
         {
-            Console.WriteLine($"Input PDF not found: {Path.GetFullPath(inputPdfPath)}");
+            Console.WriteLine($"Source PDF not found: {Path.GetFullPath(pdfPath)}");
             return;
         }
 
-        // A tiny 1×1 PNG encoded as Base64 – this removes the dependency on an external image file.
-        const string pngBase64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==";
-        byte[] pngBytes = Convert.FromBase64String(pngBase64);
+        // A tiny 1x1 PNG encoded as Base64 – this removes the external file dependency.
+        const string base64Png = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==";
+        byte[] pngBytes = Convert.FromBase64String(base64Png);
 
-        // Load the PNG into a memory stream (the stream must stay open while AddImage is called).
-        using (MemoryStream pngStream = new MemoryStream(pngBytes))
+        using (MemoryStream imgStream = new MemoryStream(pngBytes))
         {
-            // PdfFileMend does not implement IDisposable, so we instantiate it directly.
+            // PdfFileMend does NOT implement IDisposable, so we instantiate it directly.
             PdfFileMend mend = new PdfFileMend();
 
             // Bind the existing PDF document.
-            mend.BindPdf(inputPdfPath);
+            mend.BindPdf(pdfPath);
 
-            // Define the target page(s) and rectangle where the image will be placed.
-            int[] pages = { 24 };                     // page 24 (1‑based index)
-            float llx = 120f;                         // lower‑left X
-            float lly = 120f;                         // lower‑left Y
-            float urx = 320f;                         // upper‑right X (120 + 200)
-            float ury = 320f;                         // upper‑right Y (120 + 200)
+            // Add the PNG image to page 24 at coordinates (120,120).
+            // Width and height are set to 200 points each – adjust as required.
+            mend.AddImage(imgStream, new int[] { 24 }, 120f, 120f, 200f, 200f);
 
-            // Add the image from the memory stream.
-            mend.AddImage(pngStream, pages, llx, lly, urx, ury);
-
-            // Save the modified PDF.
-            mend.Save(outputPdfPath);
+            // Save the modified PDF to the output file.
+            mend.Save(outputPath);
         }
 
-        Console.WriteLine($"PNG image added to page 24 and saved as '{outputPdfPath}'.");
+        Console.WriteLine($"Image added and PDF saved to '{outputPath}'.");
     }
 }

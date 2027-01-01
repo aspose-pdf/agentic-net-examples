@@ -1,26 +1,25 @@
-// Add JPG Image to Specific PDF Page using PdfFileMend
+// Add JPG Image to Specific PDF Page Using PdfFileMend
 //
-// Demonstrates how to bind an existing PDF, insert a JPG image onto page 25 at coordinates
-// (250,250) using PdfFileMend, and save the modified document.
+// Shows how to bind an existing PDF with PdfFileMend, insert a JPG image onto page 25 at given
+// coordinates, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades images), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
+        // Input PDF, output PDF and image file paths
         const string inputPdfPath  = "input.pdf";
         const string outputPdfPath = "output.pdf";
         const string imagePath     = "image.jpg";
-        const int    targetPage    = 25;
-        const double posX          = 250;
-        const double posY          = 250;
 
-        // Verify required files exist
+        // Verify that required files exist
         if (!File.Exists(inputPdfPath))
         {
             Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
@@ -32,33 +31,28 @@ class Program
             return;
         }
 
-        try
+        // PdfFileMend does NOT implement IDisposable, so do NOT wrap it in a using block
+        PdfFileMend mend = new PdfFileMend();
+
+        // Bind the existing PDF document using a Document instance (required for the AddImage overload)
+        using (Document doc = new Document(inputPdfPath))
         {
-            // PdfFileMend does not implement IDisposable, so no using block is needed
-            PdfFileMend mend = new PdfFileMend();
-
-            // Load the PDF document to be edited
-            mend.BindPdf(inputPdfPath);
-
-            // Add the JPG image to the specified page at (250,250)
-            // The AddImage overload expects: (string imagePath, int[] pages, float x, float y, float width, float height)
-            // Passing width/height as 0 preserves the original image dimensions.
-            mend.AddImage(
-                imagePath,
-                new int[] { targetPage },
-                (float)posX,
-                (float)posY,
-                0f,
-                0f);
-
-            // Save the modified PDF
-            mend.Save(outputPdfPath);
-
-            Console.WriteLine($"Image added to page {targetPage} and saved as '{outputPdfPath}'.");
+            mend.BindPdf(doc);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        // Add the JPG image to page 25 at coordinates (250, 250).
+        // The overload expects an array of page numbers and a rectangle defined by lower‑left and upper‑right points.
+        // Here we place the image in a 100×100 rectangle starting at (250,250).
+        int[] targetPages = new int[] { 25 };
+        float lowerLeftX = 250f;
+        float lowerLeftY = 250f;
+        float upperRightX = 350f; // 250 + 100 (example width)
+        float upperRightY = 350f; // 250 + 100 (example height)
+        mend.AddImage(imagePath, targetPages, lowerLeftX, lowerLeftY, upperRightX, upperRightY);
+
+        // Save the modified PDF to the output path
+        mend.Save(outputPdfPath);
+
+        Console.WriteLine($"Image added and PDF saved to '{outputPdfPath}'.");
     }
 }

@@ -1,13 +1,12 @@
-// Add Image to Specific PDF Page Using PdfFileMend
+// Add Image to Specific PDF Page
 //
-// Demonstrates loading a PDF, binding it to PdfFileMend, adding an image to page 2 at coordinates
-// (100,150) with a defined size, and saving the modified document.
+// Demonstrates loading a PDF, inserting an image onto page two at given coordinates using
+// PdfFileMend, and saving the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades images), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -30,21 +29,19 @@ class Program
             return;
         }
 
-        // Load the source PDF into a Document instance.
-        using (Document doc = new Document(inputPdf))
-        {
-            // PdfFileMend does not implement IDisposable, instantiate directly.
-            PdfFileMend mend = new PdfFileMend();
-            mend.BindPdf(doc);
+        // PdfFileMend does not implement IDisposable, so we instantiate it directly.
+        PdfFileMend mend = new PdfFileMend();
 
-            // Add the image to page 2 at coordinates (100,150).
-            // The overload requires an int[] of page numbers and explicit width/height.
-            // Here we use a 200x200 size – adjust as needed.
-            mend.AddImage(imagePath, new int[] { 2 }, 100f, 150f, 200f, 200f);
+        // Load the source PDF.
+        mend.BindPdf(inputPdf);
 
-            // Save the modified PDF.
-            mend.Save(outputPdf);
-        }
+        // Add the image to page 2.
+        // The overload requires an array of page numbers and a rectangle (llx, lly, urx, ury).
+        // Here we place the lower‑left corner at (100,150) and use an arbitrary size.
+        mend.AddImage(imagePath, new int[] { 2 }, 100f, 150f, 500f, 650f);
+
+        // Save the modified PDF.
+        mend.Save(outputPdf);
 
         Console.WriteLine($"Image added and saved to '{outputPdf}'.");
     }

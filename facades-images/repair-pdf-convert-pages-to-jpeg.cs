@@ -1,68 +1,60 @@
-// Repair PDF and Convert Pages 2‑4 to JPEG Images
+// Convert PDF Pages 2-4 to JPEG Images
 //
-// Shows how to bind (repair) a PDF with PdfFileMend and then render pages 2 through 4 as separate
-// JPEG files.
+// Demonstrates binding a PDF with PdfConverter, extracting pages 2 through 4, and saving each page
+// as a separate JPEG image.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades images), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
-using Aspose.Pdf.Facades;
-using Aspose.Pdf.Devices;
+using System.Drawing.Imaging; // for ImageFormat
+using Aspose.Pdf.Facades;   // PdfConverter
+using Aspose.Pdf.Devices;   // Resolution
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
+        const string inputPdf  = "input.pdf";
+        const string outputDir = "Images";
 
-        if (!File.Exists(inputPdfPath))
+        // Verify source PDF exists
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Step 1: Bind (repair) the PDF using PdfFileMend.
-        // PdfFileMend does NOT implement IDisposable, so do NOT wrap it in a using block.
-        PdfFileMend mend = new PdfFileMend();
-        mend.BindPdf(inputPdfPath);
+        // Ensure output directory exists
+        Directory.CreateDirectory(outputDir);
 
-        // Save the repaired PDF to a temporary file for further processing.
-        string repairedPdfPath = Path.Combine(Path.GetTempPath(), $"repaired_{Guid.NewGuid()}.pdf");
-        mend.Save(repairedPdfPath);
-
-        // Step 2: Load the repaired PDF and convert pages 2‑4 to separate JPG images.
-        using (Document doc = new Document(repairedPdfPath))
-        {
-            // Configure the JPEG device (resolution + quality).
-            var jpegDevice = new JpegDevice(new Resolution(150), 90);
-
-            for (int pageNumber = 2; pageNumber <= 4; pageNumber++)
-            {
-                if (pageNumber > doc.Pages.Count)
-                {
-                    Console.WriteLine($"Page {pageNumber} does not exist in the document.");
-                    continue;
-                }
-
-                string outputImagePath = $"page_{pageNumber}.jpg";
-                using (FileStream outStream = new FileStream(outputImagePath, FileMode.Create, FileAccess.Write))
-                {
-                    jpegDevice.Process(doc.Pages[pageNumber], outStream);
-                }
-                Console.WriteLine($"Saved page {pageNumber} as {outputImagePath}");
-            }
-        }
-
-        // Clean up the temporary repaired PDF.
         try
         {
-            File.Delete(repairedPdfPath);
+            // Convert pages 2 through 4 to separate JPEG images using PdfConverter
+            for (int pageNumber = 2; pageNumber <= 4; pageNumber++)
+            {
+                string outputPath = Path.Combine(outputDir, $"Page_{pageNumber}.jpg");
+
+                // PdfConverter implements IDisposable, so use a using block
+                using (PdfConverter converter = new PdfConverter())
+                {
+                    converter.BindPdf(inputPdf);
+                    converter.StartPage = pageNumber;
+                    converter.EndPage   = pageNumber;
+                    converter.Resolution = new Resolution(150); // 150 DPI – adjust as needed
+                    converter.DoConvert();
+
+                    // Save the rendered page as JPEG
+                    converter.GetNextImage(outputPath, ImageFormat.Jpeg);
+                    converter.Close();
+                }
+
+                Console.WriteLine($"Page {pageNumber} saved as {outputPath}");
+            }
         }
-        catch
+        catch (Exception ex)
         {
-            // If deletion fails, ignore – the OS will clean up temp files eventually.
+            Console.Error.WriteLine($"An error occurred: {ex.Message}");
         }
     }
 }

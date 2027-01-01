@@ -1,73 +1,64 @@
 // Add Image and Caption to Specific PDF Page
 //
-// Shows how to bind an existing PDF, insert an image on page 11 at given coordinates, add formatted
-// caption text, and save the updated document using Aspose.Pdf.Facades.PdfFileMend.
+// Shows how to bind an existing PDF with PdfFileMend, insert an image on page 11 at (250,250), add
+// formatted caption text at the same location, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades images), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Drawing;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Text; // FormattedText, EncodingType
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";   // source PDF
-        const string imagePath = "image.jpg"; // image to insert
-        const string outputPdf = "output.pdf"; // result PDF
+        const string inputPdf = "input.pdf";
+        const string outputPdf = "output.pdf";
+        const string imagePath = "image.jpg";
 
-        // Verify files exist
         if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Source PDF not found: {inputPdf}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
             return;
         }
+
         if (!File.Exists(imagePath))
         {
             Console.Error.WriteLine($"Image file not found: {imagePath}");
             return;
         }
 
-        try
+        // PdfFileMend does not implement IDisposable, so we manage its lifetime manually.
+        PdfFileMend mend = new PdfFileMend();
+
+        // Bind the existing PDF document.
+        mend.BindPdf(inputPdf);
+
+        // Add the image to page 11 at coordinates (250,250).
+        // The AddImage overload expects a Stream and a rectangle (llx, lly, urx, ury).
+        // Here we place the image in a 100x100 box starting at (250,250).
+        using (FileStream imgStream = File.OpenRead(imagePath))
         {
-            // PdfFileMend does NOT implement IDisposable – do NOT wrap in using
-            var mend = new PdfFileMend();
-
-            // Bind the existing PDF file
-            mend.BindPdf(inputPdf);
-
-            // Target page(s)
-            int[] targetPages = { 11 };
-
-            // Add the image to page 11 at (250,250). The overload expects a rectangle (llx,lly,urx,ury).
-            // Here we place the image in a 100x100 box for illustration.
-            mend.AddImage(imagePath, targetPages, 250f, 250f, 350f, 350f);
-
-            // Prepare formatted text "Caption"
-            var formatted = new FormattedText(
-                "Caption",
-                System.Drawing.Color.Black,               // fully qualified to avoid ambiguity
-                Aspose.Pdf.Facades.FontStyle.Helvetica,   // FontStyle enum, not a string
-                Aspose.Pdf.Facades.EncodingType.Winansi,
-                false,                                     // isBold
-                12f);                                      // font size
-
-            // Add the formatted text to the same page and rectangle (adjust as needed)
-            mend.AddText(formatted, targetPages, 250f, 250f, 350f, 270f);
-
-            // Save the modified PDF
-            mend.Save(outputPdf);
-            mend.Close();
-
-            Console.WriteLine($"PDF successfully updated and saved to '{outputPdf}'.");
+            mend.AddImage(imgStream, 11, 250f, 250f, 350f, 350f);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error processing PDF: {ex.Message}");
-        }
+
+        // Add formatted text "Caption" at the same location.
+        var caption = new FormattedText(
+            "Caption",
+            System.Drawing.Color.Black,                     // fully‑qualified System.Drawing.Color
+            Aspose.Pdf.Facades.FontStyle.Helvetica,          // fully‑qualified FontStyle enum from the Facade namespace
+            EncodingType.Winansi,
+            false,
+            12f);
+
+        mend.AddText(caption, 11, 250f, 250f);
+
+        // Save the modified PDF.
+        mend.Save(outputPdf);
+        mend.Close();
+
+        Console.WriteLine($"Modified PDF saved to '{outputPdf}'.");
     }
 }

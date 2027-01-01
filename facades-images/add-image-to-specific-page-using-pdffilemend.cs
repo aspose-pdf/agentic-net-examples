@@ -1,54 +1,47 @@
-// Add Image to Specific Page Using PdfFileMend
+// Add Image to Specific PDF Page Using PdfFileMend
 //
-// Demonstrates how to bind an existing PDF, insert an image into a defined rectangle on page 27,
-// and save the updated document using Aspose.Pdf.Facades.PdfFileMend.
+// Shows how to bind an existing PDF, insert an image into a rectangle on page 27, and save the
+// updated file using the PdfFileMend facade.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades images), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath  = "input.pdf";   // source PDF
-        const string imagePath     = "image.jpg";   // image to embed
-        const string outputPdfPath = "output.pdf";  // result PDF
+        const string inputPdf = "input.pdf";
+        const string imageFile = "image.jpg";
+        const string outputPdf = "output.pdf";
 
-        // Verify required files exist
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
             return;
         }
-        if (!File.Exists(imagePath))
+        if (!File.Exists(imageFile))
         {
-            Console.Error.WriteLine($"Image file not found: {imagePath}");
+            Console.Error.WriteLine($"Image file not found: {imageFile}");
             return;
         }
 
-        try
-        {
-            // PdfFileMend does not implement IDisposable, so no using block
-            PdfFileMend mend = new PdfFileMend();
+        // PdfFileMend does not implement IDisposable, so no using block
+        PdfFileMend mend = new PdfFileMend();
 
-            // Load the PDF document into the editor
-            mend.BindPdf(inputPdfPath);
+        // Load the existing PDF
+        mend.BindPdf(inputPdf);
 
-            // Add the image on page 27 within rectangle (100,100)-(400,400)
-            // Coordinates are in points; lower‑left (llx,lly) and upper‑right (urx,ury)
-            mend.AddImage(imagePath, 27, 100, 100, 400, 400);
+        // Add the image to page 27 within the defined rectangle (100,100)-(400,400)
+        // Use the overload that accepts an int[] of page numbers and individual float coordinates.
+        mend.AddImage(imageFile, new int[] { 27 }, 100f, 100f, 400f, 400f);
 
-            // Save the modified PDF
-            mend.Save(outputPdfPath);
+        // Save the updated PDF
+        mend.Save(outputPdf);
 
-            Console.WriteLine($"Image added and saved to '{outputPdfPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Image added and saved to '{outputPdf}'.");
     }
 }

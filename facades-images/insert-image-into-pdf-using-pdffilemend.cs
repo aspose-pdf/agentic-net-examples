@@ -1,9 +1,9 @@
 // Insert Image into PDF using PdfFileMend
 //
-// Demonstrates how to bind an existing PDF, insert an image onto a specific page using PdfFileMend,
-// and save the modified document.
+// Shows how to bind an existing PDF, add an image to a specific page, and save the modified
+// document using Aspose.Pdf.Facades.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades images), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,50 +13,40 @@ class Program
 {
     static void Main()
     {
-        const string sourcePdf = "source.pdf";
+        const string sourcePath = "source.pdf";
         const string imagePath = "image.jpg";
-        const string outputPdf = "output.pdf";
+        const string outputPath = "output.pdf";
 
-        if (!File.Exists(sourcePdf))
+        if (!File.Exists(sourcePath))
         {
-            Console.Error.WriteLine($"Source PDF not found: {sourcePdf}");
+            Console.Error.WriteLine($"Source PDF not found: {sourcePath}");
             return;
         }
+
         if (!File.Exists(imagePath))
         {
             Console.Error.WriteLine($"Image file not found: {imagePath}");
             return;
         }
 
-        try
-        {
-            // PdfFileMend does not implement IDisposable, instantiate directly.
-            PdfFileMend mend = new PdfFileMend();
+        // Create a PdfFileMend instance (facade for PDF modifications)
+        var mend = new PdfFileMend();
 
-            // Bind the source PDF document.
-            mend.BindPdf(sourcePdf);
+        // Bind the source PDF to the mend object
+        mend.BindPdf(sourcePath);
 
-            // Define the rectangle where the image will be placed (lower‑left X/Y and width/height).
-            float llx = 100f; // lower‑left X (points)
-            float lly = 500f; // lower‑left Y (points)
-            float urx = 300f; // upper‑right X (points)
-            float ury = 700f; // upper‑right Y (points)
-            float width = urx - llx;
-            float height = ury - lly;
+        // Insert the image on page 1 using the correct AddImage method.
+        // Coordinates are in points (1 point = 1/72 inch). Use float values as required by the API.
+        float llx = 100f; // lower‑left X
+        float lly = 500f; // lower‑left Y
+        float urx = 300f; // upper‑right X
+        float ury = 700f; // upper‑right Y
+        mend.AddImage(imagePath, 1, llx, lly, urx, ury);
 
-            // AddImage expects a Stream for the image, an int for the page number, and float values for coordinates.
-            using (FileStream imgStream = File.OpenRead(imagePath))
-            {
-                // Insert on page 1 (pages are 1‑based in Aspose.Pdf).
-                mend.AddImage(imgStream, 1, llx, lly, width, height);
-            }
+        // Save the modified PDF to the output file
+        mend.Save(outputPath);
+        mend.Close();
 
-            // Save the modified PDF to the output file.
-            mend.Save(outputPdf);
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Image inserted and saved to '{outputPath}'.");
     }
 }

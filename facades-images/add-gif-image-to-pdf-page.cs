@@ -1,9 +1,9 @@
 // Add GIF Image to Specific PDF Page using PdfFileMend
 //
-// Demonstrates binding an existing PDF, inserting a GIF image onto page 17 at given coordinates,
-// and saving the modified document with Aspose.Pdf.Facades.PdfFileMend.
+// Demonstrates binding an existing PDF with PdfFileMend, inserting a GIF image onto page 17 at
+// given coordinates, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades images), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,35 +13,45 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputPdf = "output.pdf";
-        const string gifImage = "image.gif";
+        const string inputPdfPath  = "input.pdf";
+        const string outputPdfPath = "output.pdf";
+        const string gifImagePath  = "image.gif";
 
-        if (!File.Exists(inputPdf))
+        // Verify required files exist
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
-        if (!File.Exists(gifImage))
+        if (!File.Exists(gifImagePath))
         {
-            Console.Error.WriteLine($"Image file not found: {gifImage}");
+            Console.Error.WriteLine($"GIF image not found: {gifImagePath}");
             return;
         }
 
-        // PdfFileMend does not implement IDisposable, so no using block is needed.
-        PdfFileMend mend = new PdfFileMend();
+        try
+        {
+            // PdfFileMend does NOT implement IDisposable; do NOT wrap in using
+            PdfFileMend mend = new PdfFileMend();
 
-        // Bind the source PDF.
-        mend.BindPdf(inputPdf);
+            // Bind the existing PDF document
+            mend.BindPdf(inputPdfPath);
 
-        // Add the GIF image to page 17 at coordinates (200,200).
-        // Use the overload that accepts an array of page numbers and the image rectangle (lower‑left X/Y, upper‑right X/Y).
-        // Here we place the image with a width and height of 200 points (i.e., lower‑left (200,200), upper‑right (400,400)).
-        mend.AddImage(gifImage, new int[] { 17 }, 200f, 200f, 400f, 400f);
+            // Add the GIF image to page 17 at coordinates (200,200)
+            // The AddImage overload expects an array of page numbers and a rectangle (llx, lly, urx, ury).
+            // Here we place the image with its lower‑left corner at (200,200) and an arbitrary size
+            // by setting the upper‑right corner at (400,400). Adjust the values as needed.
+            int[] pages = new int[] { 17 };
+            mend.AddImage(gifImagePath, pages, 200f, 200f, 400f, 400f);
 
-        // Save the modified PDF.
-        mend.Save(outputPdf);
+            // Save the modified PDF
+            mend.Save(outputPdfPath);
 
-        Console.WriteLine($"Modified PDF saved to '{outputPdf}'.");
+            Console.WriteLine($"Modified PDF saved to '{outputPdfPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }
