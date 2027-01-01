@@ -1,60 +1,65 @@
 // Merge Multiple Images Vertically into a JPEG
 //
-// Shows how to combine three image streams vertically into a single JPEG using Aspose.Pdf's
-// PdfConverter.MergeImages and save the merged image to disk.
+// Demonstrates how to open several image files as streams, merge them vertically using Aspose.Pdf's
+// PdfConverter, and save the result as a single JPEG image.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Aspose.Pdf.Facades;          // PdfConverter, ImageMergeMode
-using Aspose.Pdf.Drawing;          // ImageFormat
+using Aspose.Pdf.Facades;               // PdfConverter, ImageMergeMode
+using Aspose.Pdf.Drawing;               // ImageFormat enum
+using AsposeImageFormat = Aspose.Pdf.Drawing.ImageFormat; // alias to avoid conflict with System.Drawing
 
 class Program
 {
     static void Main()
     {
-        // Input image file paths (must exist)
         const string imgPath1 = "image1.jpg";
         const string imgPath2 = "image2.jpg";
         const string imgPath3 = "image3.jpg";
-
-        // Output merged image path
         const string outputPath = "merged.jpg";
 
-        // Verify that all source images are present
+        // Ensure the source images exist
         if (!File.Exists(imgPath1) || !File.Exists(imgPath2) || !File.Exists(imgPath3))
         {
-            Console.Error.WriteLine("One or more input image files were not found.");
+            Console.Error.WriteLine("One or more input images not found.");
             return;
         }
 
-        // Open the three image streams inside nested using blocks for deterministic disposal
-        using (FileStream stream1 = File.OpenRead(imgPath1))
-        using (FileStream stream2 = File.OpenRead(imgPath2))
-        using (FileStream stream3 = File.OpenRead(imgPath3))
+        // Open the three images as streams and collect them in a list
+        var streams = new List<Stream>
         {
-            // Prepare the list of image streams required by PdfConverter.MergeImages
-            List<Stream> imageStreams = new List<Stream> { stream1, stream2, stream3 };
+            File.OpenRead(imgPath1),
+            File.OpenRead(imgPath2),
+            File.OpenRead(imgPath3)
+        };
 
-            // Merge the three images vertically into a single JPEG image stream
-            // MergeImages is a static method, so call it on the type name.
-            using (Stream mergedStream = PdfConverter.MergeImages(
-                imageStreams,               // List of source image streams
-                ImageFormat.Jpeg,          // Desired output format (Aspose.Pdf.Drawing.ImageFormat)
-                ImageMergeMode.Vertical,   // Stack images top‑to‑bottom
-                null,                      // Optional width – let Aspose decide
-                null))                     // Optional height – let Aspose decide
+        try
+        {
+            // MergeImages is a static method:
+            //   PdfConverter.MergeImages(List<Stream> images, Aspose.Pdf.Drawing.ImageFormat format,
+            //                            ImageMergeMode mode, int? horizontalSize, int? verticalSize) -> Stream
+            // We want JPEG output, vertical stacking, and default spacing (null, null).
+            using (Stream merged = PdfConverter.MergeImages(
+                       streams,
+                       AsposeImageFormat.Jpeg,
+                       ImageMergeMode.Vertical,
+                       null,
+                       null))
+            using (FileStream outFile = File.Create(outputPath))
             {
-                // Save the merged JPEG stream to a file
-                using (FileStream outFile = File.Create(outputPath))
-                {
-                    mergedStream.CopyTo(outFile);
-                }
+                merged.CopyTo(outFile);
             }
-        }
 
-        Console.WriteLine($"Merged image saved to '{outputPath}'.");
+            Console.WriteLine($"Merged image saved to '{outputPath}'.");
+        }
+        finally
+        {
+            // Dispose the input streams regardless of success/failure
+            foreach (var s in streams)
+                s.Dispose();
+        }
     }
 }

@@ -1,69 +1,63 @@
 // Merge Multiple Images Horizontally into a JPEG
 //
-// Demonstrates how to combine several image streams into a single JPEG image arranged side‑by‑side
-// using Aspose.Pdf's PdfConverter.MergeImages method.
+// Demonstrates how to merge several image streams into a single JPEG image using Aspose.Pdf's
+// PdfConverter.MergeImages with a horizontal layout and save the result to a file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
-using System.IO;
 using System.Collections.Generic;
-using Aspose.Pdf.Facades;          // PdfConverter, ImageMergeMode
-using Aspose.Pdf.Drawing;          // ImageFormat
+using System.IO;
+using Aspose.Pdf.Facades;
+using Aspose.Pdf.Drawing; // ImageFormat, ImageMergeMode
 
 class Program
 {
     static void Main()
     {
-        // Input image file paths – replace with your actual image locations
-        string[] imagePaths = { "image1.jpg", "image2.png", "image3.bmp" };
-        // Output merged image path
-        const string outputPath = "merged_horizontal.jpg";
+        // Paths to source images
+        string[] imageFiles = { "image1.jpg", "image2.jpg", "image3.jpg" };
+        string outputPath = "merged.jpg";
 
-        // Validate that all input files exist
-        foreach (string path in imagePaths)
+        // Verify that all source images exist
+        foreach (var path in imageFiles)
         {
             if (!File.Exists(path))
             {
-                Console.Error.WriteLine($"Input file not found: {path}");
+                Console.Error.WriteLine($"File not found: {path}");
                 return;
             }
         }
 
-        // Prepare a collection of streams for the images
+        // Open each image as a read‑only stream
         List<Stream> imageStreams = new List<Stream>();
         try
         {
-            foreach (string path in imagePaths)
+            foreach (var path in imageFiles)
             {
-                // Open each image as a read‑only FileStream
                 imageStreams.Add(File.OpenRead(path));
             }
 
-            // Merge the images using the static MergeImages method.
-            // The method returns a Stream that contains the merged image.
-            using (Stream mergedStream = PdfConverter.MergeImages(
-                       imageStreams,
-                       ImageFormat.Jpeg,          // output format
-                       ImageMergeMode.Horizontal, // merge direction
-                       null,                       // optional horizontal spacing (null = default)
-                       null))                      // optional vertical spacing (null = default)
+            // MergeImages is a static method that returns a Stream containing the merged image.
+            using (Stream merged = PdfConverter.MergeImages(
+                imageStreams,
+                ImageFormat.Jpeg,          // Aspose.Pdf.Drawing.ImageFormat
+                ImageMergeMode.Horizontal, // merge direction
+                null,                       // optional horizontal size (null = default)
+                null))                      // optional vertical size (null = default)
+            using (FileStream outFile = File.Create(outputPath))
             {
-                // Write the merged image to a file
-                using (FileStream file = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
-                {
-                    mergedStream.CopyTo(file);
-                }
+                merged.CopyTo(outFile);
             }
 
             Console.WriteLine($"Merged image saved to '{outputPath}'.");
         }
         finally
         {
-            // Ensure all streams are closed even if an exception occurs
-            foreach (Stream s in imageStreams)
+            // Ensure all opened streams are properly closed
+            foreach (var stream in imageStreams)
             {
-                s.Dispose();
+                stream.Dispose();
             }
         }
     }

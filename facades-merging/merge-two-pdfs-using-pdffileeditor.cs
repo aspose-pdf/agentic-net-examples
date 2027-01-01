@@ -1,9 +1,9 @@
-// Merge Two PDFs Using PdfFileEditor
+// Merge Two PDFs Using FileStreams
 //
-// Demonstrates opening two PDF files as streams, concatenating them with
-// Aspose.Pdf.Facades.PdfFileEditor, and saving the merged PDF to disk.
+// Shows how to open two PDF files as FileStream objects, concatenate them with
+// PdfFileEditor.Concatenate, and write the merged PDF to disk.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -17,28 +17,22 @@ class Program
         const string inputPath2 = "second.pdf";
         const string outputPath = "merged.pdf";
 
-        // Verify that the source files exist
-        if (!File.Exists(inputPath1))
+        if (!File.Exists(inputPath1) || !File.Exists(inputPath2))
         {
-            Console.Error.WriteLine($"File not found: {inputPath1}");
-            return;
-        }
-        if (!File.Exists(inputPath2))
-        {
-            Console.Error.WriteLine($"File not found: {inputPath2}");
+            Console.Error.WriteLine("One or both input files not found.");
             return;
         }
 
-        // Open the source PDFs as read‑only streams and the destination as a writeable stream
-        using (FileStream stream1 = File.OpenRead(inputPath1))
-        using (FileStream stream2 = File.OpenRead(inputPath2))
-        using (FileStream outStream = File.Create(outputPath))
+        // Open the source PDFs as FileStreams and the destination as a write stream
+        using (FileStream source1 = new FileStream(inputPath1, FileMode.Open, FileAccess.Read))
+        using (FileStream source2 = new FileStream(inputPath2, FileMode.Open, FileAccess.Read))
+        using (FileStream output = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
         {
-            // PdfFileEditor does not implement IDisposable, so it is instantiated without a using block
+            // PdfFileEditor does NOT implement IDisposable, so it is not wrapped in a using block
             PdfFileEditor editor = new PdfFileEditor();
 
-            // Concatenate the two input streams into the output stream
-            editor.Concatenate(new Stream[] { stream1, stream2 }, outStream);
+            // Concatenate the two PDF streams into the output stream
+            editor.Concatenate(new Stream[] { source1, source2 }, output);
         }
 
         Console.WriteLine($"Merged PDF saved to '{outputPath}'.");

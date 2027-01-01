@@ -1,9 +1,9 @@
-// Concatenate PDFs and Insert a Blank Page
+// Merge PDFs and Insert a Blank Page
 //
-// Demonstrates how to merge two PDF files using PdfFileEditor, then load the merged document,
+// Demonstrates how to concatenate two PDF files using PdfFileEditor, then load the merged document,
 // insert a blank page at its midpoint, and save the final PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,58 +14,37 @@ class Program
 {
     static void Main()
     {
-        // Input PDF files to be concatenated
-        const string pdf1Path = "first.pdf";
-        const string pdf2Path = "second.pdf";
-
-        // Path for the intermediate merged PDF
+        const string pdfPath1   = "first.pdf";
+        const string pdfPath2   = "second.pdf";
         const string mergedPath = "merged_temp.pdf";
+        const string finalPath  = "final_output.pdf";
 
-        // Final output PDF with a blank page inserted in the middle
-        const string outputPath = "final_output.pdf";
-
-        // Verify input files exist
-        if (!File.Exists(pdf1Path) || !File.Exists(pdf2Path))
+        // Verify source files exist
+        if (!File.Exists(pdfPath1) || !File.Exists(pdfPath2))
         {
-            Console.Error.WriteLine("One or both input PDF files are missing.");
+            Console.Error.WriteLine("One or both source PDF files are missing.");
             return;
         }
 
-        // -------------------------------------------------
-        // Step 1: Concatenate the two PDFs using PdfFileEditor
-        // -------------------------------------------------
-        // PdfFileEditor does NOT implement IDisposable – do NOT wrap it in a using block.
+        // Concatenate the two PDFs using PdfFileEditor (no using – not IDisposable)
         PdfFileEditor editor = new PdfFileEditor();
-        editor.Concatenate(pdf1Path, pdf2Path, mergedPath);
+        editor.Concatenate(pdfPath1, pdfPath2, mergedPath);
 
-        // -------------------------------------------------
-        // Step 2: Load the merged PDF, insert a blank page in the middle, and save
-        // -------------------------------------------------
+        // Load the concatenated document, insert a blank page in the middle, and save
         using (Document doc = new Document(mergedPath))
         {
-            // Aspose.Pdf uses 1‑based page indexing.
-            // Calculate the position after which the blank page will be inserted.
-            int middlePosition = (doc.Pages.Count / 2) + 1; // Insert after half of the pages
+            // Aspose.Pdf uses 1‑based page indexing
+            int middleIndex = (doc.Pages.Count / 2) + 1; // position after the first half
+            // Insert a new blank page at the calculated position (Pages.Insert creates a blank page)
+            doc.Pages.Insert(middleIndex);
 
-            // Insert a new blank page at the calculated position.
-            // The overload without a Page argument creates an empty page automatically.
-            doc.Pages.Insert(middlePosition);
-
-            // Save the final PDF.
-            doc.Save(outputPath);
+            // Save the final PDF
+            doc.Save(finalPath);
         }
 
         // Optional: clean up the temporary merged file
-        try
-        {
-            if (File.Exists(mergedPath))
-                File.Delete(mergedPath);
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Could not delete temporary file: {ex.Message}");
-        }
+        try { File.Delete(mergedPath); } catch { /* ignore cleanup errors */ }
 
-        Console.WriteLine($"PDFs concatenated and blank page inserted. Output saved to '{outputPath}'.");
+        Console.WriteLine($"PDFs concatenated and blank page inserted. Output saved to '{finalPath}'.");
     }
 }

@@ -1,53 +1,62 @@
-// Merge Multiple Images Vertically into JPEG
+// Merge Multiple Images Vertically into a JPEG
 //
-// Shows how to merge three image streams vertically using PdfConverter.MergeImages and save the
-// result as a JPEG file.
+// Demonstrates how to open three image streams, merge them vertically using
+// PdfConverter.MergeImages, and save the resulting JPEG image to disk.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Aspose.Pdf.Drawing; // ImageFormat, ImageMergeMode
-using Aspose.Pdf.Facades;
+using Aspose.Pdf.Facades;          // PdfConverter, ImageMergeMode
+using Aspose.Pdf.Drawing;          // ImageFormat (Aspose enum)
 
 class Program
 {
     static void Main()
     {
+        // Paths to the source images
         const string imgPath1 = "image1.jpg";
         const string imgPath2 = "image2.jpg";
         const string imgPath3 = "image3.jpg";
-        const string outputPath = "merged_vertical.jpg";
 
+        // Output merged image path
+        const string outputPath = "merged.jpg";
+
+        // Verify that all source images exist
         if (!File.Exists(imgPath1) || !File.Exists(imgPath2) || !File.Exists(imgPath3))
         {
-            Console.Error.WriteLine("One or more source images are missing.");
+            Console.Error.WriteLine("One or more source image files are missing.");
             return;
         }
 
-        // Open the image files as streams
-        using (FileStream stream1 = File.OpenRead(imgPath1))
-        using (FileStream stream2 = File.OpenRead(imgPath2))
-        using (FileStream stream3 = File.OpenRead(imgPath3))
+        // Open the three image streams
+        var streams = new List<Stream>
         {
-            // Prepare the list of image streams
-            List<Stream> imageStreams = new List<Stream> { stream1, stream2, stream3 };
+            File.OpenRead(imgPath1),
+            File.OpenRead(imgPath2),
+            File.OpenRead(imgPath3)
+        };
 
-            // Merge the three images vertically using the static PdfConverter.MergeImages method
-            using (Stream mergedStream = PdfConverter.MergeImages(
-                imageStreams,               // List of input image streams
-                ImageFormat.Jpeg,          // Output format (Aspose.Pdf.Drawing.ImageFormat)
-                ImageMergeMode.Vertical,   // Stack images vertically
-                null,                      // horizontal spacing (optional, use default)
-                null))                     // vertical spacing (optional, use default)
+        try
+        {
+            // Merge the images vertically. The method is static and returns a Stream.
+            // Pass null for horizontalSize and verticalSize to use defaults.
+            using (Stream merged = PdfConverter.MergeImages(
+                       streams,
+                       ImageFormat.Jpeg,
+                       ImageMergeMode.Vertical,
+                       null,
+                       null))
+            using (FileStream outFile = File.Create(outputPath))
             {
-                // Write the merged image to the output file
-                using (FileStream outFile = File.Create(outputPath))
-                {
-                    mergedStream.CopyTo(outFile);
-                }
+                merged.CopyTo(outFile);
             }
+        }
+        finally
+        {
+            // Ensure all input streams are closed
+            foreach (var s in streams) s.Dispose();
         }
 
         Console.WriteLine($"Merged image saved to '{outputPath}'.");

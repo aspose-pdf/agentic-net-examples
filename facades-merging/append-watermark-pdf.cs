@@ -1,48 +1,48 @@
 // Append Watermark PDF to Existing PDF
 //
-// Demonstrates verifying input files and using Aspose.Pdf.Facades.PdfFileEditor to concatenate a
-// source PDF with a single‑page watermark PDF, saving the combined result.
+// Shows how to load two PDFs with Aspose.Pdf, append all pages of a watermark PDF to the end of
+// another PDF, and save the combined document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        const string sourcePdfPath = "source.pdf";        // original document
-        const string watermarkPdfPath = "watermark.pdf"; // PDF containing the watermark (single page)
-        const string outputPdfPath = "combined.pdf";    // result with watermark appended
+        const string inputPath     = "input.pdf";      // original PDF
+        const string watermarkPath = "watermark.pdf";  // PDF to append as watermark
+        const string outputPath    = "combined.pdf";   // result file
 
-        // Verify that input files exist
-        if (!File.Exists(sourcePdfPath))
+        // Verify that both source files exist
+        if (!File.Exists(inputPath) || !File.Exists(watermarkPath))
         {
-            Console.Error.WriteLine($"Source PDF not found: {sourcePdfPath}");
-            return;
-        }
-        if (!File.Exists(watermarkPdfPath))
-        {
-            Console.Error.WriteLine($"Watermark PDF not found: {watermarkPdfPath}");
+            Console.Error.WriteLine("Input PDF or watermark PDF not found.");
             return;
         }
 
         try
         {
-            // PdfFileEditor does NOT implement IDisposable; do NOT wrap in using
-            PdfFileEditor editor = new PdfFileEditor();
+            // Load both PDFs inside using blocks for deterministic disposal
+            using (Document target = new Document(inputPath))
+            using (Document watermark = new Document(watermarkPath))
+            {
+                // Append all pages from the watermark document to the end of the target document.
+                // Pages are 1‑based; inserting at Count+1 places them after the last page.
+                target.Pages.Insert(target.Pages.Count + 1, watermark.Pages);
 
-            // Use Concatenate (available in all recent Aspose.PDF versions) to merge the source PDF
-            // and the watermark PDF (single‑page) into a new file.
-            editor.Concatenate(new[] { sourcePdfPath, watermarkPdfPath }, outputPdfPath);
+                // Save the combined document
+                target.Save(outputPath);
+            }
 
-            Console.WriteLine($"Watermark appended successfully. Output saved to '{outputPdfPath}'.");
+            Console.WriteLine($"Combined PDF saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error during PDF append: {ex.Message}");
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

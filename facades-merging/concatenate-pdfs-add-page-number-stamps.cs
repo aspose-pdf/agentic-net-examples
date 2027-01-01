@@ -1,69 +1,83 @@
 // Concatenate PDFs and Add Page Number Stamps
 //
-// Shows how to merge two PDF files using PdfFileEditor and then stamp each page with its page
-// number using TextStamp.
+// Demonstrates how to merge two PDF files using PdfFileEditor, then iterate through the combined
+// document to stamp each page with its page number, and finally save the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Text; // for TextState, FontStyles
 
 class Program
 {
     static void Main()
     {
-        const string pdf1 = "first.pdf";
-        const string pdf2 = "second.pdf";
-        const string mergedPath = "merged.pdf";
-        const string finalPath = "final.pdf";
+        // Input PDF files to concatenate
+        const string firstPdf  = "first.pdf";
+        const string secondPdf = "second.pdf";
 
-        // Ensure both source PDFs exist
-        if (!File.Exists(pdf1) || !File.Exists(pdf2))
+        // Intermediate file after concatenation
+        const string concatenatedPdf = "concatenated.pdf";
+
+        // Final output file with page-number stamps
+        const string outputPdf = "final_stamped.pdf";
+
+        // Verify input files exist
+        if (!File.Exists(firstPdf) || !File.Exists(secondPdf))
         {
-            Console.Error.WriteLine("One or both input PDF files were not found.");
+            Console.Error.WriteLine("One or both input PDF files are missing.");
             return;
         }
 
-        // Concatenate the two PDFs using PdfFileEditor (it does NOT implement IDisposable)
-        PdfFileEditor editor = new PdfFileEditor();
-        editor.Concatenate(pdf1, pdf2, mergedPath);
-
-        // Open the concatenated document for further processing
-        using (Document doc = new Document(mergedPath))
+        try
         {
-            // Add a page‑number stamp to each page
-            for (int i = 1; i <= doc.Pages.Count; i++)
+            // ---------- Concatenate PDFs using PdfFileEditor ----------
+            // PdfFileEditor does NOT implement IDisposable; do NOT wrap in using.
+            PdfFileEditor editor = new PdfFileEditor();
+            editor.Concatenate(firstPdf, secondPdf, concatenatedPdf);
+            // -----------------------------------------------------------
+
+            // ---------- Add page-number stamp to each page ----------
+            // Load the concatenated PDF for further processing.
+            using (Document doc = new Document(concatenatedPdf))
             {
-                // Create a text stamp containing the page number
-                TextStamp pageNumberStamp = new TextStamp(i.ToString())
+                // Iterate pages (1‑based indexing)
+                for (int i = 1; i <= doc.Pages.Count; i++)
                 {
-                    // Position the stamp at the bottom‑right corner using margin properties
-                    HorizontalAlignment = HorizontalAlignment.Right,
-                    VerticalAlignment   = VerticalAlignment.Bottom,
-                    RightMargin = 10,
-                    BottomMargin = 10,
+                    // Create a TextStamp showing the current page number
+                    TextStamp pageNumberStamp = new TextStamp($"Page {i}")
+                    {
+                        // Position the stamp at the bottom‑center of the page
+                        HorizontalAlignment = HorizontalAlignment.Center,
+                        VerticalAlignment   = VerticalAlignment.Bottom,
+                        // Optional: adjust margin from the bottom edge
+                        BottomMargin = 10
+                    };
 
-                    // Visual appearance
-                    Background = false,
-                    Opacity    = 0.5
-                };
+                    // Add the stamp to the current page
+                    doc.Pages[i].AddStamp(pageNumberStamp);
+                }
 
-                // TextState is read‑only – modify the existing instance instead of assigning a new one
-                pageNumberStamp.TextState.FontSize = 12;
-                pageNumberStamp.TextState.FontStyle = FontStyles.Bold;
-                pageNumberStamp.TextState.ForegroundColor = Aspose.Pdf.Color.Black;
-
-                // Apply the stamp to the current page
-                doc.Pages[i].AddStamp(pageNumberStamp);
+                // Save the final PDF with stamps
+                doc.Save(outputPdf);
             }
+            // -------------------------------------------------------
 
-            // Save the final PDF with page numbers
-            doc.Save(finalPath);
+            Console.WriteLine($"Successfully created stamped PDF: '{outputPdf}'");
         }
-
-        Console.WriteLine($"Concatenated PDF with page numbers saved to '{finalPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
+        finally
+        {
+            // Clean up the intermediate file if desired
+            if (File.Exists(concatenatedPdf))
+            {
+                try { File.Delete(concatenatedPdf); } catch { /* ignore cleanup errors */ }
+            }
+        }
     }
 }

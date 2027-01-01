@@ -1,15 +1,15 @@
 // Merge Images Horizontally into a JPEG
 //
-// Creates a list of image streams, merges them side‑by‑side using PdfConverter.MergeImages with
-// ImageMergeMode.Horizontal, and saves the combined JPEG image to disk.
+// Shows how to load image files as streams, merge them horizontally using PdfConverter.MergeImages,
+// and save the resulting JPEG image to disk.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
-using System.IO;
 using System.Collections.Generic;
-using Aspose.Pdf.Facades;          // PdfConverter, ImageMergeMode
-using Aspose.Pdf.Drawing;          // ImageFormat
+using System.IO;
+using Aspose.Pdf.Facades;
+using Aspose.Pdf.Drawing; // ImageFormat enum lives here
 
 class Program
 {
@@ -17,52 +17,49 @@ class Program
     {
         // Paths to the source image files
         string[] imagePaths = { "image1.jpg", "image2.png", "image3.bmp" };
-        // Output JPEG file
-        const string outputPath = "merged_horizontal.jpg";
-
-        // Verify that all source images exist
-        foreach (string path in imagePaths)
-        {
-            if (!File.Exists(path))
-            {
-                Console.Error.WriteLine($"File not found: {path}");
-                return;
-            }
-        }
 
         // Create a list of streams for the images
-        List<Stream> imageStreams = new List<Stream>();
+        var imageStreams = new List<Stream>();
         try
         {
             foreach (string path in imagePaths)
             {
-                // Open each file for reading and add its stream to the list
+                if (!File.Exists(path))
+                {
+                    Console.Error.WriteLine($"File not found: {path}");
+                    continue;
+                }
+                // Open each image file as a read‑only stream
                 imageStreams.Add(File.OpenRead(path));
             }
 
-            // Merge the images horizontally using the static MergeImages method
-            using (Stream mergedStream = PdfConverter.MergeImages(
-                imageStreams,
-                ImageFormat.Jpeg,
-                ImageMergeMode.Horizontal,
-                null,
-                null))
+            if (imageStreams.Count == 0)
             {
-                // Write the merged JPEG data to disk
-                using (FileStream file = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
-                {
-                    mergedStream.CopyTo(file);
-                }
+                Console.Error.WriteLine("No valid images were found to merge.");
+                return;
             }
 
-            Console.WriteLine($"Merged image saved to '{outputPath}'.");
+            // Merge the images horizontally using PdfConverter.
+            // MergeImages is a static method that returns a Stream.
+            using (Stream merged = PdfConverter.MergeImages(
+                       imageStreams,
+                       ImageFormat.Jpeg,          // Aspose.Pdf.Drawing.ImageFormat
+                       ImageMergeMode.Horizontal,
+                       null,                      // optional target width (null = original)
+                       null))                     // optional target height (null = original)
+            using (FileStream outFile = File.Create("merged.jpg"))
+            {
+                merged.CopyTo(outFile);
+            }
+
+            Console.WriteLine("Merged image saved to 'merged.jpg'.");
         }
         finally
         {
-            // Ensure all opened streams are properly disposed
-            foreach (Stream s in imageStreams)
+            // Ensure all streams are properly disposed
+            foreach (var stream in imageStreams)
             {
-                s.Dispose();
+                stream.Dispose();
             }
         }
     }

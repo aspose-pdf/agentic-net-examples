@@ -1,9 +1,9 @@
 // Concatenate PDFs and Insert Cover Page
 //
-// Demonstrates merging two PDF files and then prepending a cover PDF using Aspose.Pdf's
-// PdfFileEditor and Document page insertion.
+// Demonstrates merging two PDFs into a single document and then prepending a cover PDF using
+// Aspose.Pdf's PdfFileEditor.Insert method.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,49 +15,49 @@ class Program
     static void Main()
     {
         // Input PDF files
-        const string firstPdf  = "first.pdf";
-        const string secondPdf = "second.pdf";
-        const string coverPdf  = "cover.pdf";
+        const string coverPdf   = "cover.pdf";
+        const string firstPdf   = "first.pdf";
+        const string secondPdf  = "second.pdf";
 
         // Intermediate and final output files
-        const string tempConcat = "temp_concat.pdf";
-        const string finalPdf   = "final.pdf";
+        const string combinedPdf = "combined.pdf";
+        const string finalPdf    = "final.pdf";
 
         // Verify that all source files exist
-        if (!File.Exists(firstPdf) || !File.Exists(secondPdf) || !File.Exists(coverPdf))
-        {
-            Console.Error.WriteLine("One or more input files are missing.");
-            return;
-        }
+        if (!File.Exists(coverPdf))   { Console.Error.WriteLine($"Missing: {coverPdf}");   return; }
+        if (!File.Exists(firstPdf))   { Console.Error.WriteLine($"Missing: {firstPdf}");   return; }
+        if (!File.Exists(secondPdf))  { Console.Error.WriteLine($"Missing: {secondPdf}");  return; }
 
         try
         {
-            // PdfFileEditor does NOT implement IDisposable – do NOT wrap it in a using block
-            PdfFileEditor editor = new PdfFileEditor();
+            // PdfFileEditor does NOT implement IDisposable – do NOT wrap in using
+            var editor = new PdfFileEditor();
 
-            // 1) Concatenate the two PDFs into a temporary file
-            editor.Concatenate(new[] { firstPdf, secondPdf }, tempConcat);
+            // Step 1: Concatenate firstPdf and secondPdf into a temporary file
+            editor.Concatenate(firstPdf, secondPdf, combinedPdf);
 
-            // 2) Load the concatenated PDF and the cover PDF as Document objects
-            Document concatenatedDoc = new Document(tempConcat);
-            Document coverDoc = new Document(coverPdf);
+            // Determine how many pages the cover PDF has (we will insert all of them)
+            int coverPageCount;
+            using (var tmp = new Document(coverPdf))
+                coverPageCount = tmp.Pages.Count;
 
-            // 3) Insert the cover pages at the beginning (page number 1)
-            //    Pages.Insert takes the target page number (1‑based) and a PageCollection to insert.
-            concatenatedDoc.Pages.Insert(1, coverDoc.Pages);
+            // Step 2: Insert the cover pages at the beginning (page number 1) of the combined PDF
+            // Insert(string inputFile, int insertLocation, string sourceFile, int startPage, int endPage, string outputFile)
+            editor.Insert(combinedPdf, 1, coverPdf, 1, coverPageCount, finalPdf);
 
-            // 4) Save the final result
-            concatenatedDoc.Save(finalPdf);
-
-            // Optional: clean up the intermediate file
-            if (File.Exists(tempConcat))
-                File.Delete(tempConcat);
-
-            Console.WriteLine($"Successfully created '{finalPdf}'.");
+            Console.WriteLine($"Successfully created '{finalPdf}' with cover page inserted.");
         }
         catch (Exception ex)
         {
             Console.Error.WriteLine($"Error: {ex.Message}");
+        }
+        finally
+        {
+            // Clean up the intermediate file if desired
+            if (File.Exists(combinedPdf))
+            {
+                try { File.Delete(combinedPdf); } catch { /* ignore cleanup errors */ }
+            }
         }
     }
 }

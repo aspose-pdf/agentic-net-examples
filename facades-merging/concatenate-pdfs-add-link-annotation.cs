@@ -1,84 +1,80 @@
-// Concatenate PDFs and Add Internal Link Annotation
+// Concatenate PDFs and Add Internal Link
 //
-// Demonstrates how to merge two PDF files using PdfFileEditor, set a unique suffix for temporary
-// files, and add a link annotation on page 2 that navigates to page 5 of the merged document.
+// Shows how to merge two PDF files using PdfFileEditor, set a unique suffix for temporary files,
+// and add a clickable link on page 2 that jumps to page 5.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Annotations; // Actions, Destination, GoToAction, Border, etc.
 
 class Program
 {
     static void Main()
     {
-        // Input PDF files to concatenate
-        const string firstPdf  = "first.pdf";
-        const string secondPdf = "second.pdf";
+        const string firstPdfPath = "first.pdf";
+        const string secondPdfPath = "second.pdf";
+        const string mergedPdfPath = "merged_temp.pdf";
+        const string finalPdfPath = "final.pdf";
 
-        // Path for the intermediate merged PDF
-        const string mergedPdf = "merged.pdf";
-
-        // Path for the final PDF with the link annotation
-        const string finalPdf = "final.pdf";
-
-        // Verify input files exist
-        if (!File.Exists(firstPdf) || !File.Exists(secondPdf))
+        // Verify source files exist
+        if (!File.Exists(firstPdfPath))
         {
-            Console.Error.WriteLine("One or both input PDF files are missing.");
+            Console.Error.WriteLine($"File not found: {firstPdfPath}");
+            return;
+        }
+        if (!File.Exists(secondPdfPath))
+        {
+            Console.Error.WriteLine($"File not found: {secondPdfPath}");
             return;
         }
 
-        // ------------------------------------------------------------
-        // 1. Concatenate the two PDFs using PdfFileEditor (non‑disposable)
-        // ------------------------------------------------------------
+        // -------------------------------------------------
+        // Concatenate using PdfFileEditor (no using block)
+        // -------------------------------------------------
         PdfFileEditor editor = new PdfFileEditor();
 
-        // Set a unique suffix that will be used for temporary files if needed
+        // Set a unique suffix pattern for any temporary files the editor may create
         editor.UniqueSuffix = "_%NUM%";
 
-        // Concatenate firstPdf and secondPdf into mergedPdf
-        // Overload accepts two source files and an output file
-        editor.Concatenate(firstPdf, secondPdf, mergedPdf);
+        // Concatenate the two PDFs into a temporary merged file
+        editor.Concatenate(firstPdfPath, secondPdfPath, mergedPdfPath);
 
-        // ------------------------------------------------------------
-        // 2. Open the merged PDF, add a link on page 2 that points to page 5
-        // ------------------------------------------------------------
-        using (Document doc = new Document(mergedPdf))
+        // -------------------------------------------------
+        // Add a link on page 2 that points to page 5
+        // -------------------------------------------------
+        using (Document doc = new Document(mergedPdfPath))
         {
             // Ensure the document has at least 5 pages after concatenation
             if (doc.Pages.Count < 5)
             {
-                Console.Error.WriteLine("The merged document does not contain enough pages for the link.");
+                Console.Error.WriteLine("The merged document does not contain at least 5 pages.");
                 return;
             }
 
-            // Page 2 (1‑based indexing)
-            Page pageTwo = doc.Pages[2];
-
-            // Define a rectangle area for the link annotation (coordinates in points)
-            // Fully qualified to avoid ambiguity with System.Drawing.Rectangle
+            // Define a rectangle where the link will be placed on page 2
+            // (llx, lly, urx, ury) – coordinates are in points
             Aspose.Pdf.Rectangle linkRect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
 
-            // Create a link annotation that navigates to page 5
-            LinkAnnotation link = new LinkAnnotation(pageTwo, linkRect);
+            // Create the link annotation on page 2
+            LinkAnnotation link = new LinkAnnotation(doc.Pages[2], linkRect);
 
-            // Destination page number (1‑based)
-            int targetPageNumber = 5;
+            // Set the action to go to page 5 (1‑based index)
+            link.Action = new GoToAction(doc.Pages[5]);
 
-            // Create a GoTo action pointing to the target page
-            link.Action = new GoToAction(targetPageNumber);
+            // Make the border invisible (set after construction to avoid unassigned variable error)
+            link.Border = new Border(link) { Width = 0 };
 
-            // Add the annotation to page 2
-            pageTwo.Annotations.Add(link);
+            // Add the annotation to the page
+            doc.Pages[2].Annotations.Add(link);
 
-            // Save the final PDF (overwrites or creates finalPdf)
-            doc.Save(finalPdf);
+            // Save the final PDF
+            doc.Save(finalPdfPath);
         }
 
-        Console.WriteLine($"PDFs concatenated and link added. Output saved to '{finalPdf}'.");
+        Console.WriteLine($"PDF concatenated and link added. Output saved to '{finalPdfPath}'.");
     }
 }

@@ -1,13 +1,12 @@
-// Merge PDFs in a Folder with PdfFileEditor (CopyOutlines Disabled)
+// Concatenate PDFs from a Folder Using PdfFileEditor
 //
-// Demonstrates how to gather all PDF files from a directory, disable copying of outlines, and
-// concatenate them into a single PDF using Aspose.Pdf.Facades.PdfFileEditor.
+// Demonstrates how to merge all PDF files in a specified directory into a single document with
+// Aspose.Pdf.Facades.PdfFileEditor, disabling outline copying.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Linq;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -15,36 +14,34 @@ class Program
     static void Main()
     {
         // Folder containing the PDFs to merge
-        const string folderPath = "pdfs";
+        const string inputFolder = "pdfs";
         // Path for the merged output PDF
-        const string outputPath = "merged.pdf";
+        const string outputPdf = "merged.pdf";
 
-        if (!Directory.Exists(folderPath))
+        // Verify the input folder exists
+        if (!Directory.Exists(inputFolder))
         {
-            Console.Error.WriteLine($"Folder not found: {folderPath}");
+            Console.Error.WriteLine($"Folder not found: {inputFolder}");
             return;
         }
 
-        // Collect all PDF files in the folder, sorted alphabetically
-        string[] pdfFiles = Directory.GetFiles(folderPath, "*.pdf")
-                                     .OrderBy(f => f)
-                                     .ToArray();
-
-        if (pdfFiles.Length == 0)
+        // Collect all PDF files in the folder (alphabetical order)
+        string[] sourceFiles = Directory.GetFiles(inputFolder, "*.pdf");
+        if (sourceFiles.Length == 0)
         {
             Console.Error.WriteLine("No PDF files found to merge.");
             return;
         }
 
-        // PdfFileEditor does NOT implement IDisposable, so no using block is needed
+        // PdfFileEditor does NOT implement IDisposable, so no using block
         PdfFileEditor editor = new PdfFileEditor();
 
-        // Do not copy outlines (bookmarks) from the source PDFs into the merged document
+        // Do not copy outlines/bookmarks from the source PDFs into the merged document
         editor.CopyOutlines = false;
 
         // Concatenate the PDFs into a single file
-        editor.Concatenate(pdfFiles, outputPath);
+        editor.Concatenate(sourceFiles, outputPdf);
 
-        Console.WriteLine($"Merged PDF saved to '{outputPath}'.");
+        Console.WriteLine($"Merged PDF saved to '{outputPdf}'.");
     }
 }

@@ -1,29 +1,29 @@
-// Merge PDFs and Apply a Text Stamp
+// Concatenate PDFs and Apply Text Stamp
 //
-// Demonstrates how to concatenate multiple PDF files using PdfFileEditor, add a red "Confidential"
-// text stamp to the first page, and save the resulting document.
+// Demonstrates how to merge multiple PDF files using PdfFileEditor and then add a semi‑transparent
+// text stamp to the first page of the merged document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Text;
+using Aspose.Pdf.Text; // for TextState
 
 class Program
 {
     static void Main()
     {
         // Input PDF files to concatenate
-        string[] sourceFiles = { "doc1.pdf", "doc2.pdf", "doc3.pdf" };
-        // Path for the intermediate merged PDF
-        string mergedPath = "merged.pdf";
-        // Final output PDF with the text stamp
-        string outputPath = "final_output.pdf";
+        string[] pdfFiles = { "doc1.pdf", "doc2.pdf", "doc3.pdf" };
+        // Path for the intermediate concatenated PDF
+        const string concatenatedPath = "merged.pdf";
+        // Final output PDF with the text stamp applied
+        const string finalOutputPath = "final_output.pdf";
 
         // Verify that all source files exist
-        foreach (string file in sourceFiles)
+        foreach (string file in pdfFiles)
         {
             if (!File.Exists(file))
             {
@@ -32,37 +32,40 @@ class Program
             }
         }
 
-        // Concatenate PDFs using PdfFileEditor (does NOT implement IDisposable)
+        // -------------------------------------------------
+        // 1. Concatenate PDFs using PdfFileEditor (no using needed)
+        // -------------------------------------------------
         PdfFileEditor editor = new PdfFileEditor();
-        editor.Concatenate(sourceFiles, mergedPath);
+        // Concatenate accepts an array of file paths and the destination path
+        editor.Concatenate(pdfFiles, concatenatedPath);
 
-        // Add a text stamp on the first page of the merged PDF
-        using (Document doc = new Document(mergedPath))
+        // -------------------------------------------------
+        // 2. Load the concatenated PDF, add a text stamp on page 1, and save
+        // -------------------------------------------------
+        using (Document doc = new Document(concatenatedPath))
         {
             // Create a text stamp
             TextStamp stamp = new TextStamp("Confidential")
             {
-                // Position the stamp (coordinates are in points; origin is bottom-left)
-                // Here we place it near the top-left corner
-                HorizontalAlignment = HorizontalAlignment.Left,
+                // Position the stamp at the top‑right corner of the page
+                HorizontalAlignment = HorizontalAlignment.Right,
                 VerticalAlignment   = VerticalAlignment.Top,
-                // Optional offset from the alignment point
-                XIndent = 20,
-                YIndent = 20
+                // Make the stamp semi‑transparent
+                Opacity = 0.5,
+                // Enable background for the stamp
+                Background = true
             };
 
-            // Configure text appearance
-            stamp.TextState.FontSize = 24;
-            stamp.TextState.ForegroundColor = Aspose.Pdf.Color.Red;
-            stamp.TextState.FontStyle = FontStyles.Bold;
+            // Set background colour via the TextState (BackgroundColor property exists on TextState)
+            stamp.TextState.BackgroundColor = Aspose.Pdf.Color.Yellow;
 
-            // Apply the stamp to the first page (pages are 1‑based)
+            // Add the stamp to the first page (pages are 1‑based)
             doc.Pages[1].AddStamp(stamp);
 
             // Save the final PDF
-            doc.Save(outputPath);
+            doc.Save(finalOutputPath);
         }
 
-        Console.WriteLine($"PDFs concatenated and stamped successfully: {outputPath}");
+        Console.WriteLine($"PDFs concatenated and stamped successfully: {finalOutputPath}");
     }
 }

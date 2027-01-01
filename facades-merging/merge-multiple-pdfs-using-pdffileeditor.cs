@@ -1,10 +1,9 @@
-// Merge Multiple PDFs Using PdfFileEditor and MemoryStream
+// Concatenate Multiple PDFs Using MemoryStreams
 //
-// Demonstrates how to concatenate three PDF files by feeding their streams to
-// PdfFileEditor.Concatenate, storing the result in a MemoryStream, and saving the merged document
-// to disk.
+// Shows how to load three PDF files into MemoryStream objects, merge them with
+// Aspose.Pdf.Facades.PdfFileEditor, and write the combined PDF to disk.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,41 +13,53 @@ class Program
 {
     static void Main()
     {
-        // Paths to the source PDF files
-        string pdfPath1 = "file1.pdf";
-        string pdfPath2 = "file2.pdf";
-        string pdfPath3 = "file3.pdf";
+        // Paths to the three source PDF files
+        string[] sourcePaths = { "first.pdf", "second.pdf", "third.pdf" };
 
         // Verify that all source files exist
-        if (!File.Exists(pdfPath1) || !File.Exists(pdfPath2) || !File.Exists(pdfPath3))
+        foreach (string path in sourcePaths)
         {
-            Console.Error.WriteLine("One or more input PDF files were not found.");
-            return;
+            if (!File.Exists(path))
+            {
+                Console.Error.WriteLine($"Source file not found: {path}");
+                return;
+            }
         }
 
-        // Open the source PDFs as read‑only streams and prepare an output MemoryStream
-        using (FileStream stream1 = File.OpenRead(pdfPath1))
-        using (FileStream stream2 = File.OpenRead(pdfPath2))
-        using (FileStream stream3 = File.OpenRead(pdfPath3))
+        // Load each PDF into a MemoryStream (kept open for concatenation)
+        MemoryStream[] sourceStreams = new MemoryStream[sourcePaths.Length];
+        for (int i = 0; i < sourcePaths.Length; i++)
+        {
+            byte[] pdfBytes = File.ReadAllBytes(sourcePaths[i]);
+            sourceStreams[i] = new MemoryStream(pdfBytes);
+        }
+
+        // Prepare a MemoryStream that will receive the merged PDF
         using (MemoryStream mergedStream = new MemoryStream())
         {
-            // PdfFileEditor does not implement IDisposable, so it is not wrapped in a using block
+            // PdfFileEditor does NOT implement IDisposable, so it is not wrapped in a using block
             PdfFileEditor editor = new PdfFileEditor();
 
-            // Concatenate the three input streams into the MemoryStream
-            editor.Concatenate(new Stream[] { stream1, stream2, stream3 }, mergedStream);
+            // Concatenate the three source streams into the merged stream
+            editor.Concatenate(sourceStreams, mergedStream);
 
-            // Reset the position of the MemoryStream before reading its contents
+            // Reset the position to the beginning before writing out
             mergedStream.Position = 0;
 
             // Write the merged PDF from the MemoryStream to a physical file
-            string outputPath = "merged.pdf";
+            const string outputPath = "merged.pdf";
             using (FileStream fileOut = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
             {
                 mergedStream.CopyTo(fileOut);
             }
-
-            Console.WriteLine($"Merged PDF saved to '{outputPath}'.");
         }
+
+        // Dispose the source MemoryStreams now that they are no longer needed
+        foreach (MemoryStream ms in sourceStreams)
+        {
+            ms.Dispose();
+        }
+
+        Console.WriteLine("Merged PDF saved to 'merged.pdf'.");
     }
 }

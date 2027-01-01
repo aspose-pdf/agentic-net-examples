@@ -1,9 +1,9 @@
-// Concatenate Two PDFs with Aspose.Pdf
+// Concatenate Two PDFs into a Single Document
 //
-// Demonstrates how to merge two PDF files into a single document using Aspose.Pdf's PdfFileEditor
-// class and its Concatenate method.
+// Demonstrates how to merge two existing PDF files into one using Aspose.Pdf.Facades.PdfFileEditor
+// and write the result to a specified output directory.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,43 +13,30 @@ class Program
 {
     static void Main()
     {
-        // Input PDF files to be concatenated
-        const string firstPdfPath  = @"C:\Docs\first.pdf";
-        const string secondPdfPath = @"C:\Docs\second.pdf";
+        // Input PDF file paths
+        const string firstPdf = "first.pdf";
+        const string secondPdf = "second.pdf";
 
-        // Output directory and file
-        const string outputDir  = @"C:\Docs\Combined";
-        const string outputFile = "merged.pdf";
+        // Target directory and output file
+        const string outputDir = "Output";
+        string outputPdf = Path.Combine(outputDir, "merged.pdf");
+
+        // Verify that both source PDFs exist
+        if (!File.Exists(firstPdf) || !File.Exists(secondPdf))
+        {
+            Console.Error.WriteLine("Error: One or both source PDF files were not found.");
+            return;
+        }
 
         // Ensure the output directory exists
         Directory.CreateDirectory(outputDir);
-        string outputPath = Path.Combine(outputDir, outputFile);
 
-        // Validate input files
-        if (!File.Exists(firstPdfPath))
-        {
-            Console.Error.WriteLine($"File not found: {firstPdfPath}");
-            return;
-        }
-        if (!File.Exists(secondPdfPath))
-        {
-            Console.Error.WriteLine($"File not found: {secondPdfPath}");
-            return;
-        }
+        // PdfFileEditor does NOT implement IDisposable; instantiate directly
+        PdfFileEditor editor = new PdfFileEditor();
 
-        try
-        {
-            // PdfFileEditor does NOT implement IDisposable; do NOT use a using block
-            PdfFileEditor editor = new PdfFileEditor();
+        // Concatenate the two PDFs and write the result to the target path
+        editor.Concatenate(firstPdf, secondPdf, outputPdf);
 
-            // Concatenate the two PDFs into the target file
-            editor.Concatenate(firstPdfPath, secondPdfPath, outputPath);
-
-            Console.WriteLine($"PDFs concatenated successfully: {outputPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error during concatenation: {ex.Message}");
-        }
+        Console.WriteLine($"Successfully concatenated PDFs to: {outputPdf}");
     }
 }

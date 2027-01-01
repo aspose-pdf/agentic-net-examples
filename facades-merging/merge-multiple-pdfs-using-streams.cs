@@ -1,9 +1,9 @@
 // Merge Multiple PDFs Using Streams
 //
-// Shows how to open PDF files as read‑only streams, concatenate them with
+// Shows how to read PDF files into read‑only streams, concatenate them with
 // Aspose.Pdf.Facades.PdfFileEditor, and save the merged document to a new file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,11 +13,11 @@ class Program
 {
     static void Main()
     {
-        // Input PDF file paths
-        string[] pdfPaths = { "input1.pdf", "input2.pdf", "input3.pdf" };
+        // Paths of the PDF files to concatenate
+        string[] pdfPaths = { "first.pdf", "second.pdf", "third.pdf" };
 
-        // Validate that all input files exist
-        foreach (string path in pdfPaths)
+        // Verify that all input files exist
+        foreach (var path in pdfPaths)
         {
             if (!File.Exists(path))
             {
@@ -26,33 +26,33 @@ class Program
             }
         }
 
-        // Open each PDF as a read‑only FileStream and store in an array
-        Stream[] sourceStreams = new Stream[pdfPaths.Length];
+        // Open each PDF as a read‑only FileStream and store them in an array
+        Stream[] inputStreams = new Stream[pdfPaths.Length];
         try
         {
             for (int i = 0; i < pdfPaths.Length; i++)
             {
-                sourceStreams[i] = new FileStream(pdfPaths[i], FileMode.Open, FileAccess.Read);
+                inputStreams[i] = new FileStream(pdfPaths[i], FileMode.Open, FileAccess.Read);
             }
 
-            // Prepare the output stream where the concatenated PDF will be written
+            // Create the output stream for the merged PDF
             using (FileStream outputStream = new FileStream("merged.pdf", FileMode.Create, FileAccess.Write))
             {
-                // PdfFileEditor does NOT implement IDisposable – do NOT wrap it in a using block
+                // PdfFileEditor does NOT implement IDisposable; instantiate directly
                 PdfFileEditor editor = new PdfFileEditor();
 
                 // Concatenate the input streams into the output stream
-                editor.Concatenate(sourceStreams, outputStream);
+                editor.Concatenate(inputStreams, outputStream);
             }
 
-            Console.WriteLine("PDF files have been concatenated into 'merged.pdf'.");
+            Console.WriteLine("PDF files concatenated successfully to 'merged.pdf'.");
         }
         finally
         {
-            // Ensure all input streams are closed even if an exception occurs
-            foreach (Stream s in sourceStreams)
+            // Ensure all input streams are properly disposed
+            foreach (var stream in inputStreams)
             {
-                s?.Dispose();
+                stream?.Dispose();
             }
         }
     }

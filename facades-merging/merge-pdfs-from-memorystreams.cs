@@ -1,9 +1,9 @@
 // Merge PDFs from MemoryStreams using PdfFileEditor
 //
-// Shows how to load two PDF files into MemoryStream objects, concatenate them with
-// Aspose.Pdf.Facades.PdfFileEditor, and write the merged PDF to a stream or file.
+// Demonstrates how to load two PDF files into MemoryStream objects, concatenate them with
+// Aspose.Pdf.Facades.PdfFileEditor, and obtain the merged PDF in another MemoryStream.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,33 +24,26 @@ class Program
             return;
         }
 
-        // Load each PDF into a MemoryStream
-        MemoryStream ms1 = new MemoryStream(File.ReadAllBytes(pdfPath1));
-        MemoryStream ms2 = new MemoryStream(File.ReadAllBytes(pdfPath2));
-
-        // Ensure the streams are positioned at the beginning
-        ms1.Position = 0;
-        ms2.Position = 0;
-
-        // Prepare a MemoryStream to receive the merged result
-        MemoryStream mergedStream = new MemoryStream();
-
-        // PdfFileEditor does NOT implement IDisposable; instantiate directly
-        PdfFileEditor editor = new PdfFileEditor();
-
-        // Concatenate the two input streams into the output stream
-        editor.Concatenate(new Stream[] { ms1, ms2 }, mergedStream);
-
-        // Reset the position of the merged stream for further consumption
-        mergedStream.Position = 0;
-
-        // Optional: write the merged PDF to a physical file for verification
-        const string outputPath = "merged.pdf";
-        using (FileStream fileOut = File.Create(outputPath))
+        // Load the PDFs into memory streams
+        using (MemoryStream sourceStream1 = new MemoryStream(File.ReadAllBytes(pdfPath1)))
+        using (MemoryStream sourceStream2 = new MemoryStream(File.ReadAllBytes(pdfPath2)))
+        // Prepare an output memory stream to hold the merged result
+        using (MemoryStream mergedStream = new MemoryStream())
         {
-            mergedStream.CopyTo(fileOut);
-        }
+            // PdfFileEditor does NOT implement IDisposable, so it is not wrapped in a using block
+            PdfFileEditor editor = new PdfFileEditor();
 
-        Console.WriteLine($"Merged PDF saved to '{outputPath}'.");
+            // Concatenate the two source streams into the output stream
+            editor.Concatenate(new Stream[] { sourceStream1, sourceStream2 }, mergedStream);
+
+            // Reset the position of the output stream for downstream consumption
+            mergedStream.Position = 0;
+
+            // (Optional) Save the merged PDF to disk for verification
+            File.WriteAllBytes("merged.pdf", mergedStream.ToArray());
+
+            // At this point 'mergedStream' contains the merged PDF and can be returned,
+            // sent over a network, or processed further.
+        }
     }
 }

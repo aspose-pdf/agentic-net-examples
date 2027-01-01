@@ -1,23 +1,26 @@
-// Merge Multiple PDFs from a List File
+// Merge Multiple PDFs from a List Using PdfFileEditor
 //
-// Shows how to read PDF file paths from a text file, verify their existence, and concatenate them
-// into a single PDF using Aspose.Pdf.Facades.PdfFileEditor.
+// Reads PDF file paths from a text file, validates them, and merges the valid PDFs into a single
+// document using Aspose.Pdf.Facades.PdfFileEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        // Path to the text file that contains PDF file paths (one per line)
+        // Path to the text file that contains one PDF file path per line
         const string listFilePath = "pdf_list.txt";
+
         // Path for the merged output PDF
-        const string outputPath = "merged.pdf";
+        const string mergedPdfPath = "merged.pdf";
 
         if (!File.Exists(listFilePath))
         {
@@ -25,40 +28,55 @@ class Program
             return;
         }
 
-        // Read all non‑empty lines, trim whitespace and verify each file exists
-        string[] sourceFiles = File.ReadAllLines(listFilePath)
-                                   .Select(line => line.Trim())
-                                   .Where(line => !string.IsNullOrEmpty(line))
-                                   .ToArray();
-
-        if (sourceFiles.Length == 0)
+        // Read all lines, trim whitespace and filter out empty entries
+        string[] inputFiles = File.ReadAllLines(listFilePath);
+        var validFiles = new List<string>();
+        foreach (var line in inputFiles)
         {
-            Console.Error.WriteLine("No PDF paths found in the list file.");
+            string path = line.Trim();
+            if (string.IsNullOrEmpty(path))
+                continue;
+
+            if (!File.Exists(path))
+            {
+                Console.Error.WriteLine($"Warning: PDF not found and will be skipped: {path}");
+                continue;
+            }
+
+            validFiles.Add(path);
+        }
+
+        if (validFiles.Count == 0)
+        {
+            Console.Error.WriteLine("No valid PDF files to concatenate.");
             return;
         }
 
-        foreach (string file in sourceFiles)
+        // Create Document instances for each source PDF
+        Document[] sourceDocs = validFiles.Select(p => new Document(p)).ToArray();
+
+        // Create an empty Document that will hold the merged result
+        using (Document mergedDoc = new Document())
         {
-            if (!File.Exists(file))
+            // PdfFileEditor does NOT implement IDisposable – do NOT wrap it in a using block
+            PdfFileEditor editor = new PdfFileEditor();
+            try
             {
-                Console.Error.WriteLine($"Source PDF not found: {file}");
-                return;
+                // Use the overload that accepts Document[] and a target Document
+                editor.Concatenate(sourceDocs, mergedDoc);
+                mergedDoc.Save(mergedPdfPath);
+                Console.WriteLine($"Merged PDF saved to '{mergedPdfPath}'.");
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Error during concatenation: {ex.Message}");
             }
         }
 
-        try
+        // Dispose source documents (they implement IDisposable)
+        foreach (var doc in sourceDocs)
         {
-            // PdfFileEditor does NOT implement IDisposable; instantiate normally
-            PdfFileEditor editor = new PdfFileEditor();
-
-            // Concatenate the PDFs into a single file
-            editor.Concatenate(sourceFiles, outputPath);
-
-            Console.WriteLine($"Merged PDF saved to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error during concatenation: {ex.Message}");
+            doc.Dispose();
         }
     }
 }

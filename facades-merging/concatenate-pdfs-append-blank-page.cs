@@ -3,7 +3,7 @@
 // Demonstrates merging two PDF files with PdfFileEditor, then loading the merged document, adding a
 // blank page at the end, and saving the final PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,32 +14,32 @@ class Program
 {
     static void Main()
     {
-        const string pdf1 = "first.pdf";
-        const string pdf2 = "second.pdf";
-        const string mergedPath = "merged.pdf";
-        const string finalPath = "final.pdf";
+        const string firstPdf = "first.pdf";
+        const string secondPdf = "second.pdf";
+        const string mergedPdf = "merged.pdf";
+        const string finalPdf = "final.pdf";
 
         // Ensure source PDFs exist
-        if (!File.Exists(pdf1) || !File.Exists(pdf2))
+        if (!File.Exists(firstPdf) || !File.Exists(secondPdf))
         {
-            Console.Error.WriteLine("One or both input PDF files not found.");
+            Console.Error.WriteLine("One or both input PDF files were not found.");
             return;
         }
 
-        // Concatenate the two PDFs using PdfFileEditor (not disposable, so no using)
+        // Concatenate the two PDFs using PdfFileEditor (does not implement IDisposable)
         PdfFileEditor editor = new PdfFileEditor();
-        editor.Concatenate(pdf1, pdf2, mergedPath);
+        editor.Concatenate(firstPdf, secondPdf, mergedPdf);
 
-        // Load the concatenated PDF, insert a blank page at the end, and save
-        using (Document doc = new Document(mergedPath))
+        // Load the concatenated PDF, add a blank page at the end, and save the result
+        using (Document doc = new Document(mergedPdf))
         {
             // Add a new blank page as the last page
             doc.Pages.Add();
 
-            // Save the final document
-            doc.Save(finalPath);
+            // Save the final PDF
+            doc.Save(finalPdf);
         }
 
-        Console.WriteLine($"Merged PDF with blank page saved to '{finalPath}'.");
+        Console.WriteLine($"Merged PDF with an added blank page saved to '{finalPdf}'.");
     }
 }

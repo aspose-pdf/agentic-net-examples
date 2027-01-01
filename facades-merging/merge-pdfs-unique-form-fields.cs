@@ -1,9 +1,9 @@
-// Merge PDFs with Unique Form Fields
+// Merge PDF Forms with Unique Field Names
 //
-// Demonstrates how to concatenate two PDF documents that contain form fields while ensuring the
-// field names remain unique by setting KeepFieldsUnique to true.
+// Shows how to set KeepFieldsUnique to true and concatenate two PDF documents that contain form
+// fields into a single merged PDF using Aspose.Pdf.Facades.PdfFileEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,38 +13,31 @@ class Program
 {
     static void Main()
     {
-        const string pdf1 = "form1.pdf";
-        const string pdf2 = "form2.pdf";
-        const string output = "merged.pdf";
+        const string firstPdf = "form1.pdf";
+        const string secondPdf = "form2.pdf";
+        const string outputPdf = "merged_forms.pdf";
 
         // Verify that the source PDFs exist
-        if (!File.Exists(pdf1))
+        if (!File.Exists(firstPdf))
         {
-            Console.Error.WriteLine($"File not found: {pdf1}");
+            Console.Error.WriteLine($"File not found: {firstPdf}");
             return;
         }
-        if (!File.Exists(pdf2))
+        if (!File.Exists(secondPdf))
         {
-            Console.Error.WriteLine($"File not found: {pdf2}");
+            Console.Error.WriteLine($"File not found: {secondPdf}");
             return;
         }
 
-        try
-        {
-            // PdfFileEditor does not implement IDisposable, so no using block is needed
-            PdfFileEditor editor = new PdfFileEditor();
+        // PdfFileEditor does not implement IDisposable; do not wrap in a using block
+        PdfFileEditor editor = new PdfFileEditor();
 
-            // Keep form field names unique when merging PDFs that contain forms
-            editor.KeepFieldsUnique = true;
+        // Keep form fields with identical names unique across the merged document
+        editor.KeepFieldsUnique = true;
 
-            // Concatenate the two PDFs into a single output file
-            editor.Concatenate(new[] { pdf1, pdf2 }, output);
+        // Concatenate the two PDFs containing forms into a single output PDF
+        editor.Concatenate(new[] { firstPdf, secondPdf }, outputPdf);
 
-            Console.WriteLine($"Merged PDF saved to '{output}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error during concatenation: {ex.Message}");
-        }
+        Console.WriteLine($"Merged PDF saved to '{outputPdf}'.");
     }
 }

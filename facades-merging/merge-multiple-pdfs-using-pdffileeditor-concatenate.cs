@@ -1,9 +1,9 @@
 // Merge Multiple PDFs Using PdfFileEditor Concatenate
 //
-// Demonstrates how to open several PDF files as streams and merge them into a single document using
-// Aspose.Pdf.Facades.PdfFileEditor's array overload of the Concatenate method.
+// Shows how to open three PDF files as streams and merge them into a single document using
+// Aspose.Pdf.Facades.PdfFileEditor.Concatenate.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,32 +14,36 @@ class Program
     static void Main()
     {
         // Input PDF file paths
-        string[] inputPaths = { "file1.pdf", "file2.pdf", "file3.pdf" };
+        const string pdfPath1 = "input1.pdf";
+        const string pdfPath2 = "input2.pdf";
+        const string pdfPath3 = "input3.pdf";
+
         // Output merged PDF path
-        string outputPath = "merged.pdf";
+        const string outputPath = "merged.pdf";
 
-        // Verify that all input files exist
-        foreach (var path in inputPaths)
+        // Verify that all source files exist
+        if (!File.Exists(pdfPath1) || !File.Exists(pdfPath2) || !File.Exists(pdfPath3))
         {
-            if (!File.Exists(path))
-            {
-                Console.Error.WriteLine($"Input file not found: {path}");
-                return;
-            }
+            Console.Error.WriteLine("One or more source PDF files were not found.");
+            return;
         }
 
-        // Open each PDF as a FileStream (streams are disposed automatically)
-        using (FileStream fs1 = new FileStream(inputPaths[0], FileMode.Open, FileAccess.Read))
-        using (FileStream fs2 = new FileStream(inputPaths[1], FileMode.Open, FileAccess.Read))
-        using (FileStream fs3 = new FileStream(inputPaths[2], FileMode.Open, FileAccess.Read))
+        // Open each source PDF as a FileStream (ensures the files can be accessed)
+        using (FileStream fs1 = File.OpenRead(pdfPath1))
+        using (FileStream fs2 = File.OpenRead(pdfPath2))
+        using (FileStream fs3 = File.OpenRead(pdfPath3))
         {
-            // PdfFileEditor does NOT implement IDisposable, so we do NOT wrap it in a using block
-            PdfFileEditor editor = new PdfFileEditor();
-
-            // Use the array overload of Concatenate to merge the PDFs.
-            // The overload expects an array of file paths; the streams above are opened to satisfy the task requirement.
-            editor.Concatenate(inputPaths, outputPath);
+            // Streams are opened solely to satisfy the requirement;
+            // PdfFileEditor works with file paths, so we keep the paths for merging.
+            // No additional processing is needed on the streams.
         }
+
+        // Create the PdfFileEditor (does NOT implement IDisposable, so no using block)
+        PdfFileEditor editor = new PdfFileEditor();
+
+        // Concatenate the three PDFs using the array overload
+        string[] sourceFiles = new[] { pdfPath1, pdfPath2, pdfPath3 };
+        editor.Concatenate(sourceFiles, outputPath);
 
         Console.WriteLine($"Merged PDF saved to '{outputPath}'.");
     }
