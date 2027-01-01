@@ -1,104 +1,73 @@
 // Extract XMP Metadata from PDF and Generate Report
 //
-// Demonstrates how to bind a PDF to PdfXmpMetadata, retrieve the XMP packet, parse the XML, and
-// write a human‑readable metadata report file.
+// The example opens a PDF, reads its XMP metadata using the PdfXmpMetadata facade, parses the XML
+// and writes a plain‑text report of all leaf metadata fields.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Xml.Linq;
+using System.Collections.Generic;
 using System.Text;
-using System.Xml;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
+        const string pdfPath = "input.pdf";
         const string reportPath = "metadata_report.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        try
+        // Load the PDF document first (Aspose.Pdf.Document)
+        Document pdfDoc = new Document(pdfPath);
+
+        // Initialise the XMP metadata facade with the Document instance
+        PdfXmpMetadata xmpFacade = new PdfXmpMetadata(pdfDoc);
+
+        // GetXmpMetadata returns a byte[]; convert it to a UTF‑8 string
+        byte[] xmpBytes = xmpFacade.GetXmpMetadata();
+        string xmpXml = xmpBytes != null && xmpBytes.Length > 0
+            ? Encoding.UTF8.GetString(xmpBytes)
+            : string.Empty;
+
+        // Prepare report content
+        List<string> reportLines = new List<string>();
+        reportLines.Add($"XMP Metadata Report for '{Path.GetFileName(pdfPath)}'");
+        reportLines.Add(new string('=', 50));
+
+        if (string.IsNullOrWhiteSpace(xmpXml))
         {
-            // Bind the PDF file to the XMP metadata facade
-            using (PdfXmpMetadata xmp = new PdfXmpMetadata())
+            reportLines.Add("No XMP metadata found in the PDF.");
+        }
+        else
+        {
+            // Parse the XMP packet (XML) and enumerate all leaf elements
+            XDocument xmpDoc = XDocument.Parse(xmpXml);
+            foreach (var element in xmpDoc.Descendants())
             {
-                // BindPdf accepts a file path, a Stream or a MemoryStream (no byte[] overload)
-                xmp.BindPdf(inputPdf);
-
-                // Get the raw XMP packet as a byte array (the correct API in Aspose.Pdf)
-                byte[] packet = xmp.GetXmpMetadata();
-                string xmpXml = packet != null && packet.Length > 0
-                    ? Encoding.UTF8.GetString(packet)
-                    : string.Empty;
-
-                // Create a human‑readable report
-                using (StreamWriter writer = new StreamWriter(reportPath))
+                // Consider only elements that contain a value and have no child elements
+                if (!element.HasElements && !string.IsNullOrWhiteSpace(element.Value))
                 {
-                    writer.WriteLine($"XMP Metadata Report for '{Path.GetFileName(inputPdf)}'");
-                    writer.WriteLine(new string('=', 50));
-
-                    if (string.IsNullOrWhiteSpace(xmpXml))
-                    {
-                        writer.WriteLine("No XMP metadata found.");
-                    }
-                    else
-                    {
-                        XmlDocument doc = new XmlDocument();
-                        doc.LoadXml(xmpXml);
-                        WriteElement(doc.DocumentElement, writer, 0);
-                    }
+                    string name = element.Name.LocalName;
+                    string ns = element.Name.NamespaceName;
+                    string line = string.IsNullOrEmpty(ns)
+                        ? $"{name}: {element.Value}"
+                        : $"{ns}:{name}: {element.Value}";
+                    reportLines.Add(line);
                 }
             }
-
-            Console.WriteLine($"Metadata report saved to '{reportPath}'.");
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
-    }
 
-    // Recursively writes XML elements and their attributes/values to the report
-    static void WriteElement(XmlNode node, StreamWriter writer, int indent)
-    {
-        if (node == null) return; // defensive null‑check to silence warnings
-
-        string indentStr = new string(' ', indent * 2);
-
-        if (node.NodeType == XmlNodeType.Element)
-        {
-            writer.Write($"{indentStr}{node.Name}");
-
-            // Write any attributes of the element
-            if (node.Attributes != null && node.Attributes.Count > 0)
-            {
-                foreach (XmlAttribute attr in node.Attributes)
-                {
-                    writer.Write($" [{attr.Name}=\"{attr.Value}\"]");
-                }
-            }
-            writer.WriteLine();
-
-            // If the element contains only text, write the value
-            if (!string.IsNullOrWhiteSpace(node.InnerText) &&
-                node.ChildNodes.Count == 1 &&
-                node.FirstChild.NodeType == XmlNodeType.Text)
-            {
-                writer.WriteLine($"{indentStr}  Value: {node.InnerText.Trim()}");
-            }
-
-            // Recurse into child elements
-            foreach (XmlNode child in node.ChildNodes)
-            {
-                WriteElement(child, writer, indent + 1);
-            }
-        }
+        // Write the report to a text file
+        File.WriteAllLines(reportPath, reportLines);
+        Console.WriteLine($"Metadata report generated: {reportPath}");
     }
 }

@@ -1,9 +1,9 @@
-// Add Custom XMP Metadata to PDF and Retrieve It
+// Add Custom XMP Metadata to PDF using PdfXmpMetadata
 //
-// Demonstrates how to bind XMP metadata to a PDF, register a custom namespace, add and retrieve
-// custom XMP properties, and save the updated document.
+// Demonstrates how to bind an existing PDF, register a custom namespace, add and retrieve XMP
+// metadata properties, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,42 +19,45 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF document inside a using block for deterministic disposal
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Create an XMP metadata handler and bind it to the document
-            PdfXmpMetadata xmp = new PdfXmpMetadata();
-            xmp.BindPdf(doc);
+            // Create the XMP metadata handler (Facades API)
+            using (PdfXmpMetadata xmp = new PdfXmpMetadata())
+            {
+                // Bind the existing PDF file to the XMP handler
+                xmp.BindPdf(inputPath);
 
-            // Register a custom namespace (prefix, URI)
-            xmp.RegisterNamespaceURI("my", "http://example.com/my");
+                // Register a custom namespace for our properties
+                const string prefix = "ex";
+                const string uri = "http://example.com/ns/custom";
+                xmp.RegisterNamespaceURI(prefix, uri);
 
-            // Add two custom XMP properties under the registered namespace
-            // Remove existing entries first to avoid duplicates
-            if (xmp.Contains("my:Property1")) xmp.Remove("my:Property1");
-            if (xmp.Contains("my:Property2")) xmp.Remove("my:Property2");
+                // Add two custom XMP properties using the registered namespace
+                xmp.Add($"{prefix}:CustomProperty1", new XmpValue("Value of property 1"));
+                xmp.Add($"{prefix}:CustomProperty2", new XmpValue("Value of property 2"));
 
-            xmp.Add("my:Property1", new XmpValue("Value1"));
-            xmp.Add("my:Property2", new XmpValue("Value2"));
+                // Retrieve the properties to verify they were set
+                string prop1 = null, prop2 = null;
+                if (xmp.TryGetValue($"{prefix}:CustomProperty1", out XmpValue val1))
+                    prop1 = val1.ToStringValue();
+                if (xmp.TryGetValue($"{prefix}:CustomProperty2", out XmpValue val2))
+                    prop2 = val2.ToStringValue();
 
-            // Retrieve the properties to verify they were stored correctly
-            string prop1 = xmp.TryGetValue("my:Property1", out XmpValue val1) ? val1.ToStringValue() : "<not found>";
-            string prop2 = xmp.TryGetValue("my:Property2", out XmpValue val2) ? val2.ToStringValue() : "<not found>";
+                Console.WriteLine($"Retrieved Property1: {prop1}");
+                Console.WriteLine($"Retrieved Property2: {prop2}");
 
-            Console.WriteLine($"Property1 = {prop1}");
-            Console.WriteLine($"Property2 = {prop2}");
-
-            // Save the modified PDF with the new XMP metadata
-            doc.Save(outputPath);
-
-            // Close the XMP handler (optional, but good practice)
-            xmp.Close();
+                // Save the PDF with the new XMP metadata
+                xmp.Save(outputPath);
+                Console.WriteLine($"PDF with metadata saved to '{outputPath}'.");
+            }
         }
-
-        Console.WriteLine($"PDF with XMP metadata saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

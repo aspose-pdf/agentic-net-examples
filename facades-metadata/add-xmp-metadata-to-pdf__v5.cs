@@ -1,9 +1,9 @@
-// Add XMP Metadata to a PDF with PdfXmpMetadata
+// Add Two XMP Metadata Properties to PDF
 //
-// Demonstrates loading a PDF, binding XMP metadata via the PdfXmpMetadata facade, adding two custom
-// XMP properties, and saving the updated document.
+// Shows how to load a PDF, bind it to a PdfXmpMetadata facade, register a custom namespace, add two
+// XMP metadata properties, and save the updated file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,33 +14,40 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "DocumentE.pdf";
+        const string inputPath  = "DocumentE.pdf";
         const string outputPath = "DocumentE_TwoMeta.pdf";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the source PDF
-        using (Document doc = new Document(inputPath))
+        try
         {
-            // Bind XMP metadata to the loaded document via the facade
-            using (PdfXmpMetadata xmp = new PdfXmpMetadata(doc))
+            // PdfXmpMetadata is a facade class for handling XMP metadata.
+            // It implements IDisposable, so we wrap it in a using block.
+            using (PdfXmpMetadata xmp = new PdfXmpMetadata())
             {
-                // Register a namespace (Dublin Core in this example)
-                xmp.RegisterNamespaceURI("dc", "http://purl.org/dc/elements/1.1/");
+                // Bind the existing PDF file to the XMP metadata object.
+                xmp.BindPdf(inputPath);
 
-                // Add two custom XMP properties
-                xmp.Add("dc:creator", new XmpValue("John Doe"));
-                xmp.Add("dc:title",   new XmpValue("Sample Document with XMP"));
+                // Register a custom namespace for our custom properties.
+                xmp.RegisterNamespaceURI("ex", "http://example.com/ns/");
 
-                // Save the PDF with the new metadata
+                // Add two custom XMP properties using the Add method and XmpValue.
+                xmp.Add("ex:Creator", new XmpValue("John Doe"));
+                xmp.Add("ex:Title",   new XmpValue("Sample Document with Two XMP Properties"));
+
+                // Save the PDF with the new metadata.
                 xmp.Save(outputPath);
             }
-        }
 
-        Console.WriteLine($"PDF with XMP metadata saved to '{outputPath}'.");
+            Console.WriteLine($"PDF saved with XMP metadata to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

@@ -1,9 +1,9 @@
-// Check PDF Validity and Update Creator Metadata
+// Update PDF Creator Metadata and Verify PDF File Type
 //
-// Demonstrates loading a PDF with PdfFileInfo, verifying it is a PDF, changing the Creator metadata
-// field, saving the updated file, and writing the verification results to a text file.
+// Shows how to load a PDF using PdfFileInfo, check the IsPdfFile flag, modify the Creator metadata,
+// and write the results to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,42 +14,37 @@ class Program
     static void Main()
     {
         const string inputPdfPath = "input.pdf";
-        const string outputPdfPath = "output.pdf";
-        const string resultTxtPath = "CreatorCheck.txt";
+        const string outputTxtPath = "CreatorCheck.txt";
+        const string newCreator = "MyApp Creator";
 
+        // Ensure the source PDF exists
         if (!File.Exists(inputPdfPath))
         {
             Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        try
+        // Load PDF file information and modify it
+        using (PdfFileInfo pdfInfo = new PdfFileInfo(inputPdfPath))
         {
-            // Load PDF file information using PdfFileInfo (implements IDisposable)
-            using (PdfFileInfo pdfInfo = new PdfFileInfo(inputPdfPath))
+            // Verify that the file is recognized as a PDF
+            bool isPdf = pdfInfo.IsPdfFile;
+
+            // Update the Creator metadata field
+            pdfInfo.Creator = newCreator;
+
+            // Persist the changes back to the original file
+            pdfInfo.Save(inputPdfPath);
+
+            // Write verification results to a text file
+            string[] lines =
             {
-                // Verify that the file is a PDF
-                bool isPdf = pdfInfo.IsPdfFile;
-
-                // Change the Creator field
-                pdfInfo.Creator = "MyAppCreator";
-
-                // Save the PDF with the updated metadata (optional, overwrites original)
-                pdfInfo.Save(outputPdfPath);
-
-                // Write verification results to a text file
-                using (StreamWriter writer = new StreamWriter(resultTxtPath, false))
-                {
-                    writer.WriteLine($"IsPdfFile: {isPdf}");
-                    writer.WriteLine($"Creator: {pdfInfo.Creator}");
-                }
-
-                Console.WriteLine($"Results written to '{resultTxtPath}'.");
-            }
+                $"IsPdfFile: {isPdf}",
+                $"Creator: {pdfInfo.Creator}"
+            };
+            File.WriteAllLines(outputTxtPath, lines);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Creator updated and results saved to '{outputTxtPath}'.");
     }
 }

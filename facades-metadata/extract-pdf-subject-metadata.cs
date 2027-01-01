@@ -1,9 +1,9 @@
 // Extract PDF Subject Metadata to Text File
 //
-// Shows how to open a PDF with Aspose.Pdf.Facades.PdfFileInfo, read the Subject metadata property,
-// and write it to a plain text file.
+// Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, read the Subject metadata,
+// and save it to a plain text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ class Program
     static void Main()
     {
         const string pdfPath = "input.pdf";
-        const string outputPath = "Subject.txt";
+        const string txtPath = "Subject.txt";
 
         if (!File.Exists(pdfPath))
         {
@@ -24,17 +24,17 @@ class Program
 
         try
         {
-            // PdfFileInfo implements IDisposable; wrap it in a using block.
-            using (PdfFileInfo info = new PdfFileInfo(pdfPath))
+            // PdfFileInfo implements IDisposable, so wrap it in a using block
+            using (PdfFileInfo pdfInfo = new PdfFileInfo(pdfPath))
             {
-                // Retrieve the Subject metadata; fallback to empty string if null.
-                string subject = info.Subject ?? string.Empty;
+                // Retrieve the Subject metadata; fallback to empty string if null
+                string subject = pdfInfo.Subject ?? string.Empty;
 
-                // Write the subject text to a file.
-                File.WriteAllText(outputPath, subject);
+                // Write the subject to a text file
+                File.WriteAllText(txtPath, subject);
+
+                Console.WriteLine($"Subject saved to '{txtPath}'.");
             }
-
-            Console.WriteLine($"Subject written to '{outputPath}'.");
         }
         catch (Exception ex)
         {

@@ -1,17 +1,14 @@
 // Read and Update XMP Metadata in a PDF
 //
-// Shows how to bind a PDF to PdfXmpMetadata, retrieve existing XMP metadata, add a custom property
-// under a custom namespace, and save the updated PDF.
+// Demonstrates loading a PDF, binding it to Aspose.Pdf.Facades.PdfXmpMetadata, retrieving existing
+// XMP values, adding a custom property, and saving the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Xml.Linq;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf.Facades; // PdfXmpMetadata
 
 class Program
 {
@@ -20,56 +17,42 @@ class Program
         const string inputPath = "MinutesA.pdf";
         const string outputPath = "MinutesA_Updated.pdf";
 
+        // Ensure the source PDF exists – create a minimal one if it does not.
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
-            return;
+            var placeholder = new Document();
+            placeholder.Pages.Add(); // add a blank page
+            placeholder.Save(inputPath);
+            Console.WriteLine($"Placeholder PDF created at '{inputPath}'.");
         }
 
-        // Bind the PDF to the XMP metadata handler
-        using (PdfXmpMetadata xmp = new PdfXmpMetadata())
+        // Load the PDF document (required for binding XMP metadata via Facades)
+        using (var pdfDoc = new Document(inputPath))
         {
-            // BindPdf accepts a file path or a Stream – use the path directly.
-            xmp.BindPdf(inputPath);
+            // Bind the PDF document to the XMP metadata handler
+            var xmp = new PdfXmpMetadata();
+            xmp.BindPdf(pdfDoc);
 
-            // -------------------------------------------------------------------
-            // 1. Retrieve existing XMP metadata (raw packet) and display key/value pairs
-            // -------------------------------------------------------------------
-            byte[] rawPacket = xmp.GetXmpMetadata(); // returns byte[]
-            string xmpXml = Encoding.UTF8.GetString(rawPacket);
-            // Trim possible BOM/null characters that can appear at the start/end
-            xmpXml = xmpXml.Trim('\0', '\uFEFF', '\r', '\n', ' ');
+            // Retrieve existing XMP metadata values (title and creator) using TryGetValue
+            if (xmp.TryGetValue("dc:title", out XmpValue titleVal))
+                Console.WriteLine($"Existing Title  : {titleVal.ToStringValue()}");
+            else
+                Console.WriteLine("Title not found in XMP metadata.");
 
-            XDocument doc = XDocument.Parse(xmpXml);
-            Console.WriteLine("Existing XMP metadata (leaf elements):");
-            foreach (XElement leaf in doc.Descendants().Where(e => !e.HasElements))
-            {
-                Console.WriteLine($"{leaf.Name.LocalName}: {leaf.Value}");
-            }
+            if (xmp.TryGetValue("dc:creator", out XmpValue creatorVal))
+                Console.WriteLine($"Existing Creator: {creatorVal.ToStringValue()}");
+            else
+                Console.WriteLine("Creator not found in XMP metadata.");
 
-            // -------------------------------------------------------------------
-            // 2. Add a new custom property (e.g., creator) under a custom namespace
-            // -------------------------------------------------------------------
-            const string customPrefix = "ex";
-            const string customUri = "http://example.com/ns/";
-            // Register the namespace if it hasn't been registered yet
-            xmp.RegisterNamespaceURI(customPrefix, customUri);
+            // Register a custom namespace and add a new custom property
+            xmp.RegisterNamespaceURI("my", "http://example.com/ns");
+            xmp.Add("my:NewProperty", new XmpValue("Added by Aspose.Pdf.Facades"));
 
-            string customKey = $"{customPrefix}:creator";
-            // Remove any existing entry with the same key to avoid duplicates
-            if (xmp.Contains(customKey))
-            {
-                xmp.Remove(customKey);
-            }
-            // Add the new property – XmpValue can be constructed from a string
-            xmp.Add(customKey, new XmpValue("John Doe"));
-
-            // -------------------------------------------------------------------
-            // 3. Save the updated PDF
-            // -------------------------------------------------------------------
+            // Save the updated PDF with the modified XMP metadata
             xmp.Save(outputPath);
+            xmp.Close();
         }
 
-        Console.WriteLine($"Updated PDF saved as '{outputPath}'.");
+        Console.WriteLine($"Updated PDF saved to '{outputPath}'.");
     }
 }

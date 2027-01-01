@@ -1,63 +1,64 @@
-// Extract and Export XMP Metadata from a PDF
+// Extract and Export PDF XMP Metadata
 //
-// Demonstrates how to load a PDF, bind the XMP metadata handler, read specific XMP fields, and
-// export the full XMP packet to an external file using Aspose.Pdf.
+// Shows how to bind a PDF to the PdfXmpMetadata facade, retrieve the raw XMP packet, parse selected
+// metadata fields, and write them to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using System.Linq;
+using System.Text;
+using System.Xml.Linq;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Facades; // for PdfXmpMetadata and XmpValue
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputMetadata = "metadata.xmp";
+        const string pdfPath = "input.pdf";
+        const string xmpFilePath = "metadata.xmp";
+        const string exportPath = "metadata.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
 
-        // Load the PDF document (deterministic disposal)
-        using (Document pdfDoc = new Document(inputPdf))
+        // Bind the PDF to the XMP facade
+        var xmp = new PdfXmpMetadata();
+        xmp.BindPdf(pdfPath);
+
+        // Extract the raw XMP packet and write it to a file (creates XMP metadata file)
+        byte[] packet = xmp.GetXmpMetadata();
+        File.WriteAllBytes(xmpFilePath, packet);
+
+        // Convert the packet to a UTF‑8 string for XML parsing
+        string xmpXml = Encoding.UTF8.GetString(packet);
+
+        // Parse the XML to extract specific fields
+        XDocument xmlDoc = XDocument.Parse(xmpXml);
+        XNamespace dc = "http://purl.org/dc/elements/1.1/";
+        XNamespace pdfNs = "http://ns.adobe.com/pdf/1.3/";
+
+        string title = xmlDoc.Descendants(dc + "title").FirstOrDefault()?.Value ?? string.Empty;
+        string creator = xmlDoc.Descendants(dc + "creator").FirstOrDefault()?.Value ?? string.Empty;
+        string description = xmlDoc.Descendants(dc + "description").FirstOrDefault()?.Value ?? string.Empty;
+        string pdfVersion = xmlDoc.Descendants(pdfNs + "PDFVersion").FirstOrDefault()?.Value ?? string.Empty;
+
+        // Export selected metadata fields to a text file
+        using (StreamWriter writer = new StreamWriter(exportPath, false))
         {
-            // Bind XMP metadata handler to the loaded document
-            PdfXmpMetadata xmp = new PdfXmpMetadata();
-            // PdfXmpMetadata can bind directly from a file path or a stream
-            xmp.BindPdf(inputPdf);
-
-            // Retrieve specific XMP properties using TryGetValue
-            string title = GetXmpString(xmp, "dc:title");
-            string author = GetXmpString(xmp, "dc:creator");
-            string creatorTool = GetXmpString(xmp, "xmp:CreatorTool");
-
-            // Display retrieved values (optional)
-            Console.WriteLine($"Title: {title}");
-            Console.WriteLine($"Author: {author}");
-            Console.WriteLine($"Creator Tool: {creatorTool}");
-
-            // Export the full XMP packet to an external file
-            byte[] packet = xmp.GetXmpMetadata();
-            File.WriteAllBytes(outputMetadata, packet);
-
-            // Clean up the XMP handler
-            xmp.Close();
+            writer.WriteLine($"Title: {title}");
+            writer.WriteLine($"Creator: {creator}");
+            writer.WriteLine($"Description: {description}");
+            writer.WriteLine($"PDFVersion: {pdfVersion}");
         }
 
-        Console.WriteLine($"XMP metadata exported to '{outputMetadata}'.");
-    }
+        Console.WriteLine($"Metadata exported to '{exportPath}'.");
 
-    // Helper to safely read a string value from XMP metadata
-    private static string GetXmpString(PdfXmpMetadata xmp, string propertyName)
-    {
-        if (xmp.TryGetValue(propertyName, out XmpValue value))
-            return value.ToStringValue();
-        return string.Empty;
+        // Clean up the facade
+        xmp.Close();
     }
 }

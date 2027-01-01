@@ -1,14 +1,14 @@
-// Read XMP Metadata Property from PDF and Save to Text File
+// Read PDF XMP Metadata and Save to Text File
 //
-// Demonstrates how to bind a PDF with Aspose.Pdf.Facades.PdfXmpMetadata, retrieve a specific XMP
-// metadata property, and write its value to a text file.
+// The example loads a PDF, binds it to the XMP metadata handler, registers the Dublin Core
+// namespace, retrieves a specific metadata property, and writes the value to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;
 using Aspose.Pdf;
+using Aspose.Pdf.Facades;
 
 class Program
 {
@@ -16,38 +16,40 @@ class Program
     {
         const string pdfPath = "ReportA.pdf";
         const string txtPath = "ReportA_Meta.txt";
-        const string xmpProp = "dc:creator"; // example XMP property
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        try
+        // Bind the PDF to the XMP metadata handler
+        using (var xmp = new PdfXmpMetadata())
         {
-            // Bind the PDF with XMP metadata handler
-            using (PdfXmpMetadata xmp = new PdfXmpMetadata())
+            xmp.BindPdf(pdfPath);
+
+            // Register the Dublin Core namespace (prefix "dc")
+            const string dcPrefix = "dc";
+            const string dcNamespace = "http://purl.org/dc/elements/1.1/";
+            xmp.RegisterNamespaceURI(dcPrefix, dcNamespace);
+
+            // Retrieve a metadata property (e.g., Dublin Core title)
+            string propertyKey = $"{dcPrefix}:title"; // "dc:title"
+            string title;
+
+            if (xmp.TryGetValue(propertyKey, out XmpValue value) && value != null)
             {
-                xmp.BindPdf(pdfPath);
-
-                // Retrieve the desired XMP property value using TryGetValue
-                string propValue = string.Empty;
-                if (xmp.TryGetValue(xmpProp, out XmpValue xmpValue))
-                {
-                    // Convert the XmpValue to its string representation
-                    propValue = xmpValue.ToStringValue();
-                }
-
-                // Write the value to a text file
-                File.WriteAllText(txtPath, propValue);
+                title = value.ToStringValue();
+            }
+            else
+            {
+                title = "(no title metadata)";
             }
 
-            Console.WriteLine($"XMP property '{xmpProp}' saved to '{txtPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            // Write the retrieved value to a text file
+            File.WriteAllText(txtPath, title);
+
+            Console.WriteLine($"Metadata '{propertyKey}' saved to '{txtPath}'.");
         }
     }
 }

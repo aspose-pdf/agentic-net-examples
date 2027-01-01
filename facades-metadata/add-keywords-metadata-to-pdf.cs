@@ -1,9 +1,8 @@
 // Add Keywords Metadata to PDF
 //
-// Demonstrates how to load a PDF with PdfFileInfo, set the Keywords metadata, and save the updated
-// document as a new file.
+// Shows how to load a PDF with PdfFileInfo, set the Keywords metadata, and save the updated file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,18 +12,19 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "KeywordsAdded.pdf";
 
+        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Source file not found: {inputPath}");
             return;
         }
 
         try
         {
-            // Load the PDF file information using the Facades API
+            // PdfFileInfo implements IDisposable – wrap it in a using block
             using (PdfFileInfo pdfInfo = new PdfFileInfo(inputPath))
             {
                 // Set the Keywords metadata

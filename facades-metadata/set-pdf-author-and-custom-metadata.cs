@@ -1,9 +1,9 @@
-// Set PDF Author and Custom Metadata using PdfFileInfo
+// Set Author and Custom Metadata in PDF using PdfFileInfo
 //
-// Shows how to load a PDF with PdfFileInfo, assign the Author property, add a custom metadata
-// entry, and save the updated document.
+// Demonstrates loading a PDF with PdfFileInfo, setting the Author property, adding a custom
+// metadata entry, and saving the updated document to a new file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,7 +13,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "AuthorTeamAlpha.pdf";
 
         if (!File.Exists(inputPath))
@@ -22,22 +22,26 @@ class Program
             return;
         }
 
-        // Load PDF metadata using PdfFileInfo facade
-        using (PdfFileInfo fileInfo = new PdfFileInfo())
+        try
         {
-            // Bind the source PDF
-            fileInfo.BindPdf(inputPath);
+            // PdfFileInfo implements IDisposable, so wrap it in a using block
+            using (PdfFileInfo pdfInfo = new PdfFileInfo(inputPath))
+            {
+                // Set standard Author metadata
+                pdfInfo.Author = "Author";
 
-            // Set the standard Author property directly (PdfFileInfo has no GetInfo/SetInfo methods)
-            fileInfo.Author = "AuthorName"; // replace with the desired author name
+                // Add custom metadata entry: Team = Alpha
+                pdfInfo.SetMetaInfo("Team", "Alpha");
 
-            // Add a custom metadata entry
-            fileInfo.SetMetaInfo("Team", "Alpha");
+                // Save the updated PDF to a new file
+                pdfInfo.Save(outputPath);
+            }
 
-            // Save the updated PDF to a new file
-            fileInfo.Save(outputPath);
+            Console.WriteLine($"PDF saved as '{outputPath}'.");
         }
-
-        Console.WriteLine($"Metadata updated and saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

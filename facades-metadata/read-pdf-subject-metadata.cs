@@ -1,9 +1,9 @@
 // Read PDF Subject Metadata and Save to Text File
 //
-// Demonstrates loading a PDF with PdfFileInfo, extracting the Subject metadata, and writing it to a
-// text file.
+// Demonstrates how to load a PDF with Aspose.Pdf.Facades, retrieve the Subject metadata property,
+// and write it to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,31 +13,30 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTxt = "SubjectOutput.txt";
+        const string pdfPath = "input.pdf";
+        const string outputPath = "SubjectOutput.txt";
 
-        // Verify the source PDF exists
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
-        // Load PDF metadata using PdfFileInfo (no IDisposable)
-        PdfFileInfo fileInfo = new PdfFileInfo(inputPdf);
+        // Load PDF metadata using PdfFileInfo from Aspose.Pdf.Facades
+        PdfFileInfo pdfInfo = new PdfFileInfo(pdfPath);
 
-        // Retrieve the Subject property; fallback to empty string if null
-        string subject = fileInfo.Subject ?? string.Empty;
+        // Retrieve the Subject property (may be null)
+        string subject = pdfInfo.Subject ?? string.Empty;
 
-        // Write the subject text to the output file
+        // Write the subject text to a file
         try
         {
-            File.WriteAllText(outputTxt, subject);
-            Console.WriteLine($"Subject written to '{outputTxt}'.");
+            File.WriteAllText(outputPath, subject);
+            Console.WriteLine($"Subject saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Failed to write subject: {ex.Message}");
+            Console.Error.WriteLine($"Error writing subject: {ex.Message}");
         }
     }
 }

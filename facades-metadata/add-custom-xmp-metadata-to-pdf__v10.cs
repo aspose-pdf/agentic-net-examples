@@ -1,14 +1,14 @@
 // Add Custom XMP Metadata to PDF
 //
-// Demonstrates how to bind an existing PDF to the PdfXmpMetadata facade, register a custom
-// namespace, add a new XMP property, and save the updated document.
+// Demonstrates how to bind a PDF to a PdfXmpMetadata object, register a custom namespace, add a new
+// XMP property, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf.Facades;   // PdfXmpMetadata resides here
+using Aspose.Pdf;           // XmpValue resides here
 
 class Program
 {
@@ -24,28 +24,21 @@ class Program
             return;
         }
 
-        // Create the XMP metadata handler
+        // Create an XMP metadata handler and bind it to the PDF
         var xmp = new PdfXmpMetadata();
+        xmp.BindPdf(inputPath);   // loads the PDF for metadata manipulation
 
-        // Bind the existing PDF file to the XMP handler
-        xmp.BindPdf(inputPath);
+        // Register a custom namespace (prefix "my")
+        xmp.RegisterNamespaceURI("my", "http://example.com/ns/1.0/");
 
-        // Define a custom namespace and property to add
-        string customNamespace = "http://example.com/customns/";
-        string propertyName    = "CustomProperty";
-        string propertyValue   = "MyValue";
-
-        // Register the custom namespace with a prefix (e.g., "ex")
-        string prefix = "ex";
-        xmp.RegisterNamespaceURI(prefix, customNamespace);
-
-        // Add the new XMP property using the "prefix:Name" key and an XmpValue
-        xmp.Add($"{prefix}:{propertyName}", new XmpValue(propertyValue));
+        // Add a new custom XMP property using the registered namespace.
+        // The value must be wrapped in an XmpValue instance.
+        xmp.Add("my:MyCustomProperty", new XmpValue("MyValue"));
 
         // Save the PDF with the updated XMP metadata
         xmp.Save(outputPath);
         xmp.Close();
 
-        Console.WriteLine($"XMP metadata added and saved to '{outputPath}'.");
+        Console.WriteLine($"Metadata added and saved to '{outputPath}'.");
     }
 }

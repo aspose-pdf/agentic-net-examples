@@ -1,14 +1,15 @@
-// Add Custom Metadata to PDF and Export as JSON
+// Add Custom Metadata to PDF Header and Export as JSON
 //
-// Demonstrates loading a PDF with PdfFileInfo, adding custom metadata entries to the Header
-// hashtable, saving the changes, and exporting the metadata to a formatted JSON report.
+// Demonstrates loading a PDF with Aspose.Pdf.Facades.PdfFileInfo, adding custom metadata entries to
+// the document's Header hashtable, and exporting the header information to a JSON report.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.Json;
 using Aspose.Pdf.Facades;
 
@@ -16,45 +17,39 @@ class Program
 {
     static void Main()
     {
+        // Paths for input PDF and output JSON report
         const string inputPdfPath = "input.pdf";
-        const string jsonReportPath = "CustomMetaReport.json";
+        const string outputJsonPath = "CustomMetaReport.json";
 
         if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        // Load PDF file information using the Facades API.
-        // PdfFileInfo implements IDisposable, so wrap it in a using block.
-        using (PdfFileInfo pdfInfo = new PdfFileInfo(inputPdfPath))
-        {
-            // Add three custom metadata entries to the Header hashtable.
-            pdfInfo.Header["CustomKey1"] = "CustomValue1";
-            pdfInfo.Header["CustomKey2"] = "CustomValue2";
-            pdfInfo.Header["CustomKey3"] = "CustomValue3";
+        // Load PDF file information using Aspose.Pdf.Facades.PdfFileInfo
+        PdfFileInfo pdfInfo = new PdfFileInfo(inputPdfPath);
 
-            // Persist the changes back to the PDF file.
-            // PdfFileInfo.Save requires an output path; using the same path overwrites the original file.
-            pdfInfo.Save(inputPdfPath);
+        // Add three custom metadata entries to the Header hashtable
+        // (Header is a Hashtable that can store arbitrary key/value pairs)
+        pdfInfo.Header["CustomKey1"] = "CustomValue1";
+        pdfInfo.Header["CustomKey2"] = "CustomValue2";
+        pdfInfo.Header["CustomKey3"] = "CustomValue3";
 
-            // Convert the Header hashtable to a serializable dictionary.
-            var headerDict = new Dictionary<string, object>();
-            foreach (var keyObj in pdfInfo.Header.Keys)
-            {
-                string key = keyObj?.ToString() ?? string.Empty;
-                object value = pdfInfo.Header[keyObj];
-                headerDict[key] = value;
-            }
+        // Convert the Hashtable to a Dictionary<string, string> for JSON serialization
+        Dictionary<string, string> headerDict = pdfInfo.Header
+            .Cast<DictionaryEntry>()
+            .ToDictionary(
+                entry => entry.Key?.ToString() ?? string.Empty,
+                entry => entry.Value?.ToString() ?? string.Empty);
 
-            // Serialize the dictionary to formatted JSON.
-            var jsonOptions = new JsonSerializerOptions { WriteIndented = true };
-            string json = JsonSerializer.Serialize(headerDict, jsonOptions);
+        // Serialize the dictionary to JSON with indentation for readability
+        JsonSerializerOptions jsonOptions = new JsonSerializerOptions { WriteIndented = true };
+        string json = JsonSerializer.Serialize(headerDict, jsonOptions);
 
-            // Write the JSON report to the specified file.
-            File.WriteAllText(jsonReportPath, json);
-        }
+        // Write the JSON report to the specified file
+        File.WriteAllText(outputJsonPath, json);
 
-        Console.WriteLine($"Custom metadata added and exported to '{jsonReportPath}'.");
+        Console.WriteLine($"Custom metadata added and header exported to '{outputJsonPath}'.");
     }
 }

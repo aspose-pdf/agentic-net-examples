@@ -1,9 +1,9 @@
 // Check PDF Validity Using PdfFileInfo
 //
-// Demonstrates loading a PDF with PdfFileInfo, checking the IsPdfFile property, and writing the
-// validation result to a text file.
+// Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, verify its IsPdfFile
+// property, and write the validation result to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,35 +13,33 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTxt = "ValidityCheck.txt";
+        const string pdfPath = "input.pdf";
+        const string resultPath = "ValidityCheck.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
+        bool isPdf = false;
+
+        // PdfFileInfo implements IDisposable; wrap it in a using block.
+        using (PdfFileInfo info = new PdfFileInfo(pdfPath))
+        {
+            // IsPdfFile indicates whether the file is a valid PDF document.
+            isPdf = info.IsPdfFile;
+        }
+
+        // Record the result in a text file.
         try
         {
-            // PdfFileInfo implements IDisposable; wrap it in a using block.
-            using (PdfFileInfo pdfInfo = new PdfFileInfo(inputPdf))
-            {
-                // Check whether the file is a valid PDF.
-                bool isPdf = pdfInfo.IsPdfFile;
-
-                // Prepare result text.
-                string result = isPdf ? "Valid PDF file." : "Invalid PDF file.";
-
-                // Write the result to a text file.
-                File.WriteAllText(outputTxt, result);
-
-                Console.WriteLine($"Validity check completed. Result saved to '{outputTxt}'.");
-            }
+            File.WriteAllText(resultPath, $"IsPdfFile: {isPdf}");
+            Console.WriteLine($"Result written to {resultPath}");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            Console.Error.WriteLine($"Failed to write result: {ex.Message}");
         }
     }
 }

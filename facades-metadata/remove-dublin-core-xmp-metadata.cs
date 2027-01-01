@@ -1,9 +1,9 @@
-// Remove Dublin Core XMP Metadata from PDF
+// Remove Unwanted XMP Metadata from PDF
 //
-// Loads a PDF, binds its XMP metadata, removes specified Dublin Core properties, and saves the
-// cleaned PDF document.
+// Demonstrates how to load a PDF, bind it to the XMP metadata handler, delete specific XMP entries,
+// and save the cleaned document using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,46 +14,46 @@ class Program
     static void Main()
     {
         const string inputPath  = "input.pdf";
-        const string outputPath = "cleaned.pdf";
+        const string outputPath = "cleaned_output.pdf";
 
-        // Verify that the source PDF exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Bind XMP metadata to the source PDF
-        var xmp = new PdfXmpMetadata();
-        xmp.BindPdf(inputPath);
-
-        // Register the Dublin Core namespace (prefix "dc")
-        const string dcPrefix = "dc";
-        const string dcUri    = "http://purl.org/dc/elements/1.1/";
-        xmp.RegisterNamespaceURI(dcPrefix, dcUri);
-
-        // Helper to safely remove a property if it exists
-        void RemoveIfExists(string key)
+        try
         {
-            if (xmp.Contains(key))
+            // Bind the PDF file to the XMP metadata handler.
+            using (PdfXmpMetadata xmp = new PdfXmpMetadata())
             {
-                xmp.Remove(key);
-                Console.WriteLine($"Removed XMP property: {key}");
+                xmp.BindPdf(inputPath);
+
+                // Define the XMP entry names that should be removed.
+                // These are custom keys (namespace:property) – removal is done via Remove(string).
+                string[] entriesToRemove = new string[]
+                {
+                    "dc:creator",
+                    "xmp:CreateDate",
+                    "pdf:Producer"
+                };
+
+                // Remove each unwanted entry if it exists.
+                foreach (string entry in entriesToRemove)
+                {
+                    // PdfXmpMetadata.Remove(string) silently does nothing if the key is absent.
+                    xmp.Remove(entry);
+                }
+
+                // Save the PDF with the cleaned XMP metadata.
+                xmp.Save(outputPath);
             }
-            else
-            {
-                Console.WriteLine($"Property not present, skipped: {key}");
-            }
+
+            Console.WriteLine($"Cleaned PDF saved to '{outputPath}'.");
         }
-
-        // Remove unwanted Dublin Core entries
-        RemoveIfExists("dc:creator");
-        RemoveIfExists("dc:description");
-
-        // Save the PDF with the cleaned XMP metadata
-        xmp.Save(outputPath);
-        xmp.Close();
-
-        Console.WriteLine($"Cleaned PDF saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error processing PDF: {ex.Message}");
+        }
     }
 }

@@ -1,15 +1,13 @@
-// Extract and Save PDF XMP Metadata
+// Extract and Enumerate XMP Metadata from PDF
 //
-// The example loads a PDF, binds the XMP metadata facade, extracts the raw XMP packet, parses it
-// into individual properties, and writes those properties to a text file.
+// Loads a PDF, binds it to the PdfXmpMetadata facade, enumerates all XMP properties and writes
+// their names, values, and namespaces to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Text;
-using System.Xml.Linq;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -17,60 +15,57 @@ class Program
     static void Main()
     {
         const string inputPdf = "input.pdf";
-        const string metadataFile = "metadata.txt";
+        const string outputMetadata = "metadata.txt";
 
         if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Bind the XMP metadata facade to the PDF file
-        var xmp = new PdfXmpMetadata();
-        xmp.BindPdf(inputPdf);
-
-        // Retrieve the raw XMP packet (as a byte array)
-        byte[] packet = xmp.GetXmpMetadata();
-        xmp.Close();
-
-        // Parse the packet as XML and flatten it into a dictionary of leaf elements
-        var properties = new Dictionary<string, string>();
-        if (packet != null && packet.Length > 0)
+        // Bind the PDF to the XMP facade – the older Aspose.Pdf versions expose
+        // XMP handling through PdfXmpMetadata.BindPdf, not through a Load method.
+        using (PdfXmpMetadata xmpFacade = new PdfXmpMetadata())
         {
-            string xmlString = Encoding.UTF8.GetString(packet)
-                .Trim('\0', '\uFEFF', ' ', '\r', '\n');
-            if (!string.IsNullOrWhiteSpace(xmlString))
+            xmpFacade.BindPdf(inputPdf);
+
+            // Enumerate all XMP properties. The facade provides a collection of keys
+            // (property names) and a TryGetValue method that returns an XmpValue.
+            using (StreamWriter writer = new StreamWriter(outputMetadata, false))
             {
-                XDocument xml = XDocument.Parse(xmlString);
-                foreach (XElement element in xml.Descendants())
+                writer.WriteLine($"XMP metadata enumeration for '{inputPdf}':");
+                writer.WriteLine();
+
+                foreach (string key in xmpFacade.Keys)
                 {
-                    if (!element.HasElements)
+                    // Retrieve the value for the current key.
+                    if (!xmpFacade.TryGetValue(key, out XmpValue value))
+                        continue; // safety – should not happen.
+
+                    // Derive the namespace URI from the key prefix (e.g., "xmp:CreatorTool").
+                    string namespaceUri = string.Empty;
+                    int colonPos = key.IndexOf(':');
+                    if (colonPos > 0)
                     {
-                        // Use the full element name (including namespace prefix if present)
-                        string key = element.Name.LocalName;
-                        if (!string.IsNullOrEmpty(element.Name.NamespaceName))
+                        string prefix = key.Substring(0, colonPos);
+                        try
                         {
-                            // Preserve prefix by looking it up from the document's namespaces
-                            XNamespace ns = element.Name.Namespace;
-                            string prefix = xml.Root.GetPrefixOfNamespace(ns);
-                            if (!string.IsNullOrEmpty(prefix))
-                                key = $"{prefix}:{key}";
+                            namespaceUri = xmpFacade.GetNamespaceURIByPrefix(prefix);
                         }
-                        properties[key] = element.Value;
+                        catch
+                        {
+                            // If the prefix is unknown, leave the namespace empty.
+                        }
                     }
+
+                    writer.WriteLine($"Name: {key}");
+                    writer.WriteLine($"Value: {value.ToStringValue()} ");
+                    writer.WriteLine($"Namespace: {namespaceUri}");
+                    writer.WriteLine(new string('-', 40));
                 }
             }
         }
 
-        // Write each property to the metadata file
-        using (var writer = new StreamWriter(metadataFile, false))
-        {
-            foreach (var kvp in properties)
-            {
-                writer.WriteLine($"{kvp.Key}: {kvp.Value}");
-            }
-        }
-
-        Console.WriteLine($"XMP metadata enumerated and saved to '{metadataFile}'.");
+        Console.WriteLine($"Metadata written to '{outputMetadata}'.");
     }
 }

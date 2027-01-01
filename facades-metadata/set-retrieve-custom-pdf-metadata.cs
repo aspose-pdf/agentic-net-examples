@@ -1,9 +1,9 @@
-// Set and Retrieve Custom PDF Metadata with PdfFileInfo
+// Set and Retrieve Custom PDF Metadata using PdfFileInfo
 //
-// Demonstrates loading a PDF using PdfFileInfo, adding a custom metadata entry, extracting it, and
-// saving the value to a text file.
+// Demonstrates how to add a custom metadata entry to a PDF with PdfFileInfo, save the changes, and
+// then read the value back and write it to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,33 +15,37 @@ class Program
     {
         const string inputPdfPath = "input.pdf";
         const string outputTxtPath = "ConfidentialLevel.txt";
-        const string metaKey = "ConfidentialLevel";
-        const string metaValue = "High";
 
         if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Error: PDF file not found at '{inputPdfPath}'.");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        // Load PDF file information (no Document needed)
+        // Load PDF file information (metadata) using PdfFileInfo from Aspose.Pdf.Facades
         PdfFileInfo pdfInfo = new PdfFileInfo(inputPdfPath);
 
-        // Set custom metadata entry
-        pdfInfo.SetMetaInfo(metaKey, metaValue);
+        // Set a custom metadata entry
+        pdfInfo.SetMetaInfo("ConfidentialLevel", "High");
 
-        // Retrieve the metadata we just set
-        string extractedValue = pdfInfo.GetMetaInfo(metaKey);
+        // Save the updated PDF (overwrites the original file)
+        pdfInfo.Save(inputPdfPath);
+
+        // Retrieve the custom metadata value
+        string confidentialLevel = pdfInfo.GetMetaInfo("ConfidentialLevel") ?? string.Empty;
 
         // Write the extracted metadata to a text file
         try
         {
-            File.WriteAllText(outputTxtPath, extractedValue ?? string.Empty);
-            Console.WriteLine($"Metadata '{metaKey}' saved to '{outputTxtPath}'.");
+            using (StreamWriter writer = new StreamWriter(outputTxtPath, false))
+            {
+                writer.WriteLine(confidentialLevel);
+            }
+            Console.WriteLine($"Metadata extracted and saved to '{outputTxtPath}'.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Failed to write metadata to file: {ex.Message}");
+            Console.Error.WriteLine($"Error writing to text file: {ex.Message}");
         }
     }
 }

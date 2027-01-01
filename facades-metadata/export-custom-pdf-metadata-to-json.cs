@@ -1,68 +1,59 @@
-// Export Custom PDF Metadata to JSON
+// Export PDF Custom Metadata to JSON
 //
-// Loads a PDF, registers a custom XMP namespace, adds several custom metadata entries, extracts
-// those entries, and writes them to a JSON file.
+// Loads a PDF, adds built‑in and custom metadata entries, collects all metadata pairs, and writes
+// them to a pretty‑printed JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputJsonPath = "AllCustomPairs.json";
-        const string customNsPrefix = "custom";
-        const string customNsUri = "http://example.com/custom/";
+        const string inputPdf = "input.pdf";
+        const string outputJson = "AllCustomPairs.json";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Load the PDF file information using PdfXmpMetadata (XMP API)
-        var xmp = new PdfXmpMetadata();
-        xmp.BindPdf(inputPdfPath);
+        // Load the PDF document
+        using var doc = new Document(inputPdf);
 
-        // Register a custom namespace for our metadata entries
-        xmp.RegisterNamespaceURI(customNsPrefix, customNsUri);
+        // Set built‑in and custom metadata entries
+        doc.Info.Author = "John Doe";                     // built‑in property
+        doc.Info["Project"] = "Accessibility";            // custom property via indexer
+        doc.Info["Version"] = "1.0";                      // custom property via indexer
 
-        // Set multiple custom metadata entries (key format: "prefix:Name")
-        xmp.Add($"{customNsPrefix}:Project", new XmpValue("AsposeDemo"));
-        xmp.Add($"{customNsPrefix}:Author", new XmpValue("John Doe"));
-        xmp.Add($"{customNsPrefix}:Reviewed", new XmpValue(DateTime.UtcNow.ToString("o")));
-        xmp.Add($"{customNsPrefix}:Version", new XmpValue("1.0.3"));
-
-        // Retrieve all custom metadata pairs (filter by our namespace prefix)
-        var customPairs = new Dictionary<string, string>();
-        foreach (string key in xmp.Keys)
+        // Gather all metadata (built‑in Author + custom properties) into a dictionary
+        var allPairs = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
         {
-            if (key.StartsWith(customNsPrefix + ":"))
-            {
-                if (xmp.TryGetValue(key, out XmpValue value))
-                {
-                    // Strip the prefix for a cleaner JSON output
-                    string shortKey = key.Substring(customNsPrefix.Length + 1);
-                    customPairs[shortKey] = value.ToStringValue();
-                }
-            }
+            { "Author", doc.Info.Author }
+        };
+
+        // DocumentInfo implements IDictionary<string,string> – enumerate its keys
+        foreach (var key in doc.Info.Keys)
+        {
+            // Skip the built‑in Author that we already added
+            if (string.Equals(key, "Author", StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            var value = doc.Info[key];
+            if (value != null)
+                allPairs[key] = value;
         }
 
-        // Serialize the dictionary to JSON and write to file
-        var jsonOptions = new JsonSerializerOptions { WriteIndented = true };
-        string json = JsonSerializer.Serialize(customPairs, jsonOptions);
-        File.WriteAllText(outputJsonPath, json);
+        // Export the dictionary to a pretty‑printed JSON file
+        var json = JsonSerializer.Serialize(allPairs, new JsonSerializerOptions { WriteIndented = true });
+        File.WriteAllText(outputJson, json);
 
-        // Clean up
-        xmp.Close();
-
-        Console.WriteLine($"Custom metadata exported to '{outputJsonPath}'.");
+        Console.WriteLine($"Custom metadata exported to '{outputJson}'.");
     }
 }

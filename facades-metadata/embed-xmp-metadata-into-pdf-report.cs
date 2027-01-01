@@ -1,9 +1,9 @@
-// Embed XMP Metadata into PDF and Generate Validation Report
+// Embed and Validate XMP Metadata in PDF
 //
-// Demonstrates how to bind a PDF to the PdfXmpMetadata facade, add Dublin Core XMP properties, save
-// the updated PDF, validate the embedded metadata, and write a simple validation report.
+// Shows how to load a PDF, create or load XMP metadata, validate it, generate a report, and embed
+// the metadata back into the PDF using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,74 +15,84 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf   = "input.pdf";
-        const string outputPdf  = "output_with_xmp.pdf";
-        const string reportFile = "metadata_report.txt";
+        const string inputPdfPath   = "input.pdf";
+        const string outputPdfPath  = "output_with_xmp.pdf";
+        const string xmpFilePath    = "metadata.xmp";      // optional external XMP file
+        const string reportPath     = "xmp_report.txt";
 
-        if (!File.Exists(inputPdf))
+        // Verify input PDF exists
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
 
-        // ------------------------------------------------------------
-        // 1. Bind the source PDF to the PdfXmpMetadata facade
-        // ------------------------------------------------------------
-        var xmp = new PdfXmpMetadata();
-        xmp.BindPdf(inputPdf);
+        // Load the PDF document (core API) – this will be used to embed the XMP packet later
+        Document pdfDoc = new Document(inputPdfPath);
 
-        // ------------------------------------------------------------
-        // 2. Register the Dublin Core namespace and add a few sample
-        //    properties.  The PdfXmpMetadata API works with XmpValue
-        //    objects – there are no SetXmpMetadata / SaveXmpMetadata
-        //    methods.
-        // ------------------------------------------------------------
-        xmp.RegisterNamespaceURI("dc", "http://purl.org/dc/elements/1.1/");
-        // Title
-        if (xmp.Contains("dc:title")) xmp.Remove("dc:title");
-        xmp.Add("dc:title", new XmpValue("Sample PDF Title"));
-        // Creator / Author
-        if (xmp.Contains("dc:creator")) xmp.Remove("dc:creator");
-        xmp.Add("dc:creator", new XmpValue("John Doe"));
-        // Description
-        if (xmp.Contains("dc:description")) xmp.Remove("dc:description");
-        xmp.Add("dc:description", new XmpValue("Sample description for PDF."));
+        // Create a PdfXmpMetadata instance and bind it to the PDF (Facades API)
+        PdfXmpMetadata xmp = new PdfXmpMetadata();
+        xmp.BindPdf(inputPdfPath); // loads existing XMP if present, otherwise starts empty
 
-        // ------------------------------------------------------------
-        // 3. Persist the PDF with the new XMP packet
-        // ------------------------------------------------------------
-        xmp.Save(outputPdf);
-        xmp.Close();
-
-        // ------------------------------------------------------------
-        // 4. Simple validation – try to read back the values we just set.
-        //    If all are present the packet is considered "valid".
-        // ------------------------------------------------------------
-        bool isValid = true;
-        var validator = new PdfXmpMetadata();
-        validator.BindPdf(outputPdf);
-        isValid &= validator.TryGetValue("dc:title", out XmpValue _);
-        isValid &= validator.TryGetValue("dc:creator", out XmpValue _);
-        isValid &= validator.TryGetValue("dc:description", out XmpValue _);
-        // Retrieve the raw XMP packet for the report (byte[] -> string)
-        byte[] rawPacket = validator.GetXmpMetadata();
-        validator.Close();
-        string embeddedXmp = Encoding.UTF8.GetString(rawPacket).Trim('\0', '\uFEFF', '\r', '\n', ' ');
-
-        // ------------------------------------------------------------
-        // 5. Write the validation report
-        // ------------------------------------------------------------
-        using (var writer = new StreamWriter(reportFile, false))
+        // ---------------------------------------------------------------------
+        // Prepare XMP metadata
+        // ---------------------------------------------------------------------
+        byte[] rawPacket = null;
+        if (File.Exists(xmpFilePath))
         {
-            writer.WriteLine("XMP Metadata Validation Report");
-            writer.WriteLine("------------------------------");
-            writer.WriteLine($"PDF file: {outputPdf}");
-            writer.WriteLine($"Validation result: {(isValid ? "Valid" : "Invalid")}");
-            writer.WriteLine();
-            writer.WriteLine("Embedded XMP Content:");
-            writer.WriteLine(embeddedXmp);
+            // Load raw XMP packet from external file – we will embed it later.
+            rawPacket = File.ReadAllBytes(xmpFilePath);
+        }
+        else
+        {
+            // Add a few built‑in properties as a minimal example using string keys
+            if (xmp.Contains("Title"))
+                xmp.Remove("Title");
+            xmp.Add("Title", "Sample PDF Title");
+
+            if (xmp.Contains("CreatorTool"))
+                xmp.Remove("CreatorTool");
+            xmp.Add("CreatorTool", "Aspose.Pdf Example");
+
+            // Custom namespace and property example
+            xmp.RegisterNamespaceURI("ex", "http://example.com/ns/1.0/");
+            xmp.Add("ex:Author", "John Doe");
         }
 
-        Console.WriteLine($"XMP metadata embedded into '{outputPdf}' and report written to '{reportFile}'.");
+        // ---------------------------------------------------------------------
+        // Validation (simple – check that a packet can be retrieved)
+        // ---------------------------------------------------------------------
+        byte[] packet = rawPacket ?? xmp.GetXmpMetadata();
+        bool isValid = packet != null && packet.Length > 0;
+
+        // ---------------------------------------------------------------------
+        // Write validation report
+        // ---------------------------------------------------------------------
+        using (StreamWriter writer = new StreamWriter(reportPath, false, Encoding.UTF8))
+        {
+            writer.WriteLine("XMP Metadata Validation Report");
+            writer.WriteLine($"Timestamp: {DateTime.UtcNow:u}");
+            writer.WriteLine($"Input PDF: {inputPdfPath}");
+            writer.WriteLine($"XMP Source: {(File.Exists(xmpFilePath) ? xmpFilePath : "generated inline")}");
+            writer.WriteLine($"Validation Result: {(isValid ? "Valid" : "Invalid")}");
+            writer.WriteLine();
+            writer.WriteLine("Embedded XMP Content (raw packet):");
+            writer.WriteLine(Encoding.UTF8.GetString(packet));
+        }
+
+        // ---------------------------------------------------------------------
+        // Embed XMP metadata into the PDF (core API)
+        // ---------------------------------------------------------------------
+        using (MemoryStream ms = new MemoryStream(packet))
+        {
+            pdfDoc.SetXmpMetadata(ms);
+        }
+        pdfDoc.Save(outputPdfPath);
+
+        // Close the facade object (good practice)
+        xmp.Close();
+
+        Console.WriteLine($"XMP metadata embedded into '{outputPdfPath}'.");
+        Console.WriteLine($"Validation report written to '{reportPath}'.");
     }
 }

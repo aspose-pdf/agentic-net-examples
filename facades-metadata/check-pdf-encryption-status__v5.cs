@@ -1,9 +1,9 @@
 // Check PDF Encryption Status and Save Result
 //
-// Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, determine whether it is
-// encrypted, and write the boolean result to a text file.
+// Demonstrates using Aspose.Pdf.Facades.PdfFileInfo to determine if a PDF is encrypted and writing
+// the boolean outcome to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,16 +22,20 @@ class Program
             return;
         }
 
-        bool isEncrypted;
-        // PdfFileInfo implements IDisposable; wrap in using for deterministic disposal
-        using (PdfFileInfo fileInfo = new PdfFileInfo(pdfPath))
+        try
         {
-            isEncrypted = fileInfo.IsEncrypted;
+            // PdfFileInfo provides metadata about a PDF, including encryption status.
+            using (PdfFileInfo pdfInfo = new PdfFileInfo(pdfPath))
+            {
+                bool isEncrypted = pdfInfo.IsEncrypted;
+                // Write the boolean result as text to the output file.
+                File.WriteAllText(outputPath, isEncrypted.ToString());
+                Console.WriteLine($"Encryption status ({isEncrypted}) written to '{outputPath}'.");
+            }
         }
-
-        // Write the boolean result to a text file
-        File.WriteAllText(outputPath, isEncrypted.ToString());
-
-        Console.WriteLine($"Encryption status ({isEncrypted}) written to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

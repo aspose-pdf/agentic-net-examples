@@ -1,9 +1,9 @@
-// Check PDF Encryption Status and Create Report
+// Check PDF Encryption and Generate Report
 //
-// Loads a PDF using Aspose.Pdf.Facades.PdfFileInfo, determines if it is encrypted, and writes the
-// result to an EncryptionReport.txt file.
+// Demonstrates using Aspose.Pdf.Facades.PdfFileInfo to determine if a PDF is encrypted and writing
+// the result to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,28 +13,37 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
+        const string inputPdf = "input.pdf";
         const string reportPath = "EncryptionReport.txt";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Load PDF file information using the PdfFileInfo facade
-        PdfFileInfo fileInfo = new PdfFileInfo(pdfPath);
+        try
+        {
+            // PdfFileInfo implements IDisposable, so wrap it in a using block
+            using (PdfFileInfo pdfInfo = new PdfFileInfo(inputPdf))
+            {
+                // Check whether the PDF is encrypted
+                bool isEncrypted = pdfInfo.IsEncrypted;
 
-        // Check whether the PDF is encrypted
-        bool isEncrypted = fileInfo.IsEncrypted;
+                // Prepare the report content
+                string reportContent = isEncrypted
+                    ? "The PDF is encrypted."
+                    : "The PDF is not encrypted.";
 
-        // Prepare the report content
-        string report = $"File: {Path.GetFileName(pdfPath)}{Environment.NewLine}" +
-                        $"Encrypted: {isEncrypted}{Environment.NewLine}";
+                // Write the report to a text file
+                File.WriteAllText(reportPath, reportContent);
 
-        // Write the report to a text file
-        File.WriteAllText(reportPath, report);
-
-        Console.WriteLine($"Encryption report saved to '{reportPath}'.");
+                Console.WriteLine($"Encryption report saved to '{reportPath}'.");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

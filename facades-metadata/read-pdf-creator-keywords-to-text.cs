@@ -1,9 +1,9 @@
 // Read PDF Creator and Keywords and Save to Text File
 //
-// Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, retrieve the Creator and
-// Keywords metadata, and write them to a text file.
+// Demonstrates how to load a PDF with Aspose.Pdf.Facades, retrieve the Creator and Keywords
+// metadata, and write the combined information to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,12 +22,12 @@ class Program
             return;
         }
 
-        // Load PDF metadata using PdfFileInfo (facade API)
-        using (PdfFileInfo info = new PdfFileInfo(pdfPath))
+        // Load PDF metadata using the Facades API
+        using (PdfFileInfo pdfInfo = new PdfFileInfo(pdfPath))
         {
             // Retrieve Creator and Keywords; fallback to empty string if null
-            string creator = info.Creator ?? string.Empty;
-            string keywords = info.Keywords ?? string.Empty;
+            string creator = pdfInfo.Creator ?? string.Empty;
+            string keywords = pdfInfo.Keywords ?? string.Empty;
 
             // Combine the two values
             string combined = $"Creator: {creator}{Environment.NewLine}Keywords: {keywords}";

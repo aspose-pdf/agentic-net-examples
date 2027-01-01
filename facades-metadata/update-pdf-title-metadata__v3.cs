@@ -1,13 +1,12 @@
 // Update PDF Title Metadata using PdfFileInfo
 //
-// Demonstrates loading a PDF with PdfFileInfo, setting the Title metadata, and saving the updated
-// document to a new file.
+// Demonstrates loading a PDF with PdfFileInfo, setting the Title metadata, and persisting the
+// changes to a new file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -23,23 +22,16 @@ class Program
             return;
         }
 
-        try
+        // PdfFileInfo implements IDisposable, so wrap it in a using block.
+        using (PdfFileInfo pdfInfo = new PdfFileInfo(inputPath))
         {
-            // PdfFileInfo implements IDisposable, so wrap it in a using block.
-            using (PdfFileInfo pdfInfo = new PdfFileInfo(inputPath))
-            {
-                // Assign the new title.
-                pdfInfo.Title = "Annual Report";
+            // Assign a new title to the PDF document.
+            pdfInfo.Title = "Annual Report";
 
-                // Persist the changes to a new PDF file.
-                pdfInfo.SaveNewInfo(outputPath);
-            }
+            // Persist the changes to a new file.
+            pdfInfo.SaveNewInfo(outputPath);
+        }
 
-            Console.WriteLine($"Title updated and saved to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Title updated and saved to '{outputPath}'.");
     }
 }

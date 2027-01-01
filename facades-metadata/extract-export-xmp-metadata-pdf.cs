@@ -1,9 +1,9 @@
-// Extract and Export XMP Metadata from a PDF
+// Extract and Export PDF XMP Metadata
 //
-// Loads a PDF, reads its XMP metadata using Aspose.Pdf.Facades.PdfXmpMetadata, enumerates the XML
-// nodes, and saves the metadata to an external XML file.
+// Demonstrates how to bind a PDF to the XMP metadata handler, retrieve the XMP packet, enumerate
+// its elements, and save the raw metadata to an external XML file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,43 +24,29 @@ class Program
             return;
         }
 
-        // Bind the PDF to the XMP metadata handler
+        // Bind the PDF file to the XMP metadata handler
         using (var xmp = new PdfXmpMetadata())
         {
             xmp.BindPdf(inputPdf);
 
-            // Retrieve XMP metadata as a byte array and convert to string
+            // Retrieve the XMP metadata as a byte array and convert to a UTF‑8 string
             byte[] xmpBytes = xmp.GetXmpMetadata();
             string xmpXml = Encoding.UTF8.GetString(xmpBytes);
 
-            if (string.IsNullOrWhiteSpace(xmpXml))
+            // Load the XML into an XmlDocument for enumeration
+            var xmlDoc = new XmlDocument();
+            xmlDoc.LoadXml(xmpXml);
+
+            Console.WriteLine("XMP Metadata Elements:");
+            foreach (XmlNode node in xmlDoc.DocumentElement.ChildNodes)
             {
-                Console.WriteLine("No XMP metadata found in the PDF.");
-            }
-            else
-            {
-                // Parse the XML and enumerate its elements
-                var xmlDoc = new XmlDocument();
-                xmlDoc.LoadXml(xmpXml);
-                Console.WriteLine("XMP Metadata Elements:");
-                if (xmlDoc.DocumentElement != null)
-                    EnumerateXmlNode(xmlDoc.DocumentElement, 0);
+                // Print each element name and its inner text
+                Console.WriteLine($"{node.Name}: {node.InnerText}");
             }
 
-            // Export the XMP metadata to an external file
-            xmp.Save(outputMetadata);
-            Console.WriteLine($"XMP metadata exported to '{outputMetadata}'.");
-        }
-    }
-
-    static void EnumerateXmlNode(XmlNode node, int depth)
-    {
-        if (node == null) return;
-        string indent = new string(' ', depth * 2);
-        Console.WriteLine($"{indent}<{{node.Name}}>: {{node.InnerText.Trim()}}");
-        foreach (XmlNode child in node.ChildNodes)
-        {
-            EnumerateXmlNode(child, depth + 1);
+            // Export the raw XMP packet to an external file
+            File.WriteAllBytes(outputMetadata, xmpBytes);
+            Console.WriteLine($"Metadata exported to '{outputMetadata}'.");
         }
     }
 }

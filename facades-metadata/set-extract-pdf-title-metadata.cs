@@ -1,9 +1,9 @@
-// Set and Extract PDF Title Metadata with PdfFileInfo
+// Set and Retrieve PDF Title Metadata
 //
-// Demonstrates how to bind a PDF file using PdfFileInfo, set the document title, save the changes,
-// and then retrieve the title to write it to a text file.
+// Shows how to load a PDF with PdfFileInfo, assign a new Title, save the file, then read the Title
+// back and write it to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,31 +13,34 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string txtPath = "TitleExtract.txt";
+        const string inputPdf = "input.pdf";
+        const string outputPdf = "output.pdf";
+        const string titleFile = "TitleExtract.txt";
 
-        if (!File.Exists(pdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Bind PdfFileInfo to the PDF file
-        PdfFileInfo pdfInfo = new PdfFileInfo();
-        pdfInfo.BindPdf(pdfPath);
+        // Load PDF metadata, set a new title, and save the PDF
+        using (PdfFileInfo pdfInfo = new PdfFileInfo())
+        {
+            pdfInfo.BindPdf(inputPdf);          // Attach to the source PDF
+            pdfInfo.Title = "My New Title";     // Set the Title property
+            pdfInfo.Save(outputPdf);            // Persist changes (can overwrite original if desired)
+        }
 
-        // Set a new title for the PDF
-        pdfInfo.Title = "My New PDF Title";
-
-        // Save the updated metadata back to the same PDF file
-        pdfInfo.Save(pdfPath);
-
-        // Retrieve the title using the property
-        string extractedTitle = pdfInfo.Title;
+        // Re-open the saved PDF to read back the Title property
+        string extractedTitle;
+        using (PdfFileInfo pdfInfo = new PdfFileInfo())
+        {
+            pdfInfo.BindPdf(outputPdf);
+            extractedTitle = pdfInfo.Title;     // Retrieve the Title
+        }
 
         // Write the extracted title to a text file
-        File.WriteAllText(txtPath, extractedTitle);
-
-        Console.WriteLine($"Title extracted and saved to '{txtPath}'.");
+        File.WriteAllText(titleFile, extractedTitle ?? string.Empty);
+        Console.WriteLine($"Title extracted and written to {titleFile}");
     }
 }

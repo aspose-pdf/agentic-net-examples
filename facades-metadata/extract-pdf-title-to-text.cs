@@ -1,13 +1,13 @@
-// Extract PDF Title and Save to Text File
+// Extract PDF Title Metadata to Text File
 //
-// Demonstrates how to load a PDF with Aspose.Pdf, read the document's Title metadata, and write it
-// to a plain text file.
+// Shows how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, read the document's Title metadata,
+// and write the value to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using Aspose.Pdf.Facades;
 
 class Program
 {
@@ -24,15 +24,14 @@ class Program
 
         try
         {
-            // Document (not PdfFileInfo) provides access to PDF metadata such as Title.
-            using (Document doc = new Document(pdfPath))
-            {
-                // The Title is stored in the DocumentInfo (Info) object.
-                string title = doc.Info?.Title ?? string.Empty;
+            // Load PDF metadata using PdfFileInfo (facade API)
+            PdfFileInfo fileInfo = new PdfFileInfo(pdfPath);
 
-                // Write the title to the output text file.
-                File.WriteAllText(outputPath, title);
-            }
+            // Read the Title property; it may be null if not set
+            string title = fileInfo.Title ?? string.Empty;
+
+            // Write the title to a text file
+            File.WriteAllText(outputPath, title);
 
             Console.WriteLine($"Title extracted and saved to '{outputPath}'.");
         }

@@ -1,13 +1,12 @@
 // Read PDF Modification Date and Save to Text File
 //
-// Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, extract the ModDate metadata,
-// convert it to a DateTime, and write the result to a text file.
+// Shows how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, read the ModDate metadata, and write
+// it to a text file for record keeping.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Globalization;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -19,39 +18,22 @@ class Program
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
-        try
+        // PdfFileInfo implements IDisposable; wrap it in a using block.
+        using (PdfFileInfo info = new PdfFileInfo(pdfPath))
         {
-            // PdfFileInfo implements IDisposable; wrap it in a using block for deterministic disposal.
-            using (PdfFileInfo info = new PdfFileInfo(pdfPath))
-            {
-                // ModDate is returned as a string (PDF date format). Convert it to DateTime.
-                string modDateString = info.ModDate;
-                // Try to parse using the PDF date format "D:yyyyMMddHHmmssK"; fallback to generic parsing.
-                DateTime modDate;
-                if (!DateTime.TryParseExact(modDateString,
-                                            "'D:'yyyyMMddHHmmssK",
-                                            CultureInfo.InvariantCulture,
-                                            DateTimeStyles.None,
-                                            out modDate))
-                {
-                    // If the exact format fails, fall back to a more permissive parse.
-                    DateTime.TryParse(modDateString, out modDate);
-                }
+            // ModDate is a string. Use null/empty check instead of HasValue/Value.
+            string modDate = !string.IsNullOrEmpty(info.ModDate)
+                ? info.ModDate
+                : "No modification date";
 
-                // Write the date to a text file in ISO 8601 format.
-                string content = $"Modification Date: {modDate:O}";
-                File.WriteAllText(outputPath, content);
+            // Write the modification date to a text file.
+            File.WriteAllText(outputPath, modDate);
+        }
 
-                Console.WriteLine($"Modification date written to '{outputPath}'.");
-            }
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Modification date written to '{outputPath}'.");
     }
 }

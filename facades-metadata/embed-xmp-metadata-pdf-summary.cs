@@ -1,102 +1,95 @@
-// Embed XMP Metadata into a PDF and Create a Summary Report
+// Embed XMP Metadata into a PDF and Generate a Summary Report
 //
-// Demonstrates how to load a PDF, add custom and built‑in XMP metadata using the PdfXmpMetadata
-// facade, save the updated PDF, enumerate all metadata entries, and write a textual summary report.
+// Demonstrates how to bind a PDF with the PdfXmpMetadata facade, add Dublin Core XMP properties,
+// save the updated document, retrieve the raw XMP packet, and write a simple summary report.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
-using System.Collections.Generic;
 using System.IO;
+using System.Text;
+using System.Xml.Linq;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades; // PdfXmpMetadata lives here
-using Aspose.Pdf.Facades; // for XmpValue
+using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        // ---------------------------------------------------------------------
-        // 1. Paths – adjust as needed
-        // ---------------------------------------------------------------------
-        const string inputPdfPath  = "input.pdf";
-        const string outputPdfPath = "output_with_xmp.pdf";
-        const string reportPath    = "xmp_summary.txt";
+        const string inputPdf   = "input.pdf";
+        const string outputPdf  = "output_with_xmp.pdf";
+        const string reportPath = "xmp_report.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
         // ---------------------------------------------------------------------
-        // 2. Load the PDF and bind it to PdfXmpMetadata (Facade API)
+        // 1. Bind the PDF and embed XMP metadata using PdfXmpMetadata facade.
         // ---------------------------------------------------------------------
-        var xmp = new PdfXmpMetadata();
-        xmp.BindPdf(inputPdfPath);
-
-        // ---------------------------------------------------------------------
-        // 3. Register a custom namespace (Dublin Core) and add custom properties
-        // ---------------------------------------------------------------------
-        const string dcPrefix = "dc";
-        const string dcUri    = "http://purl.org/dc/elements/1.1/";
-        xmp.RegisterNamespaceURI(dcPrefix, dcUri);
-
-        // The Facade API accepts plain string values – no need for XmpValue objects.
-        xmp.Add($"{dcPrefix}:title",       "Sample Document Title");
-        xmp.Add($"{dcPrefix}:creator",     "John Doe");
-        xmp.Add($"{dcPrefix}:description","This PDF contains sample XMP metadata.");
-        xmp.Add($"{dcPrefix}:subject",    "Aspose.Pdf XMP Example");
-
-        // ---------------------------------------------------------------------
-        // 4. Add a built‑in property (CreateDate) using the DefaultMetadataProperties enum
-        // ---------------------------------------------------------------------
-        if (xmp.Contains(DefaultMetadataProperties.CreateDate))
-            xmp.Remove(DefaultMetadataProperties.CreateDate);
-        // Add the date as an ISO‑8601 string – the Facade API will store it correctly.
-        xmp.Add(DefaultMetadataProperties.CreateDate, DateTime.UtcNow.ToString("o"));
-
-        // ---------------------------------------------------------------------
-        // 5. Save the PDF with the new XMP metadata
-        // ---------------------------------------------------------------------
-        xmp.Save(outputPdfPath);
-
-        // ---------------------------------------------------------------------
-        // 6. Enumerate all XMP entries (key/value pairs) BEFORE closing the facade
-        // ---------------------------------------------------------------------
-        var allProperties = new Dictionary<string, string>();
-        foreach (string key in xmp.Keys)
+        using (var xmp = new PdfXmpMetadata())
         {
-            if (xmp.TryGetValue(key, out XmpValue val))
-                allProperties[key] = val.ToStringValue();
-            else
-                allProperties[key] = string.Empty;
+            // Bind to the source PDF (file path or stream is accepted).
+            xmp.BindPdf(inputPdf);
+
+            // Register the Dublin Core namespace used in the sample XML.
+            xmp.RegisterNamespaceURI("dc", "http://purl.org/dc/elements/1.1/");
+
+            // Add (or replace) the desired XMP properties.
+            // The API works with XmpValue objects; simple strings are wrapped automatically.
+            // If a property already exists, remove it first to avoid duplicates.
+            void Set(string key, XmpValue value)
+            {
+                if (xmp.Contains(key))
+                    xmp.Remove(key);
+                xmp.Add(key, value);
+            }
+
+            Set("dc:title",      new XmpValue("Sample PDF Title"));
+            Set("dc:creator",    new XmpValue("John Doe"));
+            Set("dc:description",new XmpValue("Sample description for PDF."));
+
+            // Save the PDF with the new XMP packet.
+            xmp.Save(outputPdf);
+            // Close the facade (releases the bound document).
+            xmp.Close();
         }
 
         // ---------------------------------------------------------------------
-        // 7. Release resources
+        // 2. Retrieve the raw XMP packet, parse it and write a summary report.
         // ---------------------------------------------------------------------
-        xmp.Close();
+        byte[] rawPacket;
+        using (var reader = new PdfXmpMetadata())
+        {
+            reader.BindPdf(outputPdf);
+            rawPacket = reader.GetXmpMetadata(); // returns byte[]
+            reader.Close();
+        }
 
-        // ---------------------------------------------------------------------
-        // 8. Write a summary report file
-        // ---------------------------------------------------------------------
-        using (var writer = new StreamWriter(reportPath, false))
+        // Convert the byte[] to a UTF‑8 string, trimming possible BOM/NULL chars.
+        string rawXml = Encoding.UTF8.GetString(rawPacket)
+                                         .Trim('\0', '\uFEFF', '\r', '\n', ' ');
+
+        // Parse the XML.
+        XDocument xmlDoc = XDocument.Parse(rawXml);
+
+        // Write a simple leaf‑node summary.
+        using (StreamWriter writer = new StreamWriter(reportPath))
         {
             writer.WriteLine("XMP Metadata Summary");
             writer.WriteLine("====================");
-            writer.WriteLine($"Source PDF : {inputPdfPath}");
-            writer.WriteLine($"Output PDF : {outputPdfPath}");
-            writer.WriteLine($"Generated  : {DateTime.Now}");
-            writer.WriteLine();
-            writer.WriteLine("Embedded XMP Properties:");
-            writer.WriteLine("-------------------------");
-
-            foreach (var kvp in allProperties)
-                writer.WriteLine($"{kvp.Key} = {kvp.Value}");
+            foreach (XElement element in xmlDoc.Descendants())
+            {
+                if (!element.HasElements && !string.IsNullOrWhiteSpace(element.Value))
+                {
+                    writer.WriteLine($"{element.Name.LocalName}: {element.Value}");
+                }
+            }
         }
 
-        Console.WriteLine($"XMP metadata embedded and saved to '{outputPdfPath}'.");
+        Console.WriteLine($"XMP metadata embedded and saved to '{outputPdf}'.");
         Console.WriteLine($"Summary report written to '{reportPath}'.");
     }
 }

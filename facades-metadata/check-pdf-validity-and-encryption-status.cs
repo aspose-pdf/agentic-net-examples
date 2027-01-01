@@ -1,13 +1,13 @@
 // Check PDF Validity and Encryption Status
 //
-// Demonstrates how to use Aspose.Pdf.Facades.PdfFileInfo to verify that a file is a PDF and whether
-// it is encrypted, then writes the results to a text file.
+// Demonstrates how to load a PDF with PdfFileInfo, verify that it is a valid PDF, and determine
+// whether it is encrypted, then write the results to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;   // PdfFileInfo resides here
+using Aspose.Pdf.Facades;
 
 class Program
 {
@@ -22,30 +22,23 @@ class Program
             return;
         }
 
-        try
+        // PdfFileInfo implements IDisposable, so wrap it in a using block
+        using (PdfFileInfo fileInfo = new PdfFileInfo())
         {
-            // PdfFileInfo implements IDisposable, so wrap it in a using block
-            using (PdfFileInfo info = new PdfFileInfo())
-            {
-                // Bind the PDF file to the PdfFileInfo instance
-                info.BindPdf(inputPdfPath);
+            // Bind the PDF file to the PdfFileInfo instance
+            fileInfo.BindPdf(inputPdfPath);
 
-                // Retrieve the required flags
-                bool isPdf = info.IsPdfFile;
-                bool isEncrypted = info.IsEncrypted;
+            // Check if the file is a valid PDF and whether it is encrypted
+            bool isPdf = fileInfo.IsPdfFile;
+            bool isEncrypted = fileInfo.IsEncrypted;
 
-                // Prepare the output text
-                string result = $"IsPdfFile={isPdf}{Environment.NewLine}IsEncrypted={isEncrypted}";
+            // Prepare the status text
+            string status = $"IsPdfFile={isPdf}{Environment.NewLine}IsEncrypted={isEncrypted}";
 
-                // Write the flags to the text file
-                File.WriteAllText(outputTxtPath, result);
+            // Write the flags to FileStatus.txt
+            File.WriteAllText(outputTxtPath, status);
 
-                Console.WriteLine($"File status written to '{outputTxtPath}'.");
-            }
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            Console.WriteLine($"File status written to '{outputTxtPath}'.");
         }
     }
 }

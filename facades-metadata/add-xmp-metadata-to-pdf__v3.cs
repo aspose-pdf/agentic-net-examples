@@ -1,13 +1,14 @@
-// Add and Enumerate XMP Metadata in a PDF
+// Add XMP Metadata to PDF and List Its Properties
 //
-// Demonstrates how to bind a PDF to the PdfXmpMetadata facade, register namespaces, add or replace
-// XMP properties, save the PDF, and then read back and list all leaf metadata elements.
+// Demonstrates how to bind a PDF to Aspose.Pdf.Facades.PdfXmpMetadata, set built‑in and custom XMP
+// properties, enumerate them by parsing the raw XMP packet, and save the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Xml.Linq;
 using Aspose.Pdf;
@@ -17,94 +18,81 @@ class Program
 {
     static void Main()
     {
-        // Paths for output PDF (input will be generated on‑the‑fly)
-        const string outputPath = "output_with_xmp.pdf";
+        const string inputPath = "input.pdf";
+        const string outputPath = "output_xmp.pdf";
 
-        // ------------------------------------------------------------
-        // 0. Create a minimal PDF in memory – this replaces the missing "input.pdf"
-        // ------------------------------------------------------------
-        byte[] pdfBytes;
-        using (var doc = new Document())
+        if (!File.Exists(inputPath))
         {
-            doc.Pages.Add(); // at least one page is required for XMP binding
-            using (var ms = new MemoryStream())
-            {
-                doc.Save(ms);
-                pdfBytes = ms.ToArray();
-            }
+            Console.Error.WriteLine($"File not found: {inputPath}");
+            return;
         }
 
-        // ------------------------------------------------------------
-        // 1. Bind the PDF bytes to a PdfXmpMetadata facade
-        // ------------------------------------------------------------
+        // Bind the PDF to the XMP metadata handler
         var xmp = new PdfXmpMetadata();
-        // Keep the stream alive until after we have saved the PDF
-        var pdfStream = new MemoryStream(pdfBytes);
-        pdfStream.Position = 0; // ensure the stream is at the beginning
-        xmp.BindPdf(pdfStream);
+        xmp.BindPdf(inputPath);
 
-        // ------------------------------------------------------------
-        // 2. Register the namespaces that will be used for custom keys
-        // ------------------------------------------------------------
-        xmp.RegisterNamespaceURI("dc",   "http://purl.org/dc/elements/1.1/");
-        xmp.RegisterNamespaceURI("pdf",  "http://ns.adobe.com/pdf/1.3/");
-        xmp.RegisterNamespaceURI("xmp",  "http://ns.adobe.com/xap/1.0/");
-
-        // ------------------------------------------------------------
-        // 3. Add (or replace) the desired XMP properties
-        // ------------------------------------------------------------
-        void AddOrReplace(string key, XmpValue value)
+        // Helper to (re)write built‑in XMP properties safely
+        void SetBuiltin(DefaultMetadataProperties prop, XmpValue value)
         {
-            if (xmp.Contains(key))
-            {
-                xmp.Remove(key);
-            }
-            xmp.Add(key, value);
+            if (xmp.Contains(prop))
+                xmp.Remove(prop);
+            xmp.Add(prop, value);
         }
 
-        AddOrReplace("dc:title",       new XmpValue("Sample PDF"));
-        AddOrReplace("dc:creator",     new XmpValue("John Doe"));
-        AddOrReplace("dc:description", new XmpValue("Demo document for XMP metadata"));
-        AddOrReplace("pdf:Producer",   new XmpValue("Aspose.Pdf for .NET"));
-        AddOrReplace("xmp:CreateDate", new XmpValue(DateTime.UtcNow));
+        // Write some built‑in properties
+        SetBuiltin(DefaultMetadataProperties.CreatorTool, new XmpValue("Aspose.Pdf for .NET"));
+        SetBuiltin(DefaultMetadataProperties.MetadataDate, new XmpValue(DateTime.UtcNow));
+        SetBuiltin(DefaultMetadataProperties.CreateDate, new XmpValue(DateTime.UtcNow));
 
-        // ------------------------------------------------------------
-        // 4. Save the PDF with the updated XMP packet
-        // ------------------------------------------------------------
-        xmp.Save(outputPath);
-        // Close the facade and the stream after saving
-        xmp.Close();
-        pdfStream.Dispose();
-        Console.WriteLine($"PDF saved with updated XMP metadata to '{outputPath}'.");
+        // Register a custom namespace and add custom properties
+        xmp.RegisterNamespaceURI("dc", "http://purl.org/dc/elements/1.1/");
+        xmp.Add("dc:title", new XmpValue("Sample Document Title"));
+        xmp.Add("dc:creator", new XmpValue("John Doe"));
+        xmp.Add("dc:description", new XmpValue("This PDF contains sample XMP metadata."));
 
-        // ------------------------------------------------------------
-        // 5. Read back the XMP packet and enumerate all leaf elements
-        // ------------------------------------------------------------
-        var reader = new PdfXmpMetadata();
-        reader.BindPdf(outputPath);
-        byte[] rawPacket = reader.GetXmpMetadata();
-        reader.Close();
-
-        // Trim possible leading/trailing nulls or BOM before parsing
-        string xmlString = Encoding.UTF8.GetString(rawPacket)
-                                            .Trim('\0', '\uFEFF', ' ', '\r', '\n');
-        var dict = new Dictionary<string, string>();
-        if (!string.IsNullOrWhiteSpace(xmlString))
+        // Enumerate all XMP properties – the API does not expose GetAllProperties,
+        // so we retrieve the raw XMP packet and parse it as XML.
+        byte[] rawPacket = xmp.GetXmpMetadata();
+        var properties = new Dictionary<string, string>();
+        if (rawPacket != null && rawPacket.Length > 0)
         {
-            XDocument xml = XDocument.Parse(xmlString);
-            foreach (XElement leaf in xml.Descendants())
+            // Convert to string, trimming possible null‑terminators and BOM.
+            string xmlString = Encoding.UTF8.GetString(rawPacket)
+                .Trim('\0', '\uFEFF', ' ', '\r', '\n');
+            try
             {
-                if (!leaf.HasElements)
+                XDocument doc = XDocument.Parse(xmlString);
+                // Walk through all leaf elements (elements without child elements).
+                foreach (XElement leaf in doc.Descendants().Where(e => !e.HasElements))
                 {
-                    dict[leaf.Name.LocalName] = leaf.Value;
+                    // Use the full name (including namespace prefix) as the key.
+                    string key = leaf.Name.LocalName;
+                    if (!string.IsNullOrEmpty(leaf.Name.NamespaceName))
+                    {
+                        // Find the prefix for the namespace.
+                        // GetPrefixOfNamespace returns the prefix string for a given XNamespace.
+                        string prefix = doc.Root.GetPrefixOfNamespace(leaf.Name.Namespace) ?? "";
+                        if (!string.IsNullOrEmpty(prefix))
+                            key = $"{prefix}:{leaf.Name.LocalName}";
+                    }
+                    properties[key] = leaf.Value;
                 }
             }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Failed to parse XMP XML: {ex.Message}");
+            }
         }
 
-        Console.WriteLine("Current XMP metadata properties (leaf elements):");
-        foreach (var kvp in dict)
+        Console.WriteLine("XMP metadata properties:");
+        foreach (var kvp in properties)
         {
             Console.WriteLine($"{kvp.Key} = {kvp.Value}");
         }
+
+        // Save the PDF with the updated XMP metadata
+        xmp.Save(outputPath);
+        xmp.Close();
+        Console.WriteLine($"PDF saved with XMP metadata to '{outputPath}'.");
     }
 }

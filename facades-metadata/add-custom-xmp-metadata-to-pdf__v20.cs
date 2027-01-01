@@ -1,9 +1,9 @@
-// Add Custom XMP Metadata to a PDF
+// Add and Retrieve XMP Metadata in PDF
 //
-// Demonstrates how to bind XMP metadata to a PDF, register a custom namespace, add and retrieve
-// custom properties, and save the updated document.
+// Shows how to bind a PDF to the PdfXmpMetadata facade, add custom XMP properties, save the updated
+// PDF, and read the properties back for verification.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,49 +19,41 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Bind XMP metadata to the PDF
-        using (var xmp = new PdfXmpMetadata())
+        // Copy the original PDF to a new file that will receive the XMP metadata
+        File.Copy(inputPath, outputPath, true);
+
+        // Bind the PDF to the XMP facade
+        using (var xmpFacade = new PdfXmpMetadata())
         {
-            xmp.BindPdf(inputPath);
+            xmpFacade.BindPdf(outputPath);
 
-            // Register a custom namespace prefix
-            const string prefix = "ex";
-            const string customNamespace = "http://example.com/custom/";
-            xmp.RegisterNamespaceURI(prefix, customNamespace);
+            // Add custom XMP metadata properties using string keys
+            xmpFacade.Add("Title", "Schedule B Document");
+            xmpFacade.Add("Author", "John Doe");
 
-            // Prepare property keys
-            string propOneKey = $"{prefix}:PropertyOne";
-            string propTwoKey = $"{prefix}:PropertyTwo";
-
-            // Remove existing entries if they exist (to avoid duplicates)
-            if (xmp.Contains(propOneKey)) xmp.Remove(propOneKey);
-            if (xmp.Contains(propTwoKey)) xmp.Remove(propTwoKey);
-
-            // Add custom properties
-            xmp.Add(propOneKey, new XmpValue("ValueOne"));
-            xmp.Add(propTwoKey, new XmpValue("ValueTwo"));
-
-            // Retrieve the added properties
-            string propOne = null;
-            string propTwo = null;
-
-            if (xmp.TryGetValue(propOneKey, out XmpValue val1))
-                propOne = val1.ToStringValue();
-
-            if (xmp.TryGetValue(propTwoKey, out XmpValue val2))
-                propTwo = val2.ToStringValue();
-
-            Console.WriteLine($"PropertyOne: {propOne}");
-            Console.WriteLine($"PropertyTwo: {propTwo}");
-
-            // Save the PDF with the updated XMP metadata
-            xmp.Save(outputPath);
+            // Save the PDF with the new XMP packet
+            xmpFacade.Save(outputPath);
         }
 
-        Console.WriteLine($"Saved PDF with metadata to '{outputPath}'.");
+        // Retrieve the metadata back from the PDF to verify
+        string title = string.Empty;
+        string author = string.Empty;
+        using (var reader = new PdfXmpMetadata())
+        {
+            reader.BindPdf(outputPath);
+
+            if (reader.TryGetValue("Title", out XmpValue titleVal))
+                title = titleVal.ToStringValue();
+            if (reader.TryGetValue("Author", out XmpValue authorVal))
+                author = authorVal.ToStringValue();
+        }
+
+        Console.WriteLine($"Title  : {title}");
+        Console.WriteLine($"Author : {author}");
+        Console.WriteLine($"Metadata bound and saved to '{outputPath}'.");
     }
 }

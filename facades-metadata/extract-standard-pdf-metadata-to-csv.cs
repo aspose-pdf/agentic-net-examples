@@ -1,12 +1,13 @@
 // Extract Standard PDF Metadata to CSV
 //
-// Demonstrates loading a PDF with PdfFileInfo, reading its standard metadata properties, and
-// writing them to a CSV file.
+// Shows how to use Aspose.Pdf.Facades.PdfFileInfo to read a PDF's standard metadata fields and
+// write them into a CSV file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
+using System.Linq;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -18,45 +19,52 @@ class Program
 
         if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Error: File not found – {inputPdfPath}");
             return;
         }
 
-        // PdfFileInfo implements IDisposable, so wrap it in a using block
-        using (PdfFileInfo info = new PdfFileInfo())
+        // PdfFileInfo implements IDisposable, so wrap it in a using block.
+        using (PdfFileInfo info = new PdfFileInfo(inputPdfPath))
         {
-            // Bind the PDF file to the PdfFileInfo object
-            info.BindPdf(inputPdfPath);
+            // Convert the Header dictionary (if any) to a readable string.
+            string headerString = info.Header != null && info.Header.Any()
+                ? string.Join("; ", info.Header.Select(kv => $"{kv.Key}={kv.Value}"))
+                : string.Empty;
 
-            // Open a StreamWriter for the CSV output
-            using (StreamWriter writer = new StreamWriter(outputCsvPath, false))
+            // Collect standard metadata properties that are available in PdfFileInfo.
+            var metadata = new (string Name, string Value)[]
             {
-                // Write CSV header
+                ("Title",            info.Title ?? string.Empty),
+                ("Author",           info.Author ?? string.Empty),
+                ("Subject",          info.Subject ?? string.Empty),
+                ("Keywords",         info.Keywords ?? string.Empty),
+                ("Creator",          info.Creator ?? string.Empty),
+                ("Producer",         info.Producer ?? string.Empty),
+                ("CreationDate",     info.CreationDate ?? string.Empty),
+                ("ModDate",          info.ModDate ?? string.Empty),
+                ("Header",           headerString),
+                // PdfVersion and Trapped are not part of the PdfFileInfo API in the current version,
+                // so they are omitted to keep the code compile‑time safe.
+            };
+
+            // Write CSV file.
+            using (StreamWriter writer = new StreamWriter(outputCsvPath, false, System.Text.Encoding.UTF8))
+            {
+                // Header
                 writer.WriteLine("Property,Value");
 
-                // Helper to write a line safely (escape commas and quotes)
-                void WriteLine(string property, string value)
+                foreach (var (Name, Value) in metadata)
                 {
-                    // Replace double quotes with two double quotes and wrap the field in quotes
-                    string escaped = (value ?? string.Empty).Replace("\"", "\"\"");
-                    writer.WriteLine($"{property},\"{escaped}\"");
+                    // Escape double quotes by doubling them and wrap the field in quotes if needed.
+                    string escapedValue = Value.Contains('"') ? Value.Replace("\"", "\"\"") : Value;
+                    if (escapedValue.Contains(',') || escapedValue.Contains('"') || escapedValue.Contains('\n'))
+                        escapedValue = $"\"{escapedValue}\"";
+
+                    writer.WriteLine($"{Name},{escapedValue}");
                 }
-
-                // Standard metadata properties supported by PdfFileInfo
-                WriteLine("Title",            info.Title);
-                WriteLine("Author",           info.Author);
-                WriteLine("Subject",          info.Subject);
-                WriteLine("Keywords",         info.Keywords);
-                WriteLine("Creator",          info.Creator);
-                WriteLine("Producer",         info.Producer);
-                WriteLine("CreationDate",     info.CreationDate ?? string.Empty);
-                WriteLine("ModificationDate", info.ModDate ?? string.Empty);
-                // The following properties are not part of PdfFileInfo in Aspose.PDF 26.x and have been omitted:
-                // Trapped, PdfVersion
-                WriteLine("PageCount",        info.NumberOfPages.ToString());
             }
-        }
 
-        Console.WriteLine($"Standard metadata written to '{outputCsvPath}'.");
+            Console.WriteLine($"Standard metadata written to '{outputCsvPath}'.");
+        }
     }
 }

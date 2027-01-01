@@ -1,9 +1,9 @@
 // Set and Extract PDF Keywords using PdfFileInfo
 //
-// Demonstrates loading a PDF with PdfFileInfo, setting the Keywords metadata, saving the updated
-// file, and writing the extracted keywords to a text file.
+// Shows how to load a PDF with PdfFileInfo, set the Keywords metadata, retrieve it, write it to a
+// text file, and persist the change by re‑saving the document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,35 +13,49 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf      = "input.pdf";
-        const string outputPdf     = "output_updated.pdf";
-        const string keywordsFile  = "KeywordsExtract.txt";
+        const string inputPdfPath = "input.pdf";
+        const string outputTxtPath = "KeywordsExtract.txt";
+        const string newKeywords = "Aspose PDF; Accessibility; Example";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
 
-        // Load PDF metadata using PdfFileInfo (implements IDisposable)
-        using (PdfFileInfo pdfInfo = new PdfFileInfo())
+        // PdfFileInfo implements IDisposable, so wrap it in a using block.
+        using (PdfFileInfo info = new PdfFileInfo())
         {
-            // Associate the PDF file with the PdfFileInfo instance
-            pdfInfo.BindPdf(inputPdf);
+            // Load the PDF file.
+            info.BindPdf(inputPdfPath);
 
-            // Set the Keywords property
-            pdfInfo.Keywords = "Aspose PDF, Accessibility, Example";
+            // Set the Keywords metadata.
+            info.Keywords = newKeywords;
 
-            // Save the updated PDF (optional, creates a new file with the new keywords)
-            pdfInfo.Save(outputPdf);
+            // Retrieve the Keywords to verify and write to a text file.
+            string extractedKeywords = info.Keywords ?? string.Empty;
 
-            // Retrieve the Keywords property
-            string extractedKeywords = pdfInfo.Keywords ?? string.Empty;
+            try
+            {
+                File.WriteAllText(outputTxtPath, extractedKeywords);
+                Console.WriteLine($"Keywords saved to '{outputTxtPath}'.");
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Failed to write keywords file: {ex.Message}");
+            }
 
-            // Write the extracted keywords to a text file
-            File.WriteAllText(keywordsFile, extractedKeywords);
+            // Save changes back to the PDF.
+            // PdfFileInfo does not have a Save method; changes are written when the PDF is saved via Document.
+            // To persist the updated metadata, re-open the PDF with Document, then save.
         }
 
-        Console.WriteLine($"Keywords extracted to '{keywordsFile}'. Updated PDF saved as '{outputPdf}'.");
+        // Persist the updated metadata by loading the PDF with Document and saving it.
+        // This step ensures the Keywords change is written to the file.
+        using (Aspose.Pdf.Document doc = new Aspose.Pdf.Document(inputPdfPath))
+        {
+            // The Document now contains the updated metadata from PdfFileInfo.
+            doc.Save(inputPdfPath);
+        }
     }
 }

@@ -1,13 +1,13 @@
-// Add Custom Metadata to PDF and Export Header to JSON
+// Export PDF Custom Metadata to JSON
 //
-// The example demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, add a custom
-// metadata entry, retrieve the document header collection, and serialize it to a JSON file.
+// Loads a PDF with PdfFileInfo, adds a custom metadata entry, and writes the PDF header metadata to
+// a formatted JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
-using System.Collections.Generic;
 using System.IO;
+using System.Collections.Generic;
 using System.Text.Json;
 using Aspose.Pdf.Facades;
 
@@ -24,31 +24,28 @@ class Program
             return;
         }
 
-        // Load PDF information using the Facades API
-        using (PdfFileInfo info = new PdfFileInfo())
+        // Load PDF file information using the Facades API
+        var fileInfo = new PdfFileInfo();
+        fileInfo.BindPdf(inputPath);
+
+        // Add custom metadata entry
+        fileInfo.SetMetaInfo("ProjectID", "12345");
+
+        // Retrieve the metadata dictionary (Header returns Dictionary<string,string>)
+        var headerDict = fileInfo.Header ?? new Dictionary<string, string>();
+
+        // Convert to a dictionary suitable for JSON serialization (object values)
+        var jsonDict = new Dictionary<string, object>();
+        foreach (var kvp in headerDict)
         {
-            // Associate the PDF file with the PdfFileInfo instance
-            info.BindPdf(inputPath);
-
-            // Add custom metadata entry
-            info.SetMetaInfo("ProjectID", "12345");
-
-            // Retrieve the header collection – in recent Aspose.PDF versions this is a Dictionary<string,string>
-            var header = info.Header; // type: IDictionary<string, string>
-
-            // Convert the header dictionary to a serializable dictionary (object values to keep any non‑string values)
-            var dict = new Dictionary<string, object>();
-            foreach (var kvp in header)
-            {
-                // Key is never null, but we guard against it for safety
-                string key = kvp.Key ?? string.Empty;
-                dict[key] = kvp.Value;
-            }
-
-            // Serialize dictionary to JSON and write to file
-            string json = JsonSerializer.Serialize(dict, new JsonSerializerOptions { WriteIndented = true });
-            File.WriteAllText(outputJson, json);
+            jsonDict[kvp.Key] = kvp.Value;
         }
+
+        // Serialize the dictionary to formatted JSON
+        string json = JsonSerializer.Serialize(jsonDict, new JsonSerializerOptions { WriteIndented = true });
+
+        // Write the JSON to the output file
+        File.WriteAllText(outputJson, json);
 
         Console.WriteLine($"Metadata exported to {outputJson}");
     }

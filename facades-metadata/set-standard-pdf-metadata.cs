@@ -1,12 +1,13 @@
-// Set Standard PDF Metadata with PdfFileInfo
+// Set Standard PDF Metadata Using PdfFileInfo
 //
-// Demonstrates loading a PDF using PdfFileInfo, setting standard metadata fields (Author, Title,
-// Keywords, Creator), and saving the updated document.
+// Demonstrates how to load a PDF with PdfFileInfo, assign standard metadata fields (Author, Title,
+// Keywords, Creator), and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -22,19 +23,19 @@ class Program
             return;
         }
 
-        // PdfFileInfo implements IDisposable, so wrap it in a using block.
-        using (PdfFileInfo pdfInfo = new PdfFileInfo(inputPath))
+        // PdfFileInfo implements IDisposable – wrap it in a using block for deterministic cleanup
+        using (PdfFileInfo info = new PdfFileInfo(inputPath))
         {
-            // Set standard metadata properties.
-            pdfInfo.Author   = "John Doe";
-            pdfInfo.Title    = "Sample Document";
-            pdfInfo.Keywords = "Aspose, PDF, Metadata";
-            pdfInfo.Creator  = "My Application";
+            // Set standard metadata properties
+            info.Author   = "John Doe";
+            info.Title    = "Sample Document with Complete Metadata";
+            info.Keywords = "Aspose.Pdf, Metadata, Example";
+            info.Creator  = "My Application";
 
-            // Save the PDF with the updated metadata.
-            pdfInfo.Save(outputPath);
+            // Save the PDF with the updated metadata
+            info.Save(outputPath);
         }
 
-        Console.WriteLine($"Metadata updated and saved to '{outputPath}'.");
+        Console.WriteLine($"PDF saved with updated metadata to '{outputPath}'.");
     }
 }

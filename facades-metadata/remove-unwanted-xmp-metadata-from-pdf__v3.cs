@@ -1,102 +1,83 @@
-// Remove Unwanted XMP Metadata from PDF
+// Remove XMP Metadata Entries from PDF
 //
-// Shows how to bind a PDF with PdfXmpMetadata, delete specific XMP entries, validate the resulting
-// XML packet, and save the cleaned PDF.
+// Demonstrates how to load a PDF, bind its XMP metadata, remove built‑in and custom XMP properties,
+// and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Linq;
-using System.Xml.Linq;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputPdf = "output.pdf";
+        const string inputPath  = "input.pdf";
+        const string outputPath = "output.pdf";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
         try
         {
-            // Instantiate the XMP metadata facade and bind the PDF
-            using (var xmp = new PdfXmpMetadata())
+            // Load the PDF and bind its XMP metadata
+            using (PdfXmpMetadata xmp = new PdfXmpMetadata())
             {
-                xmp.BindPdf(inputPdf);
+                xmp.BindPdf(inputPath);
 
-                // Unwanted XMP entries defined as (namespace URI, property name)
-                var unwantedEntries = new (string ns, string name)[]
-                {
-                    ("http://purl.org/dc/elements/1.1/", "creator"),
-                    ("http://ns.adobe.com/xap/1.0/", "CreateDate"),
-                    ("http://ns.adobe.com/pdf/1.3/", "Producer")
-                };
+                // -----------------------------------------------------------------
+                // Remove unwanted built‑in XMP properties (if they exist)
+                // -----------------------------------------------------------------
+                // Example: remove the standard "Creator" and "Producer" entries.
+                // These are accessed via their string names, not via DefaultMetadataProperties.
+                if (xmp.Contains("Creator"))
+                    xmp.Remove("Creator");
 
-                // Remove each unwanted entry by scanning the existing keys
-                foreach (var (ns, name) in unwantedEntries)
-                {
-                    // Find keys that match the namespace URI and property name
-                    var matchingKeys = xmp.Keys
-                        .Where(k =>
-                        {
-                            var parts = k.Split(':');
-                            if (parts.Length != 2) return false;
-                            var prefix = parts[0];
-                            var localName = parts[1];
-                            var uri = xmp.GetNamespaceURIByPrefix(prefix);
-                            return string.Equals(uri, ns, StringComparison.Ordinal) &&
-                                   string.Equals(localName, name, StringComparison.Ordinal);
-                        })
-                        .ToList();
+                if (xmp.Contains("Producer"))
+                    xmp.Remove("Producer");
 
-                    // Remove each matching key
-                    foreach (var key in matchingKeys)
-                    {
-                        if (xmp.Contains(key))
-                        {
-                            xmp.Remove(key);
-                            Console.WriteLine($"Removed XMP entry: {key}");
-                        }
-                    }
-                }
+                // -----------------------------------------------------------------
+                // Remove custom XMP entries (if they exist)
+                // -----------------------------------------------------------------
+                // Register the namespaces that were used when the entries were added.
+                const string dcNs  = "http://purl.org/dc/elements/1.1/";
+                const string pdfNs = "http://ns.adobe.com/pdf/1.3/";
+                xmp.RegisterNamespaceURI("dc", dcNs);
+                xmp.RegisterNamespaceURI("pdf", pdfNs);
 
-                // Simple validation: ensure the resulting XMP packet is well‑formed XML.
-                // Aspose.Pdf does not expose a direct schema‑validation API.
-                bool isValid = true;
-                try
-                {
-                    byte[] rawPacket = xmp.GetXmpMetadata();
-                    // Trim possible null‑terminators and BOM before parsing
-                    string xmlString = System.Text.Encoding.UTF8.GetString(rawPacket)
-                        .Trim('\0', '\uFEFF', ' ', '\r', '\n');
-                    XDocument.Parse(xmlString);
-                }
-                catch (Exception ex)
-                {
-                    isValid = false;
-                    Console.WriteLine($"XMP validation error: {ex.Message}");
-                }
+                // Custom keys are expressed as "prefix:propertyName".
+                string creatorKey = "dc:creator";
+                string producerKey = "pdf:Producer";
 
-                if (!isValid)
-                {
-                    Console.WriteLine("Warning: XMP metadata is not well‑formed XML.");
-                }
+                if (xmp.Contains(creatorKey))
+                    xmp.Remove(creatorKey);
 
-                // Save the modified PDF
-                xmp.Save(outputPdf);
-                Console.WriteLine($"PDF saved with cleaned XMP metadata to '{outputPdf}'.");
+                if (xmp.Contains(producerKey))
+                    xmp.Remove(producerKey);
+
+                // -----------------------------------------------------------------
+                // XMP conformance validation – not available in the current API.
+                // The PdfXmpMetadata class does not expose a validation method.
+                // If validation is required, it must be performed via external tools
+                // or by using the core Document API (Document.Validate()) which is
+                // outside the scope of this example.
+                // -----------------------------------------------------------------
+                Console.WriteLine("XMP entries removed (if they existed). Validation not supported via PdfXmpMetadata.");
+
+                // Save the updated PDF
+                xmp.Save(outputPath);
             }
+
+            Console.WriteLine($"Updated PDF saved to '{outputPath}'.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error processing PDF: {ex.Message}");
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }
 }

@@ -1,9 +1,9 @@
-// Set PDF Keywords and Check Encryption Using PdfFileInfo
+// Update PDF Keywords and Log Encryption Status
 //
-// Demonstrates how to load a PDF with PdfFileInfo, assign Keywords metadata, save the document, and
-// determine whether the PDF is encrypted, then log the results.
+// Demonstrates how to use Aspose.Pdf.Facades.PdfFileInfo to set the Keywords metadata of a PDF,
+// check its encryption status, and write the information to a text report.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,41 +13,35 @@ class Program
 {
     static void Main()
     {
-        // Paths – adjust as needed
-        const string inputPdfPath = "input.pdf";
-        const string outputPdfPath = "output.pdf";
-        const string reportPath = "KeywordsEncryptionReport.txt";
+        const string inputPdf = "input.pdf";
+        const string reportFile = "KeywordsEncryptionReport.txt";
+        const string newKeywords = "Sample, Aspose, PDF";
 
-        // Verify the source PDF exists
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Source file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // PdfFileInfo implements IDisposable – wrap in using for deterministic cleanup
-        using (PdfFileInfo pdfInfo = new PdfFileInfo())
+        // Load PDF information using PdfFileInfo (Facades API)
+        using (PdfFileInfo pdfInfo = new PdfFileInfo(inputPdf))
         {
-            // Load the PDF file
-            pdfInfo.BindPdf(inputPdfPath);
-
             // Set the Keywords metadata
-            pdfInfo.Keywords = "Accessible, Example, Aspose.Pdf";
+            pdfInfo.Keywords = newKeywords;
 
-            // Save the modified PDF
-            pdfInfo.Save(outputPdfPath);
+            // Save the updated metadata back to the PDF (overwrites original)
+            pdfInfo.Save(inputPdf);
 
             // Check whether the PDF is encrypted
             bool isEncrypted = pdfInfo.IsEncrypted;
 
-            // Prepare report content
-            string reportContent = $"Keywords set to: {pdfInfo.Keywords}{Environment.NewLine}" +
-                                   $"IsEncrypted: {isEncrypted}";
+            // Build report content
+            string reportContent = $"Keywords: {pdfInfo.Keywords}{Environment.NewLine}IsEncrypted: {isEncrypted}";
 
-            // Write the status report
-            File.WriteAllText(reportPath, reportContent);
+            // Write the status report to a text file
+            File.WriteAllText(reportFile, reportContent);
         }
 
-        Console.WriteLine("Operation completed. Report written to " + reportPath);
+        Console.WriteLine("Keywords updated and encryption status recorded.");
     }
 }

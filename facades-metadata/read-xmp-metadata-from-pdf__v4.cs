@@ -1,69 +1,64 @@
-// Read XMP Metadata from PDF and Save to Text File
+// Extract XMP Metadata from PDF and Save to Text
 //
-// The example shows how to bind a PDF to the PdfXmpMetadata facade, register a namespace, retrieve
-// XMP properties such as title, creator, and description, and write the values to a text file.
+// Shows how to bind a PDF with Aspose.Pdf.Facades.PdfXmpMetadata, read common XMP properties
+// (title, creator, description) and write the values to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf;
+using Aspose.Pdf; // for XmpValue
 
 class Program
 {
     static void Main()
     {
         const string pdfPath = "DetailsA.pdf";
-        const string outputPath = "DetailsA_Meta.txt";
+        const string txtPath = "DetailsA_Meta.txt";
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {pdfPath}");
+            Console.Error.WriteLine($"Input PDF not found: {pdfPath}");
             return;
         }
 
-        // Bind the XMP metadata handler to the PDF file
+        // Bind the PDF with XMP metadata and read properties
         using (PdfXmpMetadata xmp = new PdfXmpMetadata())
         {
+            // Load the PDF into the XMP metadata handler
             xmp.BindPdf(pdfPath);
 
-            // Register the Dublin Core namespace (optional – helps with custom keys)
-            const string dcPrefix = "dc";
-            const string dcUri = "http://purl.org/dc/elements/1.1/";
-            xmp.RegisterNamespaceURI(dcPrefix, dcUri);
+            // Retrieve three common XMP properties using TryGetValue
+            string title = string.Empty;
+            string creator = string.Empty;
+            string description = string.Empty;
 
-            // Retrieve three XMP properties (Title, Creator, Description)
-            string title = GetXmpValue(xmp, $"{dcPrefix}:title");
-            string creator = GetXmpValue(xmp, $"{dcPrefix}:creator");
-            string description = GetXmpValue(xmp, $"{dcPrefix}:description");
+            if (xmp.TryGetValue("dc:title", out XmpValue titleVal))
+                title = titleVal.ToStringValue();
 
-            // Write the retrieved metadata to a text file
+            if (xmp.TryGetValue("dc:creator", out XmpValue creatorVal))
+                creator = creatorVal.ToStringValue();
+
+            if (xmp.TryGetValue("dc:description", out XmpValue descVal))
+                description = descVal.ToStringValue();
+
+            // Write the retrieved values to a text file
             try
             {
-                using (StreamWriter writer = new StreamWriter(outputPath, false))
+                using (StreamWriter writer = new StreamWriter(txtPath, false))
                 {
                     writer.WriteLine($"Title: {title}");
                     writer.WriteLine($"Creator: {creator}");
                     writer.WriteLine($"Description: {description}");
                 }
-                Console.WriteLine($"Metadata written to '{outputPath}'.");
+
+                Console.WriteLine($"Metadata extracted to '{txtPath}'.");
             }
             catch (Exception ex)
             {
-                Console.Error.WriteLine($"Error writing file: {ex.Message}");
+                Console.Error.WriteLine($"Failed to write metadata file: {ex.Message}");
             }
         }
-    }
-
-    // Helper to safely read an XMP value; returns empty string if the key is missing.
-    private static string GetXmpValue(PdfXmpMetadata xmp, string key)
-    {
-        if (xmp.TryGetValue(key, out XmpValue value))
-        {
-            // XmpValue can represent many types; ToStringValue() gives a readable string.
-            return value.ToStringValue();
-        }
-        return string.Empty;
     }
 }

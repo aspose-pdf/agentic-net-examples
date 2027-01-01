@@ -1,9 +1,9 @@
 // Add Custom Metadata to PDF using PdfFileInfo
 //
-// Demonstrates loading a PDF with PdfFileInfo, adding a custom metadata entry, and saving the
+// Demonstrates how to load a PDF with PdfFileInfo, add a custom metadata entry, and save the
 // updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -18,19 +18,27 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF file information
-        PdfFileInfo pdfInfo = new PdfFileInfo(inputPath);
+        try
+        {
+            // PdfFileInfo provides access to PDF document information and metadata.
+            using (PdfFileInfo info = new PdfFileInfo(inputPath))
+            {
+                // Add a custom metadata entry.
+                info.SetMetaInfo("Project", "Alpha");
 
-        // Add a custom metadata entry
-        pdfInfo.SetMetaInfo("Project", "Alpha");
+                // Save the PDF with the updated metadata.
+                info.Save(outputPath);
+            }
 
-        // Save the PDF with the new metadata
-        pdfInfo.Save(outputPath);
-
-        Console.WriteLine($"Custom metadata added and saved to '{outputPath}'.");
+            Console.WriteLine($"PDF saved with custom metadata to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

@@ -1,9 +1,9 @@
-// Set Custom PDF Metadata and Generate Review Report
+// Add Custom Metadata to PDF and Generate Report
 //
-// Demonstrates how to load a PDF with PdfFileInfo, add a custom metadata entry, retrieve it, and
-// write the value to a text report.
+// Loads a PDF with PdfFileInfo, sets a custom metadata entry, saves the updated PDF, and writes the
+// metadata value to a text report file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,28 +13,40 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string reportPath = "ReviewReport.txt";
+        const string inputPdfPath   = "input.pdf";
+        const string outputPdfPath  = "output_with_metadata.pdf";
+        const string reportPath     = "ReviewReport.txt";
+        const string metaKey        = "ReviewedBy";
+        const string metaValue      = "Alice";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
 
-        // Load PDF file information (no full Document load required)
-        PdfFileInfo pdfInfo = new PdfFileInfo(inputPdf);
+        // Load PDF file information using PdfFileInfo (Facades API)
+        PdfFileInfo pdfInfo = new PdfFileInfo();
+        pdfInfo.BindPdf(inputPdfPath);                     // associate with the source PDF
 
         // Set custom metadata entry
-        pdfInfo.SetMetaInfo("ReviewedBy", "Alice");
+        pdfInfo.SetMetaInfo(metaKey, metaValue);
 
-        // Retrieve the metadata value we just set
-        string reviewer = pdfInfo.GetMetaInfo("ReviewedBy") ?? string.Empty;
+        // Save the PDF with the new metadata (creates a new file)
+        pdfInfo.Save(outputPdfPath);
 
-        // Write the review information to a text report
-        string reportContent = $"ReviewedBy: {reviewer}";
-        File.WriteAllText(reportPath, reportContent);
+        // Retrieve the metadata value to verify and write to a report file
+        string retrievedValue = pdfInfo.GetMetaInfo(metaKey) ?? string.Empty;
 
-        Console.WriteLine($"Review report generated at '{reportPath}'.");
+        try
+        {
+            File.WriteAllText(reportPath, $"{metaKey}: {retrievedValue}");
+            Console.WriteLine($"Metadata '{metaKey}' set to '{retrievedValue}'.");
+            Console.WriteLine($"Report written to '{reportPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Failed to write report: {ex.Message}");
+        }
     }
 }

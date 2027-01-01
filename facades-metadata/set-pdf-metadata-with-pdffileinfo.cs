@@ -1,9 +1,9 @@
-// Set PDF Metadata Using PdfFileInfo
+// Set PDF Metadata (Author, Title, Keywords) with PdfFileInfo
 //
-// Demonstrates loading an existing PDF, setting the Author, Title, and Keywords properties
-// simultaneously via PdfFileInfo, and saving the updated document.
+// This example demonstrates how to use Aspose.Pdf.Facades.PdfFileInfo to load an existing PDF,
+// assign Author, Title, and Keywords metadata properties, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,13 +23,13 @@ class Program
             return;
         }
 
-        // PdfFileInfo implements IDisposable – wrap it in a using block
+        // PdfFileInfo implements IDisposable, so wrap it in a using block
         using (PdfFileInfo pdfInfo = new PdfFileInfo())
         {
-            // Bind the existing PDF file
+            // Load the PDF to be edited
             pdfInfo.BindPdf(inputPath);
 
-            // Set metadata properties simultaneously
+            // Set the desired metadata properties simultaneously
             pdfInfo.Author   = "John Doe";
             pdfInfo.Title    = "Sample Document";
             pdfInfo.Keywords = "Aspose, PDF, Metadata";
@@ -38,6 +38,6 @@ class Program
             pdfInfo.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved with full metadata to '{outputPath}'.");
+        Console.WriteLine($"Metadata updated and saved to '{outputPath}'.");
     }
 }
