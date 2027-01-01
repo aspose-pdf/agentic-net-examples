@@ -1,15 +1,14 @@
-// Add JavaScript-Linked Rectangles to PDF using PdfContentEditor
+// Add Interactive JavaScript Rectangles to PDF
 //
-// Shows how to load a PDF, draw visible rectangles on specific pages, attach JavaScript actions to
-// those rectangles with PdfContentEditor, and save the modified document.
+// Demonstrates loading a PDF, drawing visible rectangle annotations, and attaching JavaScript link
+// actions to the same areas using Aspose.Pdf.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades javascript), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades javascript), compile-tested before publishing.
 
 using System;
-using System.Drawing;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf.Annotations;
 
 class Program
 {
@@ -20,55 +19,47 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Load the PDF to obtain the page count.
-        using (Document doc = new Document(inputPath))
+        // Load the existing PDF document.
+        Document pdf = new Document(inputPath);
+
+        // Add several rectangles, each with its own JavaScript action.
+        AddRectangleWithJs(pdf, 1, 100, 700, 200, 750, "app.alert('Rectangle 1 clicked');");
+        AddRectangleWithJs(pdf, 1, 220, 700, 320, 750, "app.alert('Rectangle 2 clicked');");
+        AddRectangleWithJs(pdf, 1, 340, 700, 440, 750, "app.alert('Rectangle 3 clicked');");
+
+        // Save the modified PDF.
+        pdf.Save(outputPath);
+        Console.WriteLine($"PDF saved with interactive rectangles to '{outputPath}'.");
+    }
+
+    // Helper to draw a visible rectangle and attach a JavaScript link to the same area.
+    static void AddRectangleWithJs(Document pdf, int pageNumber,
+                                  double llx, double lly, double urx, double ury,
+                                  string javaScript)
+    {
+        // Get the target page (pages are 1‑based).
+        Page page = pdf.Pages[pageNumber];
+
+        // 1️⃣ Visual rectangle (border only). Use SquareAnnotation for a simple box.
+        var borderRect = new SquareAnnotation(page, new Aspose.Pdf.Rectangle(llx, lly, urx, ury))
         {
-            int pageCount = doc.Pages.Count;
+            // No fill colour – only a border.
+            Color = Aspose.Pdf.Color.Transparent
+        };
+        // Define border appearance (width). Border colour is set on the annotation itself.
+        borderRect.Border = new Border(borderRect) { Width = 1 };
+        borderRect.Color = Aspose.Pdf.Color.Black;
+        page.Annotations.Add(borderRect);
 
-            // Bind the PDF file to the content editor.
-            PdfContentEditor editor = new PdfContentEditor();
-            editor.BindPdf(inputPath);
-
-            // Helper to create a rectangle, draw it, and attach a JavaScript action.
-            void AddJsRectangle(int page, System.Drawing.Rectangle rect, string js, System.Drawing.Color borderColor)
-            {
-                // Draw a visible rectangle (optional – you can set any text as the content).
-                editor.CreateSquareCircle(rect, "Box", borderColor, true, page, 2);
-                // Attach the JavaScript action to the same rectangle area.
-                editor.CreateJavaScriptLink(js, rect, page, borderColor);
-            }
-
-            // Rectangle 1 on page 1.
-            AddJsRectangle(
-                page: 1,
-                rect: new System.Drawing.Rectangle(100, 700, 100, 50), // x, y, width, height
-                js: "app.alert('Rectangle 1 clicked');",
-                borderColor: System.Drawing.Color.Red);
-
-            // Rectangle 2 on page 1.
-            AddJsRectangle(
-                page: 1,
-                rect: new System.Drawing.Rectangle(250, 700, 100, 50),
-                js: "app.alert('Rectangle 2 clicked');",
-                borderColor: System.Drawing.Color.Green);
-
-            // Rectangle 3 on page 2 (if it exists).
-            if (pageCount >= 2)
-            {
-                AddJsRectangle(
-                    page: 2,
-                    rect: new System.Drawing.Rectangle(100, 500, 200, 50),
-                    js: "app.alert('Rectangle 3 on page 2 clicked');",
-                    borderColor: System.Drawing.Color.Blue);
-            }
-
-            // Save the modified PDF.
-            editor.Save(outputPath);
-            Console.WriteLine($"PDF with JavaScript‑linked rectangles saved to '{outputPath}'.");
-        }
+        // 2️⃣ JavaScript link covering the same rectangle area.
+        var jsLink = new LinkAnnotation(page, new Aspose.Pdf.Rectangle(llx, lly, urx, ury))
+        {
+            Action = new JavascriptAction(javaScript)
+        };
+        page.Annotations.Add(jsLink);
     }
 }

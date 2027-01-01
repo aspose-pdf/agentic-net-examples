@@ -1,7 +1,7 @@
 {
   "category": "facades-javascript",
-  "nuget_version": "26.11.0",
-  "last_updated": "2026-11-28T10:54:46Z",
+  "nuget_version": "26.12.0",
+  "last_updated": "2027-01-01T02:50:11Z",
   "examples": {
     "add-javascript-open-action-to-pdf__v2": {
       "title": "Add JavaScript Open Action to PDF",
@@ -9,79 +9,81 @@
       "description": "Shows how to load a PDF with Aspose.Pdf, attach a JavaScript action that runs when the document is opened, and save the updated file.",
       "tags": [
         "javascript",
-        "open-action",
         "pdf",
+        "open-action",
         "aspose-pdf",
-        "document-modification"
+        "c#"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.JavascriptAction",
         "Aspose.Pdf.Document.OpenAction",
-        "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Annotations"
+        "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-28T10:54:46Z",
+      "generated_at": "2027-01-01T02:50:11Z",
       "status": "verified",
       "task_id": "71482"
     },
     "add-multiple-javascript-actions-to-pdf": {
       "title": "Add Multiple JavaScript Actions to PDF",
       "filename": "add-multiple-javascript-actions-to-pdf.cs",
-      "description": "Shows how to combine several JavaScript statements into a single OpenAction for a PDF document using Aspose.Pdf and save the modified file.",
+      "description": "Demonstrates binding a PDF with PdfContentEditor, combining several JavaScript snippets into a single OpenAction using the Document API, and saving the result as a new PDF file.",
       "tags": [
         "javascript",
         "openaction",
-        "pdf",
-        "aspose",
+        "pdfcontenteditor",
+        "aspose-pdf",
         "document"
       ],
       "apis_used": [
+        "Aspose.Pdf.Facades.PdfContentEditor",
+        "Aspose.Pdf.Facades.PdfContentEditor.BindPdf",
+        "Aspose.Pdf.Facades.PdfContentEditor.Save",
         "Aspose.Pdf.Document",
-        "Aspose.Pdf.Annotations.JavascriptAction",
         "Aspose.Pdf.Document.OpenAction",
         "Aspose.Pdf.Document.Save",
-        "Aspose.Pdf.Document..ctor"
+        "Aspose.Pdf.JavascriptAction"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-28T10:54:46Z",
+      "generated_at": "2027-01-01T02:50:11Z",
       "status": "verified",
       "task_id": "71498"
     },
     "add-clickable-rectangle-with-javascript-alert": {
-      "title": "Add Clickable Rectangle with JavaScript Alert to PDF",
+      "title": "Add Clickable Rectangle with JavaScript to PDF",
       "filename": "add-clickable-rectangle-with-javascript-alert.cs",
-      "description": "Loads a PDF, draws a visible rectangle on the first page, and attaches a JavaScript action that shows an alert when the rectangle is clicked, then saves the result.",
+      "description": "Loads a PDF, draws a rectangle on the first page, adds a JavaScript link that shows an alert when the rectangle is clicked, and saves the modified document.",
       "tags": [
         "pdf",
-        "annotation",
         "javascript",
+        "annotation",
         "rectangle",
-        "link"
+        "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
-        "Aspose.Pdf.Rectangle",
-        "Aspose.Pdf.Annotations.SquareAnnotation",
-        "Aspose.Pdf.Annotations.Border",
-        "Aspose.Pdf.Annotations.LinkAnnotation",
-        "Aspose.Pdf.Annotations.JavascriptAction",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Rectangle",
+        "Aspose.Pdf.Facades.PdfContentEditor",
+        "PdfContentEditor.BindPdf",
+        "PdfContentEditor.CreateJavaScriptLink",
+        "PdfContentEditor.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-28T10:54:46Z",
+      "generated_at": "2027-01-01T02:50:11Z",
       "status": "verified",
       "task_id": "73510"
     },
     "draw-polygon-add-javascript-link": {
-      "title": "Draw Polygon and Attach JavaScript Link in PDF",
+      "title": "Draw Polygon and Add JavaScript Link to PDF",
       "filename": "draw-polygon-add-javascript-link.cs",
-      "description": "Loads an existing PDF, draws a blue polygon using the low‑level Graph API, and adds a clickable area that runs JavaScript to set a variable, then saves the result.",
+      "description": "Loads a PDF, draws a filled triangle using Aspose.Pdf's Graph and Line objects, attaches a clickable link annotation that runs JavaScript to set a variable, and saves the result.",
       "tags": [
+        "pdf",
         "polygon",
         "javascript",
-        "link",
         "annotation",
         "Aspose.Pdf"
       ],
@@ -92,159 +94,153 @@
         "Aspose.Pdf.Drawing.Line",
         "Aspose.Pdf.Annotations.LinkAnnotation",
         "Aspose.Pdf.Annotations.JavascriptAction",
-        "Aspose.Pdf.Rectangle",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.Rectangle"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-28T10:54:46Z",
+      "generated_at": "2027-01-01T02:50:11Z",
       "status": "verified",
       "task_id": "73511"
     },
     "add-javascript-open-actions-to-pdf": {
-      "title": "Add JavaScript Open Actions to PDF Document and Pages",
+      "title": "Add Open-Action JavaScript to PDF",
       "filename": "add-javascript-open-actions-to-pdf.cs",
-      "description": "Demonstrates loading a PDF with Aspose.Pdf, adding a document‑level JavaScript action that runs on opening the file, attaching page‑level JavaScript actions for each page, and saving the modified document.",
+      "description": "Shows how to load a PDF with Aspose.Pdf, assign a JavaScript action that runs when the document is opened, and save the modified file.",
       "tags": [
         "pdf",
         "javascript",
         "open-action",
-        "aspose-pdf",
-        "document-events"
+        "aspose",
+        "csharp"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.JavascriptAction",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Page.Actions",
         "Aspose.Pdf.Document.OpenAction",
         "Aspose.Pdf.Document.Save"
       ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-28T10:54:46Z",
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T02:50:11Z",
       "status": "verified",
       "task_id": "73512"
     },
     "add-rectangle-and-js-submit-link-to-pdf": {
-      "title": "Add Rectangle and JavaScript Submit Link to PDF",
+      "title": "Add JavaScript Submit Link and Visual Rectangle to PDF Page",
       "filename": "add-rectangle-and-js-submit-link-to-pdf.cs",
-      "description": "Loads a PDF, draws a visible black rectangle on page two using a SquareAnnotation, overlays a JavaScript link that submits form data to a URL, and saves the modified document.",
-      "tags": [
-        "pdf",
-        "annotation",
-        "javascript",
-        "rectangle",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Rectangle",
-        "Aspose.Pdf.Annotations.SquareAnnotation",
-        "Aspose.Pdf.Annotations.LinkAnnotation",
-        "Aspose.Pdf.Annotations.JavascriptAction",
-        "Aspose.Pdf.Annotations.Border"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-28T10:54:46Z",
-      "status": "verified",
-      "task_id": "73519"
-    },
-    "add-javascript-linked-rectangles-to-pdf": {
-      "title": "Add JavaScript-Linked Rectangles to PDF using PdfContentEditor",
-      "filename": "add-javascript-linked-rectangles-to-pdf.cs",
-      "description": "Shows how to load a PDF, draw visible rectangles on specific pages, attach JavaScript actions to those rectangles with PdfContentEditor, and save the modified document.",
+      "description": "Demonstrates loading a PDF, drawing a visual rectangle on page two using a Graph object, and overlaying a JavaScript link annotation that submits form data to a URL.",
       "tags": [
         "pdf",
         "javascript",
         "annotation",
         "rectangle",
         "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Facades.PdfContentEditor",
-        "Aspose.Pdf.Facades.PdfContentEditor.BindPdf",
-        "Aspose.Pdf.Facades.PdfContentEditor.CreateSquareCircle",
-        "Aspose.Pdf.Facades.PdfContentEditor.CreateJavaScriptLink",
-        "Aspose.Pdf.Facades.PdfContentEditor.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-28T10:54:46Z",
-      "status": "verified",
-      "task_id": "73525"
-    },
-    "draw-rectangle-add-javascript-mailto-link": {
-      "title": "Draw Rectangle and Add JavaScript Mailto Link to PDF",
-      "filename": "draw-rectangle-add-javascript-mailto-link.cs",
-      "description": "Loads an existing PDF, draws a rectangular annotation on the first page, attaches a JavaScript action that opens a mailto URL when clicked, and saves the modified document.",
-      "tags": [
-        "pdf",
-        "annotation",
-        "javascript",
-        "mailto",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
-        "Aspose.Pdf.Rectangle",
-        "Aspose.Pdf.Annotations.SquareAnnotation",
-        "Aspose.Pdf.Annotations.LinkAnnotation",
-        "Aspose.Pdf.Annotations.JavascriptAction",
-        "Aspose.Pdf.Annotations.Border",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-28T10:54:46Z",
-      "status": "verified",
-      "task_id": "73536"
-    },
-    "add-rectangle-with-javascript-action": {
-      "title": "Add Rectangle with JavaScript Action to PDF",
-      "filename": "add-rectangle-with-javascript-action.cs",
-      "description": "Shows how to load a PDF, draw a styled rectangle on a page, attach a JavaScript link to the same area using PdfContentEditor, and save the modified document.",
-      "tags": [
-        "pdf",
-        "rectangle",
-        "javascript",
-        "aspose-pdf",
-        "content-editor"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Page",
         "Aspose.Pdf.Drawing.Graph",
         "Aspose.Pdf.Drawing.Rectangle",
-        "Aspose.Pdf.Facades.PdfContentEditor",
-        "Aspose.Pdf.Facades.PdfContentEditor.CreateJavaScriptLink",
-        "Aspose.Pdf.Facades.PdfContentEditor.Save"
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Document.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-28T10:54:46Z",
+      "generated_at": "2027-01-01T02:50:11Z",
       "status": "verified",
-      "task_id": "73540"
+      "task_id": "73519"
     },
-    "add-javascript-action-on-pdf-page-open": {
-      "title": "Add JavaScript Action on PDF Page Open",
-      "filename": "add-javascript-action-on-pdf-page-open.cs",
-      "description": "Demonstrates loading a PDF, attaching a JavaScript alert to each page's Open action, and saving the document using PdfContentEditor to preserve the actions.",
+    "add-javascript-linked-rectangles-to-pdf": {
+      "title": "Add Interactive JavaScript Rectangles to PDF",
+      "filename": "add-javascript-linked-rectangles-to-pdf.cs",
+      "description": "Demonstrates loading a PDF, drawing visible rectangle annotations, and attaching JavaScript link actions to the same areas using Aspose.Pdf.",
       "tags": [
         "pdf",
         "javascript",
-        "page-action",
-        "aspose-pdf",
-        "pdfcontenteditor"
+        "annotation",
+        "rectangle",
+        "interactive"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
         "Aspose.Pdf.Page",
-        "Aspose.Pdf.Page.Actions",
+        "Aspose.Pdf.Annotations.SquareAnnotation",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
         "Aspose.Pdf.Annotations.JavascriptAction",
-        "Aspose.Pdf.Facades.PdfContentEditor.BindPdf",
-        "Aspose.Pdf.Facades.PdfContentEditor.Save"
+        "Aspose.Pdf.Rectangle",
+        "Aspose.Pdf.Annotations.Border",
+        "Aspose.Pdf.Color"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-28T10:54:46Z",
+      "generated_at": "2027-01-01T02:50:11Z",
+      "status": "verified",
+      "task_id": "73525"
+    },
+    "draw-rectangle-add-javascript-mailto-link": {
+      "title": "Draw Shape and Add JavaScript Mailto Link to PDF",
+      "filename": "draw-rectangle-add-javascript-mailto-link.cs",
+      "description": "Loads a PDF, draws a red rectangle on the first page using a Graph, adds a JavaScript link that opens a mailto URL when clicked, and saves the modified document.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "link",
+        "shape",
+        "mailto"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Page",
+        "Aspose.Pdf.Drawing.Graph",
+        "Aspose.Pdf.Drawing.Rectangle",
+        "Aspose.Pdf.Annotations.LinkAnnotation",
+        "Aspose.Pdf.Annotations.JavascriptAction"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T02:50:11Z",
+      "status": "verified",
+      "task_id": "73536"
+    },
+    "add-rectangle-with-javascript-action": {
+      "title": "Create JavaScript Calculation Link with Rectangle in PDF",
+      "filename": "add-rectangle-with-javascript-action.cs",
+      "description": "Demonstrates loading a PDF, drawing a visible rectangle, attaching a JavaScript action that sums two form fields, and saving the modified document using Aspose.Pdf.Facades.",
+      "tags": [
+        "javascript",
+        "pdf",
+        "link",
+        "rectangle",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "PdfContentEditor",
+        "PdfContentEditor.BindPdf",
+        "PdfContentEditor.CreateSquareCircle",
+        "PdfContentEditor.CreateJavaScriptLink",
+        "PdfContentEditor.Save",
+        "PdfContentEditor.Close"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T02:50:11Z",
+      "status": "verified",
+      "task_id": "73540"
+    },
+    "add-javascript-action-on-pdf-page-open": {
+      "title": "Add JavaScript Open Action to PDF",
+      "filename": "add-javascript-action-on-pdf-page-open.cs",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf, attaching a JavaScript open‑action that runs when the document is opened, and saving the modified file.",
+      "tags": [
+        "pdf",
+        "javascript",
+        "open-action",
+        "aspose-pdf",
+        "document"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Annotations.JavascriptAction",
+        "Aspose.Pdf.Document.OpenAction",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T02:50:11Z",
       "status": "verified",
       "task_id": "73544"
     }
