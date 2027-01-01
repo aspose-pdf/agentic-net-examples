@@ -1,9 +1,9 @@
-// Read PDF Standard Metadata and Write to Text File
+// Read PDF Standard Metadata with PdfFileInfo
 //
-// Demonstrates how to load a PDF with PdfFileInfo, extract its standard metadata properties, and
-// save each property as a separate line in a text file.
+// Loads a PDF using Aspose.Pdf.Facades.PdfFileInfo, extracts the standard metadata fields (title,
+// author, subject, etc.) and writes them to a separate text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,38 +13,32 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "SeparateMetadata.txt";
+        const string inputPath = "input.pdf";
+        const string outputPath = "SeparateMetadata.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // PdfFileInfo implements IDisposable, so wrap it in a using block
-        using (PdfFileInfo info = new PdfFileInfo())
+        // PdfFileInfo can be instantiated with the file path – it loads the PDF internally.
+        PdfFileInfo pdfInfo = new PdfFileInfo(inputPath);
+
+        // Write the standard metadata properties that are actually exposed by PdfFileInfo.
+        using (StreamWriter writer = new StreamWriter(outputPath, false))
         {
-            // Bind the PDF file to the PdfFileInfo instance
-            info.BindPdf(inputPdfPath);
-
-            // Collect standard metadata properties that are available in PdfFileInfo
-            string[] lines =
-            {
-                $"Title: {info.Title}",
-                $"Author: {info.Author}",
-                $"Subject: {info.Subject}",
-                $"Keywords: {info.Keywords}",
-                $"Creator: {info.Creator}",
-                $"Producer: {info.Producer}",
-                $"CreationDate: {info.CreationDate}"
-                // ModificationDate is not exposed by PdfFileInfo in this version; it can be obtained via XMP metadata if needed.
-            };
-
-            // Write each property to the output text file
-            File.WriteAllLines(outputTxtPath, lines);
+            writer.WriteLine($"Title: {pdfInfo.Title}");
+            writer.WriteLine($"Author: {pdfInfo.Author}");
+            writer.WriteLine($"Subject: {pdfInfo.Subject}");
+            writer.WriteLine($"Keywords: {pdfInfo.Keywords}");
+            writer.WriteLine($"Creator: {pdfInfo.Creator}");
+            writer.WriteLine($"Producer: {pdfInfo.Producer}");
+            writer.WriteLine($"CreationDate: {pdfInfo.CreationDate}");
+            // PdfFileInfo does not expose ModificationDate or Trapped properties.
+            // If you need those values, use DocumentInfo via the Document class instead.
         }
 
-        Console.WriteLine($"Metadata written to '{outputTxtPath}'.");
+        Console.WriteLine($"Metadata written to '{outputPath}'.");
     }
 }

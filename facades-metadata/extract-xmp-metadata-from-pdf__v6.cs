@@ -1,9 +1,9 @@
 // Extract XMP Metadata from PDF
 //
-// Demonstrates how to load a PDF with Aspose.Pdf, retrieve its XMP metadata using the
-// PdfXmpMetadata facade, and save the metadata to a separate file.
+// Shows how to open a PDF file, retrieve its XMP metadata using the PdfXmpMetadata facade, and
+// write the metadata to an external .xmp file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,36 +14,37 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "metadata.xmp";
+        // Path to the source PDF file
+        const string inputPdfPath = "input.pdf";
+        // Path where the extracted XMP metadata will be saved
+        const string outputMetadataPath = "metadata.xmp";
 
-        if (!File.Exists(inputPath))
+        // Verify that the input PDF exists
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
         try
         {
-            // Create the XMP metadata facade
-            PdfXmpMetadata xmp = new PdfXmpMetadata();
-
-            // Load the PDF document
-            xmp.BindPdf(inputPath);
+            // Create an instance of the PdfXmpMetadata facade
+            PdfXmpMetadata xmpFacade = new PdfXmpMetadata();
 
             // Retrieve the XMP metadata as a byte array
-            byte[] xmpBytes = xmp.GetXmpMetadata();
+            byte[] xmpBytes = xmpFacade.GetXmpMetadata(inputPdfPath);
 
-            // Convert the byte array to a UTF‑8 string (empty string if null)
+            // Convert the byte array to a UTF‑8 string (or use an empty string if null)
             string xmpData = xmpBytes != null ? Encoding.UTF8.GetString(xmpBytes) : string.Empty;
 
-            // Save the metadata to a file
-            File.WriteAllText(outputPath, xmpData);
+            // Write the metadata to the output file
+            File.WriteAllText(outputMetadataPath, xmpData);
 
-            Console.WriteLine($"XMP metadata saved to '{outputPath}'.");
+            Console.WriteLine($"XMP metadata extracted to '{outputMetadataPath}'.");
         }
         catch (Exception ex)
         {
+            // Report any errors that occur during processing
             Console.Error.WriteLine($"Error: {ex.Message}");
         }
     }

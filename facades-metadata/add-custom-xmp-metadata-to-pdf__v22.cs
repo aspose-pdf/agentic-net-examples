@@ -1,54 +1,69 @@
-// Add Custom XMP Metadata to PDF using PdfXmpMetadata
+// Add Custom XMP Metadata to PDF
 //
-// Loads a PDF, binds it to PdfXmpMetadata, registers a custom namespace, adds three XMP metadata
-// entries, retrieves them, and saves the updated PDF.
+// Shows how to bind a PDF to PdfXmpMetadata, register a custom namespace, add and read XMP metadata
+// entries, and save the PDF with the new metadata.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
+using Aspose.Pdf; // for XmpValue
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "CatalogB.pdf";
+        const string inputPath  = "CatalogB.pdf";
         const string outputPath = "CatalogB_Meta.pdf";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Bind the PDF to the XMP metadata handler
-        var xmp = new PdfXmpMetadata();
-        xmp.BindPdf(inputPath);
+        try
+        {
+            // Bind the PDF file to the XMP metadata handler
+            var xmp = new PdfXmpMetadata();
+            xmp.BindPdf(inputPath);
 
-        // Register a custom namespace for our user‑defined properties
-        const string customPrefix = "ex";
-        const string customUri = "http://example.com/ns/";
-        xmp.RegisterNamespaceURI(customPrefix, customUri);
+            // Register a custom namespace for our entries (any URI works)
+            const string prefix = "ex";
+            const string uri    = "http://example.com/ns/";
+            xmp.RegisterNamespaceURI(prefix, uri);
 
-        // Add three custom XMP metadata entries using the custom namespace
-        xmp.Add($"{customPrefix}:Author", new XmpValue("John Doe"));
-        xmp.Add($"{customPrefix}:Company", new XmpValue("Acme Corp"));
-        xmp.Add($"{customPrefix}:Project", new XmpValue("Accessibility Demo"));
+            // Add three XMP metadata entries (key = "prefix:Name")
+            xmp.Add($"{prefix}:Author",          new XmpValue("John Doe"));
+            xmp.Add($"{prefix}:Title",           new XmpValue("Sample Catalog B"));
+            xmp.Add($"{prefix}:CustomProperty",  new XmpValue("CustomValue123"));
 
-        // Retrieve and display the added metadata
-        Console.WriteLine("Added XMP metadata:");
-        if (xmp.TryGetValue($"{customPrefix}:Author", out XmpValue authorVal))
-            Console.WriteLine($"Author: {authorVal.ToStringValue()}");
-        if (xmp.TryGetValue($"{customPrefix}:Company", out XmpValue companyVal))
-            Console.WriteLine($"Company: {companyVal.ToStringValue()}");
-        if (xmp.TryGetValue($"{customPrefix}:Project", out XmpValue projectVal))
-            Console.WriteLine($"Project: {projectVal.ToStringValue()}");
+            // Retrieve and display the added entries
+            string author = GetValue(xmp, $"{prefix}:Author");
+            string title  = GetValue(xmp, $"{prefix}:Title");
+            string custom = GetValue(xmp, $"{prefix}:CustomProperty");
 
-        // Save the PDF with the new XMP metadata
-        xmp.Save(outputPath);
-        xmp.Close();
-        Console.WriteLine($"PDF saved with metadata to '{outputPath}'.");
+            Console.WriteLine($"Author: {author}");
+            Console.WriteLine($"Title: {title}");
+            Console.WriteLine($"CustomProperty: {custom}");
+
+            // Save the PDF with the new XMP metadata
+            xmp.Save(outputPath);
+            xmp.Close();
+            Console.WriteLine($"PDF with XMP metadata saved to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
+    }
+
+    // Helper to read a string value from XMP metadata safely
+    private static string GetValue(PdfXmpMetadata xmp, string key)
+    {
+        if (xmp.TryGetValue(key, out XmpValue val))
+            return val.ToStringValue();
+        return string.Empty;
     }
 }

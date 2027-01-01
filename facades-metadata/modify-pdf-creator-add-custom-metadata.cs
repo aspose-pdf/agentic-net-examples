@@ -1,9 +1,9 @@
-// Modify PDF Creator and Add Custom Metadata
+// Update PDF Creator and Add Custom Metadata
 //
-// Demonstrates how to load a PDF with PdfFileInfo, change the standard Creator field, add a custom
+// Demonstrates how to load a PDF with PdfFileInfo, modify the standard Creator field, add a custom
 // metadata entry, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,19 +22,19 @@ class Program
             return;
         }
 
-        // Load PDF metadata using the Facades API
+        // Load PDF metadata, modify and save
         using (PdfFileInfo pdfInfo = new PdfFileInfo(inputPath))
         {
             // Update the standard Creator field
-            pdfInfo.Creator = "My Company";
+            pdfInfo.Creator = "MyCompany Creator";
 
             // Add a custom metadata entry
             pdfInfo.SetMetaInfo("Dept", "Legal");
 
-            // Save the PDF with the modified metadata
+            // Save the PDF with the new metadata
             pdfInfo.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF saved with updated metadata to '{outputPath}'.");
+        Console.WriteLine($"Updated PDF saved as '{outputPath}'.");
     }
 }

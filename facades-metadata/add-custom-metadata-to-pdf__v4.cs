@@ -1,9 +1,9 @@
-// Add Custom Metadata to PDF and Export to Text
+// Set and Retrieve Custom PDF Metadata
 //
-// Demonstrates how to load a PDF with PdfFileInfo, add a custom metadata entry, retrieve it, and
-// write the value to a text file.
+// Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, add a custom metadata entry,
+// read it back, and persist the value to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,28 +13,28 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "ReviewStatus.txt";
+        const string inputPdfPath = "input.pdf";
+        const string outputTxtPath = "ReviewStatus.txt";
 
-        if (!File.Exists(inputPath))
+        // Verify the source PDF exists
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        // Load PDF file information
-        PdfFileInfo pdfInfo = new PdfFileInfo();
-        pdfInfo.BindPdf(inputPath);
+        // Load PDF file information (metadata handling) via PdfFileInfo
+        PdfFileInfo pdfInfo = new PdfFileInfo(inputPdfPath);
 
-        // Add custom metadata entry
+        // Add or update a custom metadata entry: Review = Pending
         pdfInfo.SetMetaInfo("Review", "Pending");
 
-        // Retrieve the metadata value
+        // Retrieve the value we just set
         string reviewStatus = pdfInfo.GetMetaInfo("Review");
 
-        // Store the retrieved value in a text file
-        File.WriteAllText(outputPath, reviewStatus);
+        // Persist the retrieved metadata to a text file
+        File.WriteAllText(outputTxtPath, reviewStatus ?? string.Empty);
 
-        Console.WriteLine($"Metadata 'Review' saved to '{outputPath}'.");
+        Console.WriteLine($"Metadata 'Review' saved to '{outputTxtPath}'.");
     }
 }

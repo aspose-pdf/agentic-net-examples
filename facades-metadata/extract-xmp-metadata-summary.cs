@@ -1,85 +1,67 @@
 // Extract XMP Metadata from PDF and Generate Summary Report
 //
-// The example opens a PDF, uses Aspose.Pdf.Facades.PdfXmpMetadata to retrieve the XMP packet,
-// parses selected metadata fields, and writes a concise summary report to a text file.
+// The example opens a PDF, binds it to the PdfXmpMetadata facade, reads common XMP fields (title,
+// creator, dates, etc.) and writes a formatted summary to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
-using System.Xml.Linq;
-using Aspose.Pdf;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf;                     // Document class
+using Aspose.Pdf.Facades;            // PdfXmpMetadata, XmpValue
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string reportPath   = "xmp_summary.txt";
+        const string pdfPath = "input.pdf";
+        const string reportPath = "xmp_summary.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
             return;
         }
 
         try
         {
-            // Load XMP metadata from the PDF using the Facades API
-            using (var xmpMetadata = new Aspose.Pdf.Facades.PdfXmpMetadata())
+            // Load the PDF (required only to verify the file exists; XMP handling is done via the facade)
+            using (Document doc = new Document(pdfPath))
             {
-                // Bind the PDF file to the XMP handler
-                xmpMetadata.BindPdf(inputPdfPath);
+                // Bind the PDF to the XMP metadata facade
+                var xmp = new PdfXmpMetadata();
+                xmp.BindPdf(pdfPath);
 
-                // Retrieve raw XMP packet (XML) as a byte array
-                byte[] rawXmp = xmpMetadata.GetXmpMetadata();
+                // Register the namespaces we are interested in
+                xmp.RegisterNamespaceURI("dc", "http://purl.org/dc/elements/1.1/");
+                xmp.RegisterNamespaceURI("xap", "http://ns.adobe.com/xap/1.0/");
 
-                // Convert to string for XML parsing
-                string xmpXml = Encoding.UTF8.GetString(rawXmp);
-
-                // Parse the XMP XML
-                XDocument xdoc = XDocument.Parse(xmpXml);
-
-                // Common XMP namespaces
-                XNamespace dc   = "http://purl.org/dc/elements/1.1/";
-                XNamespace xmp  = "http://ns.adobe.com/xap/1.0/";
-                XNamespace pdf  = "http://ns.adobe.com/pdf/1.3/";
-                XNamespace pdfx = "http://ns.adobe.com/pdfx/1.3/";
-
-                // Helper to safely get element value
-                string GetValue(XNamespace ns, string localName)
+                // Helper to read a property safely
+                string GetValue(string qualifiedName)
                 {
-                    var elem = xdoc.Root?.Descendants(ns + localName).FirstOrDefault();
-                    return elem != null ? elem.Value.Trim() : "(not set)";
+                    return xmp.TryGetValue(qualifiedName, out XmpValue val) ? val.ToStringValue() : string.Empty;
                 }
 
-                // Extract a few representative fields
-                string title          = GetValue(dc,   "title");
-                string creator        = GetValue(dc,   "creator");
-                string description    = GetValue(dc,   "description");
-                string keywords       = GetValue(pdf,  "Keywords");
-                string producer       = GetValue(pdf,  "Producer");
-                string createDate     = GetValue(xmp,  "CreateDate");
-                string modifyDate     = GetValue(xmp,  "ModifyDate");
-                string pdfVersion     = GetValue(pdfx, "PDFVersion");
+                // Retrieve common XMP properties
+                string title = GetValue("dc:title");
+                string creator = GetValue("dc:creator");
+                string description = GetValue("dc:description");
+                string createDate = GetValue("xap:CreateDate");
+                string modifyDate = GetValue("xap:ModifyDate");
+                string tool = GetValue("xap:CreatorTool");
 
-                // Build the summary report
-                var sb = new StringBuilder();
-                sb.AppendLine("XMP Metadata Summary");
-                sb.AppendLine("---------------------");
-                sb.AppendLine($"Title          : {title}");
-                sb.AppendLine($"Creator        : {creator}");
-                sb.AppendLine($"Description    : {description}");
-                sb.AppendLine($"Keywords       : {keywords}");
-                sb.AppendLine($"Producer       : {producer}");
-                sb.AppendLine($"Create Date    : {createDate}");
-                sb.AppendLine($"Modify Date    : {modifyDate}");
-                sb.AppendLine($"PDF Version    : {pdfVersion}");
+                // Build report content
+                var report = $"XMP Metadata Summary for '{Path.GetFileName(pdfPath)}'{Environment.NewLine}" +
+                             "----------------------------------------------------" + Environment.NewLine +
+                             $"Title        : {title}{Environment.NewLine}" +
+                             $"Creator      : {creator}{Environment.NewLine}" +
+                             $"Description  : {description}{Environment.NewLine}" +
+                             $"Create Date  : {createDate}{Environment.NewLine}" +
+                             $"Modify Date  : {modifyDate}{Environment.NewLine}" +
+                             $"Creator Tool : {tool}{Environment.NewLine}";
 
-                // Write the report to a text file
-                File.WriteAllText(reportPath, sb.ToString(), Encoding.UTF8);
+                // Write report to file
+                File.WriteAllText(reportPath, report);
                 Console.WriteLine($"XMP summary written to '{reportPath}'.");
             }
         }

@@ -1,48 +1,41 @@
-// Check PDF Encryption Status with PdfFileInfo
+// Check PDF Encryption Status
 //
-// Demonstrates how to load a PDF using Aspose.Pdf.Facades.PdfFileInfo, determine whether it is
-// encrypted, and write the result to a text file.
+// Loads a PDF using Aspose.Pdf.Facades.PdfFileInfo, determines whether it is encrypted, and writes
+// the result to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;   // PdfFileInfo resides here
+using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "EncryptionStatus.txt";
+        const string pdfPath = "input.pdf";
+        const string outputPath = "EncryptionStatus.txt";
 
-        if (!File.Exists(inputPdfPath))
+        // Verify the source PDF exists
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        try
+        // Load PDF file information using Aspose.Pdf.Facades
+        // PdfFileInfo implements IDisposable, so wrap it in a using block
+        using (PdfFileInfo fileInfo = new PdfFileInfo(pdfPath))
         {
-            // PdfFileInfo implements IDisposable, so wrap it in a using block
-            using (PdfFileInfo info = new PdfFileInfo(inputPdfPath))
-            {
-                // IsEncrypted indicates whether the PDF is protected with a password
-                bool encrypted = info.IsEncrypted;
+            // Check whether the PDF is encrypted
+            bool isEncrypted = fileInfo.IsEncrypted;
 
-                string result = encrypted
-                    ? "The PDF is encrypted."
-                    : "The PDF is not encrypted.";
+            // Prepare the status text
+            string status = isEncrypted ? "Encrypted" : "Not Encrypted";
 
-                // Write the outcome to a text file
-                File.WriteAllText(outputTxtPath, result);
-
-                Console.WriteLine($"Encryption status written to '{outputTxtPath}'.");
-            }
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            // Write the outcome to a text file
+            File.WriteAllText(outputPath, status);
+            Console.WriteLine($"Encryption status written to '{outputPath}'.");
         }
     }
 }

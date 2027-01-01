@@ -1,70 +1,62 @@
-// Add Custom Metadata to PDF and Export to Text
+// Add Custom Metadata to PDF and Export Custom Entries
 //
-// Demonstrates loading a PDF with PdfFileInfo, adding or updating a custom metadata entry,
-// retrieving all metadata keys (using reflection for version‑agnostic support), and writing the
-// key/value pairs to a text file.
+// Shows how to add or update a custom metadata field in a PDF using PdfFileInfo, then read all
+// custom XMP metadata entries with PdfXmpMetadata and write them to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Reflection;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf;
+using Aspose.Pdf.Facades; // PdfFileInfo, PdfXmpMetadata, XmpValue are in this namespace
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputMetaPath = "RevisionMeta.txt";
+        const string inputPdf = "input.pdf";
+        const string metaOutput = "RevisionMeta.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        // Load PDF file information using the Facades API
-        PdfFileInfo pdfInfo = new PdfFileInfo(inputPdfPath);
-
-        // Add or update a custom metadata entry
+        // ---------------------------------------------------------------------
+        // 1. Add / update a custom metadata entry using PdfFileInfo (facade API)
+        // ---------------------------------------------------------------------
+        var pdfInfo = new PdfFileInfo(inputPdf);
         pdfInfo.SetMetaInfo("Revision", "3");
+        pdfInfo.Save(inputPdf);
+        pdfInfo.Close();
 
-        // Retrieve all custom metadata keys.
-        // The method GetMetaInfoNames() is not available in newer Aspose.Pdf versions,
-        // so we obtain the keys via reflection to keep the code version‑agnostic.
-        string[] metaKeys = GetMetaInfoNamesViaReflection(pdfInfo);
+        // ---------------------------------------------------------------------
+        // 2. Read *all* custom metadata entries via the XMP API.
+        //    PdfFileInfo does NOT expose a GetMetaInfoNames method, therefore we
+        //    bind the PDF with PdfXmpMetadata and enumerate its Keys.
+        // ---------------------------------------------------------------------
+        var xmp = new PdfXmpMetadata();
+        xmp.BindPdf(inputPdf);
 
-        // Write each key/value pair to the output text file
-        using (StreamWriter writer = new StreamWriter(outputMetaPath, false))
+        using (var writer = new StreamWriter(metaOutput, false))
         {
-            foreach (string key in metaKeys)
+            foreach (string key in xmp.Keys)
             {
-                string value = pdfInfo.GetMetaInfo(key);
-                writer.WriteLine($"{key}={value}");
+                // Only write custom entries (those that contain a namespace prefix).
+                // Built‑in XMP properties also appear here, but the task only asked for
+                // "custom" entries, which are typically stored with a prefix.
+                if (!key.Contains(":"))
+                    continue;
+
+                if (xmp.TryGetValue(key, out XmpValue value))
+                {
+                    writer.WriteLine($"{key} = {value.ToStringValue()}");
+                }
             }
         }
 
-        // Clean up the facade
-        pdfInfo.Close();
-
-        Console.WriteLine($"Custom metadata written to '{outputMetaPath}'.");
-    }
-
-    /// <summary>
-    /// Uses reflection to call PdfFileInfo.GetMetaInfoNames() if it exists.
-    /// Returns an empty array when the method is not present (e.g., newer library versions).
-    /// </summary>
-    private static string[] GetMetaInfoNamesViaReflection(PdfFileInfo pdfInfo)
-    {
-        // Look for a public instance method named "GetMetaInfoNames" that returns a string[]
-        MethodInfo method = typeof(PdfFileInfo).GetMethod("GetMetaInfoNames", BindingFlags.Instance | BindingFlags.Public);
-        if (method != null && method.ReturnType == typeof(string[]))
-        {
-            return method.Invoke(pdfInfo, null) as string[] ?? Array.Empty<string>();
-        }
-        // Fallback: if the method is missing, we only know the key we just set.
-        // This ensures the program still works even when the API no longer exposes the list.
-        return new[] { "Revision" };
+        xmp.Close();
+        Console.WriteLine($"Custom metadata written to '{metaOutput}'.");
     }
 }

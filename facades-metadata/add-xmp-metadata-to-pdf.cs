@@ -1,9 +1,9 @@
-// Add XMP Metadata to PDF using Aspose.Pdf.Facades
+// Add XMP Metadata to a PDF Document
 //
-// Shows how to bind a PDF, register the Dublin Core namespace, set common XMP properties (title,
-// creator, description, subject) and save the document with the new metadata.
+// Demonstrates how to bind a PDF file to the XMP metadata handler, register a namespace, add
+// predefined Dublin Core metadata fields, and save the updated PDF using Aspose.Pdf.Facades.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "output_with_xmp.pdf";
+        const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -23,40 +23,22 @@ class Program
             return;
         }
 
-        // Bind the PDF file to the XMP metadata handler
-        using (var xmp = new PdfXmpMetadata())
-        {
-            xmp.BindPdf(inputPath);
+        // Bind the PDF to the XMP metadata handler
+        var xmp = new PdfXmpMetadata();
+        xmp.BindPdf(inputPath);
 
-            // Register Dublin Core namespace with prefix "dc"
-            const string dcPrefix = "dc";
-            const string dcUri = "http://purl.org/dc/elements/1.1/";
-            xmp.RegisterNamespaceURI(dcPrefix, dcUri);
+        // Register the Dublin Core namespace (dc) – required for dc:title, dc:creator, dc:description
+        xmp.RegisterNamespaceURI("dc", "http://purl.org/dc/elements/1.1/");
 
-            // Helper to add or replace a property in the XMP packet
-            void Set(string name, string value)
-            {
-                string key = $"{dcPrefix}:{name}"; // e.g. "dc:title"
-                if (xmp.Contains(key))
-                {
-                    xmp.Remove(key);
-                }
-                xmp.Add(key, new XmpValue(value));
-            }
+        // Add predefined XMP values using the Add method and XmpValue wrapper
+        xmp.Add("dc:title", new XmpValue("Sample PDF Title"));
+        xmp.Add("dc:creator", new XmpValue("John Doe"));
+        xmp.Add("dc:description", new XmpValue("This PDF contains sample XMP metadata."));
 
-            // Title
-            Set("title", "Sample PDF Document");
-            // Creator
-            Set("creator", "John Doe");
-            // Description
-            Set("description", "Demonstration of XMP metadata using Aspose.Pdf.Facades.");
-            // Subject / Keywords (comma‑separated)
-            Set("subject", "Aspose, PDF, XMP");
+        // Save the PDF with the updated XMP metadata
+        xmp.Save(outputPath);
+        xmp.Close();
 
-            // Save the PDF with the new XMP metadata
-            xmp.Save(outputPath);
-        }
-
-        Console.WriteLine($"PDF saved with XMP metadata to '{outputPath}'.");
+        Console.WriteLine($"PDF with XMP metadata saved to '{outputPath}'.");
     }
 }

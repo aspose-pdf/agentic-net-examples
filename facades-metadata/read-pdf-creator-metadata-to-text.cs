@@ -1,9 +1,9 @@
 // Read PDF Creator Metadata and Save to Text File
 //
 // Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, retrieve the Creator metadata
-// property, and write it to a plain text file.
+// property, and write that value to a plain text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,26 +22,15 @@ class Program
             return;
         }
 
-        try
+        // PdfFileInfo provides access to document-level metadata such as Creator.
+        using (PdfFileInfo info = new PdfFileInfo(pdfPath))
         {
-            // PdfFileInfo implements IDisposable, so use a using block for deterministic disposal
-            using (PdfFileInfo info = new PdfFileInfo())
-            {
-                // Bind the PDF file to the PdfFileInfo object
-                info.BindPdf(pdfPath);
+            string creator = info.Creator ?? string.Empty;
 
-                // Read the Creator metadata property
-                string creator = info.Creator ?? string.Empty;
-
-                // Write the creator value to a text file
-                File.WriteAllText(outputTxt, creator);
-            }
-
-            Console.WriteLine($"Creator information saved to '{outputTxt}'.");
+            // Write the Creator value to a text file.
+            File.WriteAllText(outputTxt, creator);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Creator information saved to '{outputTxt}'.");
     }
 }

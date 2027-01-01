@@ -1,9 +1,9 @@
-// Retrieve PDF Page Dimensions Using PdfFileInfo
+// Retrieve PDF Page Dimensions with PdfFileInfo
 //
-// Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, obtain the width and height
+// Demonstrates how to load a PDF using Aspose.Pdf.Facades.PdfFileInfo, obtain the width and height
 // of the first page, and write the dimensions to a text report.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,34 +13,37 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string reportPath   = "DimensionsReport.txt";
+        const string inputPath = "input.pdf";
+        const string reportPath = "DimensionsReport.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // PdfFileInfo implements IDisposable, so wrap it in a using block
-        using (PdfFileInfo info = new PdfFileInfo())
+        try
         {
-            // Bind the PDF file to the PdfFileInfo instance
-            info.BindPdf(inputPdfPath);
+            // Load PDF information using PdfFileInfo (implements IDisposable)
+            using (PdfFileInfo info = new PdfFileInfo(inputPath))
+            {
+                // Page indexing is 1‑based
+                double width = info.GetPageWidth(1);
+                double height = info.GetPageHeight(1);
 
-            // Retrieve dimensions of the first page (pages are 1‑based)
-            double width  = info.GetPageWidth(1);
-            double height = info.GetPageHeight(1);
+                // Prepare report content
+                string report = $"Page 1 dimensions:{Environment.NewLine}" +
+                                $"Width : {width} points{Environment.NewLine}" +
+                                $"Height: {height} points{Environment.NewLine}";
 
-            // Prepare report content
-            string report = $"Page 1 Dimensions:{Environment.NewLine}" +
-                            $"Width : {width} points{Environment.NewLine}" +
-                            $"Height: {height} points{Environment.NewLine}";
-
-            // Write the report to a text file
-            File.WriteAllText(reportPath, report);
+                // Save report to a text file
+                File.WriteAllText(reportPath, report);
+                Console.WriteLine($"Dimensions saved to '{reportPath}'.");
+            }
         }
-
-        Console.WriteLine($"Dimensions report saved to '{reportPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

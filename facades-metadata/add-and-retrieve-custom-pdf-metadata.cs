@@ -1,12 +1,13 @@
-// Add and Retrieve Custom PDF Metadata (Owner)
+// Add and Retrieve Custom PDF Metadata using PdfFileInfo
 //
-// Demonstrates loading a PDF with PdfFileInfo, adding a custom metadata entry, retrieving it, and
-// saving the value to a text file.
+// Demonstrates how to load a PDF with the PdfFileInfo facade, add a custom metadata entry, retrieve
+// it, and write the value to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -18,30 +19,23 @@ class Program
 
         if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        try
+        // Load PDF metadata using PdfFileInfo (facade API)
+        using (PdfFileInfo pdfInfo = new PdfFileInfo(inputPdf))
         {
-            // Load PDF file information using PdfFileInfo (IDisposable)
-            using (PdfFileInfo pdfInfo = new PdfFileInfo(inputPdf))
-            {
-                // Add custom metadata entry
-                pdfInfo.SetMetaInfo("Owner", "Bob");
+            // Add custom metadata entry
+            pdfInfo.SetMetaInfo("Owner", "Bob");
 
-                // Retrieve the metadata value we just set
-                string owner = pdfInfo.GetMetaInfo("Owner") ?? string.Empty;
+            // Retrieve the value we just set
+            string owner = pdfInfo.GetMetaInfo("Owner") ?? string.Empty;
 
-                // Write the extracted value to a text file
-                File.WriteAllText(outputTxt, owner);
-            }
-
-            Console.WriteLine($"Owner metadata extracted and saved to '{outputTxt}'.");
+            // Write the extracted value to a text file
+            File.WriteAllText(outputTxt, owner);
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        Console.WriteLine($"Owner metadata written to '{outputTxt}'.");
     }
 }

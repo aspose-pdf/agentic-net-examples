@@ -1,9 +1,9 @@
-// Export PDF Custom Metadata to JSON
+// Export PDF Custom Header Metadata to JSON
 //
-// Loads a PDF using Aspose.Pdf.Facades.PdfFileInfo, extracts all custom metadata from the Header
-// dictionary, and writes the data to a formatted JSON file.
+// Demonstrates how to load a PDF with PdfFileInfo, read all custom metadata from the Header
+// dictionary, and export it to a JSON file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.Collections.Generic;
@@ -24,39 +24,31 @@ class Program
             return;
         }
 
-        try
+        // Load PDF information using the Facades API
+        PdfFileInfo pdfInfo = new PdfFileInfo(inputPdfPath);
+
+        // The Header property is a Dictionary<string,string> containing document metadata
+        var header = pdfInfo.Header; // type is Dictionary<string,string>
+
+        // Prepare a dictionary to hold the metadata for JSON serialization
+        var metadata = new Dictionary<string, string>();
+
+        foreach (var entry in header)
         {
-            // PdfFileInfo implements IDisposable, so wrap it in a using block
-            using (PdfFileInfo pdfInfo = new PdfFileInfo(inputPdfPath))
-            {
-                // Header is a Dictionary<string,string> that holds all metadata entries
-                var header = pdfInfo.Header; // type is Dictionary<string,string>
-
-                // Convert the Dictionary to a dictionary suitable for JSON serialization
-                var metadata = new Dictionary<string, object>();
-                if (header != null)
-                {
-                    foreach (KeyValuePair<string, string> kvp in header)
-                    {
-                        // Preserve the original string value (or null if missing)
-                        metadata[kvp.Key] = kvp.Value ?? string.Empty;
-                    }
-                }
-
-                // Serialize the dictionary to formatted JSON
-                string json = JsonSerializer.Serialize(metadata, new JsonSerializerOptions
-                {
-                    WriteIndented = true
-                });
-
-                // Write JSON to the output file
-                File.WriteAllText(outputJsonPath, json);
-                Console.WriteLine($"Custom metadata exported to '{outputJsonPath}'.");
-            }
+            // Keys and values are strings; store them directly.
+            // Guard against nulls just in case.
+            string key = entry.Key ?? string.Empty;
+            string value = entry.Value ?? string.Empty;
+            metadata[key] = value;
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+
+        // Serialize the dictionary to JSON with indentation for readability
+        var jsonOptions = new JsonSerializerOptions { WriteIndented = true };
+        string json = JsonSerializer.Serialize(metadata, jsonOptions);
+
+        // Write JSON to the output file
+        File.WriteAllText(outputJsonPath, json);
+
+        Console.WriteLine($"Custom metadata exported to '{outputJsonPath}'.");
     }
 }

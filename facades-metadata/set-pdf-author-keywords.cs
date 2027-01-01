@@ -1,9 +1,9 @@
-// Set and Retrieve PDF Author and Keywords using PdfFileInfo
+// Set PDF Author and Keywords with PdfFileInfo
 //
-// Demonstrates loading a PDF with PdfFileInfo, setting the Author and Keywords metadata, saving the
-// changes, and writing the retrieved values to a text file.
+// Demonstrates how to load a PDF using Aspose.Pdf.Facades.PdfFileInfo, set the Author and Keywords
+// metadata, save the changes, and write the values to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,43 +13,43 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "AuthorKeywords.txt";
+        const string inputPdf = "input.pdf";
+        const string outputTxt = "AuthorKeywords.txt";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        try
+        // Load PDF metadata using the Facades API
+        using (PdfFileInfo pdfInfo = new PdfFileInfo())
         {
-            // Load PDF metadata using the Facades API.
-            using (PdfFileInfo pdfInfo = new PdfFileInfo())
+            // Associate the PDF file with the PdfFileInfo object
+            pdfInfo.BindPdf(inputPdf);
+
+            // Set new Author and Keywords values
+            pdfInfo.Author = "John Doe";
+            pdfInfo.Keywords = "Aspose, PDF, Metadata";
+
+            // Persist the changes back to the PDF file (Save requires an output path)
+            pdfInfo.Save(inputPdf);
+
+            // Retrieve the values to verify they were saved
+            string author = pdfInfo.Author;
+            string keywords = pdfInfo.Keywords;
+
+            // Write the retrieved metadata to a text file
+            try
             {
-                pdfInfo.BindPdf(inputPdfPath);               // Load the PDF.
-
-                // Set new metadata values.
-                pdfInfo.Author   = "John Doe";
-                pdfInfo.Keywords = "Aspose, PDF, Example";
-
-                // Persist the changes back to the PDF file.
-                pdfInfo.Save(inputPdfPath);
-
-                // Read back the values to verify.
-                string author   = pdfInfo.Author;
-                string keywords = pdfInfo.Keywords;
-
-                // Write the retrieved metadata to a text file.
-                string content = $"Author: {author}{Environment.NewLine}Keywords: {keywords}";
-                File.WriteAllText(outputTxtPath, content);
+                File.WriteAllText(outputTxt,
+                    $"Author: {author}{Environment.NewLine}Keywords: {keywords}");
+                Console.WriteLine($"Metadata written to '{outputTxt}'.");
             }
-
-            Console.WriteLine($"Metadata written to '{outputTxtPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Error writing output file: {ex.Message}");
+            }
         }
     }
 }

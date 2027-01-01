@@ -1,9 +1,9 @@
-// Read PDF Creator and Modification Date with PdfFileInfo
+// Extract PDF Creator and Modification Date to Text File
 //
-// Shows how to load a PDF using Aspose.Pdf.Facades.PdfFileInfo, extract the Creator and ModDate
-// metadata, and save the combined information to a text file.
+// Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, read the Creator and ModDate
+// metadata, and write them to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,33 +13,33 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputTxt = "CreatorModInfo.txt";
+        const string inputPdfPath = "input.pdf";
+        const string outputTxtPath = "CreatorModInfo.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {inputPdfPath}");
             return;
         }
 
-        // Load PDF file information using PdfFileInfo (Facades API)
+        // PdfFileInfo implements IDisposable, so wrap it in a using block.
         using (PdfFileInfo info = new PdfFileInfo())
         {
-            // Associate the PDF file with the PdfFileInfo instance
-            info.BindPdf(inputPdf);
+            // Bind the PDF file to the PdfFileInfo object.
+            info.BindPdf(inputPdfPath);
 
-            // Retrieve Creator and ModDate metadata (fallback to "Unknown" if missing)
-            string creator = !string.IsNullOrEmpty(info.Creator) ? info.Creator : "Unknown";
-            // ModDate is a string in PdfFileInfo, not a nullable DateTime
-            string modDate = !string.IsNullOrEmpty(info.ModDate) ? info.ModDate : "Unknown";
+            // Read the Creator and ModDate properties.
+            string creator = info.Creator ?? string.Empty;
+            // ModDate is a string in PdfFileInfo; no need to call ToString with a format.
+            string modDate = info.ModDate ?? string.Empty;
 
-            // Combine the metadata into a single string
+            // Combine the two pieces of information.
             string combined = $"Creator: {creator}{Environment.NewLine}ModDate: {modDate}";
 
-            // Write the combined information to a text file
-            File.WriteAllText(outputTxt, combined);
+            // Write the combined string to a text file.
+            File.WriteAllText(outputTxtPath, combined);
         }
 
-        Console.WriteLine($"Metadata written to '{outputTxt}'.");
+        Console.WriteLine($"Creator and modification date saved to '{outputTxtPath}'.");
     }
 }

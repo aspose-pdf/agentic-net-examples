@@ -1,9 +1,9 @@
-// Retrieve PDF Page Height with PdfFileInfo
+// Get PDF Page Height Using PdfFileInfo
 //
-// Demonstrates how to load a PDF using Aspose.Pdf.Facades.PdfFileInfo, obtain the height of the
-// first page, and write the value to a text file.
+// Shows how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, retrieve the height of a specific
+// page, and write the result to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,16 +22,13 @@ class Program
             return;
         }
 
-        // PdfFileInfo implements IDisposable, so wrap it in a using block
-        using (PdfFileInfo info = new PdfFileInfo())
+        // PdfFileInfo implements IDisposable, so wrap it in a using block.
+        using (PdfFileInfo pdfInfo = new PdfFileInfo(inputPdf))
         {
-            // Bind the PDF file to the PdfFileInfo object
-            info.BindPdf(inputPdf);
+            // Page numbers are 1‑based. Retrieve the height of the first page.
+            double pageHeight = pdfInfo.GetPageHeight(1);
 
-            // Get the height of the first page (pages are 1‑based)
-            double pageHeight = info.GetPageHeight(1);
-
-            // Write the height value to a text file
+            // Write the height value to a text file.
             File.WriteAllText(outputTxt, $"Page 1 Height: {pageHeight}");
         }
 

@@ -1,9 +1,9 @@
 // Add Custom Metadata to PDF and Verify
 //
-// Demonstrates how to load a PDF with PdfFileInfo, add a custom metadata entry, retrieve it for
-// verification, and write the result to a text file.
+// Demonstrates loading a PDF with PdfFileInfo, adding a custom metadata entry, retrieving it for
+// verification, and writing the result to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -31,13 +31,13 @@ class Program
                 pdfInfo.SetMetaInfo("Confidential", "True");
 
                 // Retrieve the metadata to verify it was set
-                string metaValue = pdfInfo.GetMetaInfo("Confidential") ?? string.Empty;
+                string metaValue = pdfInfo.GetMetaInfo("Confidential") ?? "Not found";
 
                 // Write verification result to a text file
-                File.WriteAllText(outputTxt, $"Confidential = {metaValue}");
+                File.WriteAllText(outputTxt, $"Confidential: {metaValue}");
             }
 
-            Console.WriteLine($"Metadata verified and written to '{outputTxt}'.");
+            Console.WriteLine($"Metadata verification written to '{outputTxt}'.");
         }
         catch (Exception ex)
         {

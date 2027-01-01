@@ -1,7 +1,7 @@
 {
   "category": "facades-metadata",
-  "nuget_version": "26.11.0",
-  "last_updated": "2026-11-29T14:32:01Z",
+  "nuget_version": "26.12.0",
+  "last_updated": "2027-01-01T08:33:50Z",
   "examples": {
     "read-update-pdf-metadata": {
       "title": "Update PDF Metadata with PdfFileInfo",
@@ -858,31 +858,30 @@
       "task_id": "22032"
     },
     "update-pdf-author-metadata__v4": {
-      "title": "Update PDF Author Metadata with PdfFileInfo",
+      "title": "Update PDF Author Metadata using PdfFileInfo",
       "filename": "update-pdf-author-metadata__v4.cs",
-      "description": "Demonstrates how to load a PDF using PdfFileInfo, modify the Author metadata field, and save the updated document to a new file.",
+      "description": "Demonstrates how to load a PDF with PdfFileInfo, modify the Author metadata, and save the changes to a new file.",
       "tags": [
         "pdf",
         "metadata",
         "author",
         "aspose.pdf",
-        "csharp"
+        "facade"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
         "Aspose.Pdf.Facades.PdfFileInfo.Author",
         "Aspose.Pdf.Facades.PdfFileInfo.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74424"
     },
     "update-pdf-title-metadata__v3": {
       "title": "Update PDF Title Metadata using PdfFileInfo",
       "filename": "update-pdf-title-metadata__v3.cs",
-      "description": "Demonstrates loading a PDF with PdfFileInfo, setting the Title metadata, and saving the updated document to a new file.",
+      "description": "Demonstrates loading a PDF with PdfFileInfo, setting the Title metadata, and persisting the changes to a new file.",
       "tags": [
         "pdf",
         "metadata",
@@ -896,43 +895,41 @@
         "Aspose.Pdf.Facades.PdfFileInfo.SaveNewInfo"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74425"
     },
     "add-keywords-metadata-to-pdf": {
       "title": "Add Keywords Metadata to PDF",
       "filename": "add-keywords-metadata-to-pdf.cs",
-      "description": "Demonstrates how to load a PDF with PdfFileInfo, set the Keywords metadata, and save the updated document as a new file.",
+      "description": "Shows how to load a PDF with PdfFileInfo, set the Keywords metadata, and save the updated file.",
       "tags": [
         "pdf",
         "metadata",
         "keywords",
         "aspose.pdf",
-        "facades"
+        "csharp"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo..ctor",
         "Aspose.Pdf.Facades.PdfFileInfo.Keywords",
-        "Aspose.Pdf.Facades.PdfFileInfo.Save",
-        "Aspose.Pdf.Facades.PdfFileInfo.Dispose"
+        "Aspose.Pdf.Facades.PdfFileInfo.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74426"
     },
     "set-pdf-creator-metadata__v3": {
-      "title": "Set PDF Creator Metadata Using PdfFileInfo",
+      "title": "Set PDF Creator Metadata using PdfFileInfo",
       "filename": "set-pdf-creator-metadata__v3.cs",
-      "description": "Demonstrates how to load a PDF with PdfFileInfo, change the Creator metadata property, and save the updated document to a new file.",
+      "description": "Demonstrates loading a PDF with PdfFileInfo, assigning the Creator metadata property, and saving the updated document to a new file.",
       "tags": [
-        "pdf",
         "metadata",
         "creator",
+        "pdf",
         "aspose.pdf",
-        "csharp"
+        "pdfinfo"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
@@ -940,65 +937,67 @@
         "Aspose.Pdf.Facades.PdfFileInfo.SaveNewInfo"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74427"
     },
     "set-pdf-metadata-with-pdffileinfo": {
-      "title": "Set PDF Metadata Using PdfFileInfo",
+      "title": "Set PDF Metadata (Author, Title, Keywords) with PdfFileInfo",
       "filename": "set-pdf-metadata-with-pdffileinfo.cs",
-      "description": "Demonstrates loading an existing PDF, setting the Author, Title, and Keywords properties simultaneously via PdfFileInfo, and saving the updated document.",
+      "description": "This example demonstrates how to use Aspose.Pdf.Facades.PdfFileInfo to load an existing PDF, assign Author, Title, and Keywords metadata properties, and save the updated document.",
       "tags": [
         "metadata",
+        "pdf",
         "author",
         "title",
-        "keywords",
-        "pdf"
+        "keywords"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
-        "Aspose.Pdf.Facades.PdfFileInfo.Save",
-        "Aspose.Pdf.Facades.PdfFileInfo.Author",
-        "Aspose.Pdf.Facades.PdfFileInfo.Title",
-        "Aspose.Pdf.Facades.PdfFileInfo.Keywords"
+        "PdfFileInfo.BindPdf",
+        "PdfFileInfo.Author",
+        "PdfFileInfo.Title",
+        "PdfFileInfo.Keywords",
+        "PdfFileInfo.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74428"
     },
     "add-custom-metadata-to-pdf__v2": {
       "title": "Add Custom Metadata to PDF using PdfFileInfo",
       "filename": "add-custom-metadata-to-pdf__v2.cs",
-      "description": "Demonstrates loading a PDF with PdfFileInfo, adding a custom metadata entry, and saving the updated document.",
+      "description": "Demonstrates how to load a PDF with PdfFileInfo, add a custom metadata entry, and save the updated document.",
       "tags": [
         "metadata",
         "pdf",
-        "aspose",
         "custom",
-        "pdfinfo"
+        "aspose.pdf",
+        "pdfmetadata"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo..ctor",
         "Aspose.Pdf.Facades.PdfFileInfo.SetMetaInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.Save"
+        "Aspose.Pdf.Facades.PdfFileInfo.Save",
+        "Aspose.Pdf.Facades.PdfFileInfo.Dispose"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74429"
     },
     "add-custom-metadata-to-pdf__v3": {
       "title": "Add Custom Metadata to PDF using PdfFileInfo",
       "filename": "add-custom-metadata-to-pdf__v3.cs",
-      "description": "Demonstrates loading a PDF with PdfFileInfo, adding custom metadata entries, and saving the updated document.",
+      "description": "Demonstrates how to load a PDF, add custom metadata entries with PdfFileInfo, and save the updated document.",
       "tags": [
         "metadata",
-        "pdf",
         "custom",
-        "Aspose.Pdf",
-        "facade"
+        "pdf",
+        "aspose.pdf",
+        "pdfmetadata"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
@@ -1006,14 +1005,14 @@
         "Aspose.Pdf.Facades.PdfFileInfo.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74430"
     },
     "extract-pdf-subject-metadata": {
       "title": "Extract PDF Subject Metadata to Text File",
       "filename": "extract-pdf-subject-metadata.cs",
-      "description": "Shows how to open a PDF with Aspose.Pdf.Facades.PdfFileInfo, read the Subject metadata property, and write it to a plain text file.",
+      "description": "Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, read the Subject metadata, and save it to a plain text file.",
       "tags": [
         "pdf",
         "metadata",
@@ -1023,39 +1022,40 @@
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
-        "PdfFileInfo.Subject",
-        "PdfFileInfo.Dispose"
+        "Aspose.Pdf.Facades.PdfFileInfo.Subject"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74431"
     },
     "extract-pdf-title-keywords": {
-      "title": "Extract PDF Title and Keywords with Aspose.Pdf",
+      "title": "Read PDF Title and Keywords with PdfFileInfo",
       "filename": "extract-pdf-title-keywords.cs",
-      "description": "Demonstrates how to load a PDF using Aspose.Pdf.Facades.PdfFileInfo, read the document's Title and Keywords metadata, and export them to a text report.",
+      "description": "Demonstrates how to load a PDF using Aspose.Pdf.Facades.PdfFileInfo, retrieve the Title and Keywords metadata, and write them to a text report.",
       "tags": [
         "pdf",
         "metadata",
         "aspose",
         "csharp",
-        "extraction"
+        "pdffileinfo"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo..ctor",
         "Aspose.Pdf.Facades.PdfFileInfo.Title",
-        "Aspose.Pdf.Facades.PdfFileInfo.Keywords"
+        "Aspose.Pdf.Facades.PdfFileInfo.Keywords",
+        "Aspose.Pdf.Facades.PdfFileInfo.Dispose"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74432"
     },
     "extract-pdf-creation-modification-dates": {
-      "title": "Extract PDF Creation and Modification Dates",
+      "title": "Extract PDF Creation and Modification Dates with PdfFileInfo",
       "filename": "extract-pdf-creation-modification-dates.cs",
-      "description": "Demonstrates how to load a PDF with PdfFileInfo, read its CreationDate and ModDate metadata, and write those values to a text file.",
+      "description": "Demonstrates loading a PDF using Aspose.Pdf.Facades.PdfFileInfo, reading the CreationDate and ModDate metadata, converting them to DateTime, and writing the values to a text file.",
       "tags": [
         "pdf",
         "metadata",
@@ -1065,123 +1065,120 @@
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo..ctor",
         "Aspose.Pdf.Facades.PdfFileInfo.CreationDate",
-        "Aspose.Pdf.Facades.PdfFileInfo.ModDate"
+        "Aspose.Pdf.Facades.PdfFileInfo.ModDate",
+        "Aspose.Pdf.Facades.PdfFileInfo.Dispose"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74433"
     },
     "check-pdf-validity-using-pdffileinfo": {
       "title": "Check PDF Validity Using PdfFileInfo",
       "filename": "check-pdf-validity-using-pdffileinfo.cs",
-      "description": "Demonstrates loading a PDF with PdfFileInfo, checking the IsPdfFile property, and writing the validation result to a text file.",
-      "tags": [
-        "pdf-validation",
-        "pdffileinfo",
-        "aspose-pdf",
-        "csharp",
-        "file-check"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfFileInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.IsPdfFile",
-        "Aspose.Pdf.Facades.PdfFileInfo.Dispose"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74434"
-    },
-    "check-pdf-encryption-status__v4": {
-      "title": "Check PDF Encryption Status with PdfFileInfo",
-      "filename": "check-pdf-encryption-status__v4.cs",
-      "description": "Demonstrates how to load a PDF using Aspose.Pdf.Facades.PdfFileInfo, determine whether it is encrypted, and write the result to a text file.",
+      "description": "Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, verify its IsPdfFile property, and write the validation result to a text file.",
       "tags": [
         "pdf",
-        "encryption",
+        "validation",
         "aspose",
         "facade",
         "fileinfo"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
-        "PdfFileInfo.IsEncrypted",
-        "PdfFileInfo.Dispose",
-        "PdfFileInfo(string)",
-        "PdfFileInfo"
+        "Aspose.Pdf.Facades.PdfFileInfo.IsPdfFile"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74434"
+    },
+    "check-pdf-encryption-status__v4": {
+      "title": "Check PDF Encryption Status",
+      "filename": "check-pdf-encryption-status__v4.cs",
+      "description": "Loads a PDF using Aspose.Pdf.Facades.PdfFileInfo, determines whether it is encrypted, and writes the result to a text file.",
+      "tags": [
+        "pdf",
+        "encryption",
+        "aspose",
+        "metadata",
+        "fileinfo"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.IsEncrypted"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74435"
     },
     "get-first-page-width-pdfinfo": {
-      "title": "Get First Page Width Using PdfFileInfo",
+      "title": "Get First Page Width from PDF using PdfFileInfo",
       "filename": "get-first-page-width-pdfinfo.cs",
-      "description": "Demonstrates how to load a PDF with the PdfFileInfo facade, retrieve the width of the first page, and save the value to a text file.",
+      "description": "Shows how to load a PDF with PdfFileInfo, retrieve the width of the first page, and write the value to a text file.",
       "tags": [
-        "pdf",
-        "page-size",
-        "aspose-pdf",
-        "facade",
-        "csharp"
+        "PdfFileInfo",
+        "GetPageWidth",
+        "PageSize",
+        "Aspose.Pdf",
+        "C#"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
         "Aspose.Pdf.Facades.PdfFileInfo.GetPageWidth"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74436"
     },
     "get-first-page-height": {
-      "title": "Get First Page Height from PDF",
+      "title": "Get First Page Height from PDF using PdfFileInfo",
       "filename": "get-first-page-height.cs",
-      "description": "Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, retrieve the height of the first page, and write the value to a text file.",
+      "description": "Demonstrates loading a PDF with PdfFileInfo, retrieving the height of the first page, and writing the value to a text file.",
       "tags": [
         "pdf",
         "page-height",
-        "aspose-pdf",
+        "aspose.pdf",
         "facade",
         "csharp"
       ],
       "apis_used": [
-        "PdfFileInfo",
-        "PdfFileInfo.GetPageHeight"
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.GetPageHeight"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74437"
     },
     "export-pdf-custom-metadata-to-json": {
-      "title": "Export PDF Custom Metadata to JSON",
+      "title": "Export PDF Custom Header Metadata to JSON",
       "filename": "export-pdf-custom-metadata-to-json.cs",
-      "description": "Loads a PDF using Aspose.Pdf.Facades.PdfFileInfo, extracts all custom metadata from the Header dictionary, and writes the data to a formatted JSON file.",
+      "description": "Demonstrates how to load a PDF with PdfFileInfo, read all custom metadata from the Header dictionary, and export it to a JSON file.",
       "tags": [
         "pdf",
         "metadata",
         "json",
-        "export",
-        "aspose-pdf"
+        "aspose.pdf",
+        "facades"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
-        "PdfFileInfo.Header",
-        "PdfFileInfo.Dispose"
+        "Aspose.Pdf.Facades.PdfFileInfo.Header"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74438"
     },
     "extract-pdf-header-metadata": {
       "title": "Extract PDF Header Metadata to Text File",
       "filename": "extract-pdf-header-metadata.cs",
-      "description": "Loads a PDF using Aspose.Pdf.Facades.PdfFileInfo, reads the Header dictionary, and writes each metadata key‑value pair to a text file.",
+      "description": "Loads a PDF using Aspose.Pdf.Facades.PdfFileInfo, reads the Header hashtable, and writes each key‑value pair to a text file.",
       "tags": [
         "pdf",
         "metadata",
@@ -1190,112 +1187,111 @@
         "csharp"
       ],
       "apis_used": [
-        "Aspose.Pdf.Facades.PdfFileInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.Header"
+        "PdfFileInfo",
+        "PdfFileInfo.BindPdf",
+        "PdfFileInfo.Header"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74439"
     },
     "read-custom-pdf-metadata-save-to-text": {
       "title": "Read Custom PDF Metadata and Save to Text File",
       "filename": "read-custom-pdf-metadata-save-to-text.cs",
-      "description": "Demonstrates how to load a PDF with Aspose.Pdf, retrieve a custom metadata value using GetMetaInfo, and write that value to a text file.",
+      "description": "Demonstrates how to load a PDF with PdfFileInfo, retrieve a custom metadata attribute named \"Project\", and write the value to a text file.",
       "tags": [
-        "pdf",
         "metadata",
-        "aspose.pdf",
+        "custom-attribute",
+        "aspose-pdf",
         "csharp",
         "file-io"
       ],
       "apis_used": [
-        "PdfFileInfo",
-        "PdfFileInfo.GetMetaInfo"
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.GetMetaInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.Dispose"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74440"
     },
     "add-custom-metadata-to-pdf__v4": {
-      "title": "Add Custom Metadata to PDF and Export to Text",
+      "title": "Set and Retrieve Custom PDF Metadata",
       "filename": "add-custom-metadata-to-pdf__v4.cs",
-      "description": "Demonstrates how to load a PDF with PdfFileInfo, add a custom metadata entry, retrieve it, and write the value to a text file.",
+      "description": "Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, add a custom metadata entry, read it back, and persist the value to a text file.",
       "tags": [
-        "metadata",
         "pdf",
+        "metadata",
         "aspose",
         "custom",
         "csharp"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
         "Aspose.Pdf.Facades.PdfFileInfo.SetMetaInfo",
         "Aspose.Pdf.Facades.PdfFileInfo.GetMetaInfo"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74441"
     },
     "set-author-and-custom-metadata-pdf": {
       "title": "Set Author and Custom Metadata in PDF using PdfFileInfo",
       "filename": "set-author-and-custom-metadata-pdf.cs",
-      "description": "Demonstrates how to load a PDF with the PdfFileInfo facade, assign a standard Author property, add a custom metadata entry, and save the updated document.",
+      "description": "Demonstrates how to load a PDF with PdfFileInfo, assign the standard Author property, add a custom metadata entry, and save the updated document.",
       "tags": [
         "metadata",
         "author",
-        "custom",
+        "custom-metadata",
         "pdf",
-        "facade"
+        "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
         "PdfFileInfo.Author",
         "PdfFileInfo.SetMetaInfo",
-        "PdfFileInfo.Save",
-        "PdfFileInfo.Dispose"
+        "PdfFileInfo.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74442"
     },
     "update-pdf-title-add-custom-metadata": {
-      "title": "Update PDF Title and Add Custom Metadata",
+      "title": "Update PDF Title and Add Custom Metadata with PdfFileInfo",
       "filename": "update-pdf-title-add-custom-metadata.cs",
-      "description": "Shows how to load a PDF with Aspose.Pdf, modify the standard Title property, add a custom metadata entry, and save the updated document.",
+      "description": "Demonstrates how to load a PDF using PdfFileInfo, change the built‑in Title property, add a custom metadata entry, and save the updated document.",
       "tags": [
-        "pdf",
         "metadata",
+        "pdf",
+        "aspose",
         "title",
-        "custom",
-        "aspose"
+        "custom-metadata"
       ],
       "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.DocumentInfo",
-        "Aspose.Pdf.DocumentInfo.Title",
-        "Aspose.Pdf.DocumentInfo.Item",
-        "Aspose.Pdf.Document.Save"
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "PdfFileInfo.Title",
+        "PdfFileInfo.SetMetaInfo",
+        "PdfFileInfo.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74443"
     },
     "check-pdf-validity-update-creator": {
-      "title": "Check PDF Validity and Update Creator Metadata",
+      "title": "Update PDF Creator Metadata and Verify PDF File Type",
       "filename": "check-pdf-validity-update-creator.cs",
-      "description": "Demonstrates loading a PDF with PdfFileInfo, verifying it is a PDF, changing the Creator metadata field, saving the updated file, and writing the verification results to a text file.",
+      "description": "Shows how to load a PDF using PdfFileInfo, check the IsPdfFile flag, modify the Creator metadata, and write the results to a text file.",
       "tags": [
         "pdf",
         "metadata",
         "creator",
-        "validation",
-        "aspose-pdf"
+        "aspose.pdf",
+        "facade"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
@@ -1304,99 +1300,96 @@
         "Aspose.Pdf.Facades.PdfFileInfo.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74444"
     },
     "set-pdf-keywords-check-encryption": {
-      "title": "Set PDF Keywords and Check Encryption Using PdfFileInfo",
+      "title": "Update PDF Keywords and Log Encryption Status",
       "filename": "set-pdf-keywords-check-encryption.cs",
-      "description": "Demonstrates how to load a PDF with PdfFileInfo, assign Keywords metadata, save the document, and determine whether the PDF is encrypted, then log the results.",
+      "description": "Demonstrates how to use Aspose.Pdf.Facades.PdfFileInfo to set the Keywords metadata of a PDF, check its encryption status, and write the information to a text report.",
       "tags": [
         "pdf",
         "metadata",
         "keywords",
         "encryption",
-        "aspose-pdf"
+        "report"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
-        "PdfFileInfo.BindPdf",
-        "PdfFileInfo.Save",
-        "PdfFileInfo.Keywords",
-        "PdfFileInfo.IsEncrypted"
+        "Aspose.Pdf.Facades.PdfFileInfo.Keywords",
+        "Aspose.Pdf.Facades.PdfFileInfo.IsEncrypted",
+        "Aspose.Pdf.Facades.PdfFileInfo.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74445"
     },
     "export-custom-pdf-header-metadata-to-json": {
-      "title": "Export Custom PDF Header Metadata to JSON",
+      "title": "Export PDF Header Metadata to JSON",
       "filename": "export-custom-pdf-header-metadata-to-json.cs",
-      "description": "Demonstrates loading a PDF with PdfFileInfo, adding custom header metadata entries, and exporting the complete header dictionary to a formatted JSON file.",
+      "description": "Demonstrates how to load a PDF with PdfFileInfo, add custom header metadata entries, and serialize the complete header collection to a JSON file.",
       "tags": [
         "pdf",
         "metadata",
         "json",
         "aspose",
-        "facades"
+        "csharp"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.Header"
+        "PdfFileInfo.Header",
+        "PdfFileInfo.Dispose"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74446"
     },
     "extract-pdf-metadata-summary": {
-      "title": "Extract PDF Metadata and Write Summary to Text File",
+      "title": "Extract PDF Metadata and Write Summary",
       "filename": "extract-pdf-metadata-summary.cs",
-      "description": "Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, read its Subject, Author, and CreationDate metadata, and write those values to a summary text file.",
+      "description": "Shows how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, read the Subject, Author, and CreationDate properties, and save the information to a text file.",
       "tags": [
-        "pdf",
         "metadata",
-        "aspose.pdf",
-        "csharp",
-        "file-io"
+        "pdf",
+        "aspose-pdf",
+        "pdfinfo",
+        "csharp"
       ],
       "apis_used": [
-        "PdfFileInfo",
-        "PdfFileInfo.Subject",
-        "PdfFileInfo.Author",
-        "PdfFileInfo.CreationDate"
+        "Aspose.Pdf.Facades.PdfFileInfo"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74447"
     },
     "append-pdf-modification-date-to-log": {
-      "title": "Append PDF Modification Date to Log File",
+      "title": "Read PDF Modification Date and Log It",
       "filename": "append-pdf-modification-date-to-log.cs",
-      "description": "Demonstrates loading a PDF with PdfFileInfo, extracting its ModDate metadata, and appending the formatted date to a text log file.",
+      "description": "Demonstrates how to use Aspose.Pdf.Facades.PdfFileInfo to read the ModDate property of a PDF without loading the full document, and then appends the retrieved date to a log file.",
       "tags": [
         "pdf",
         "metadata",
         "moddate",
-        "log",
-        "aspose.pdf"
+        "logging",
+        "aspose-pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
         "Aspose.Pdf.Facades.PdfFileInfo.ModDate"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74448"
     },
     "set-standard-pdf-metadata": {
-      "title": "Set Standard PDF Metadata with PdfFileInfo",
+      "title": "Set Standard PDF Metadata Using PdfFileInfo",
       "filename": "set-standard-pdf-metadata.cs",
-      "description": "Demonstrates loading a PDF using PdfFileInfo, setting standard metadata fields (Author, Title, Keywords, Creator), and saving the updated document.",
+      "description": "Demonstrates how to load a PDF with PdfFileInfo, assign standard metadata fields (Author, Title, Keywords, Creator), and save the updated document.",
       "tags": [
         "metadata",
         "pdf",
@@ -1413,14 +1406,14 @@
         "Aspose.Pdf.Facades.PdfFileInfo.Creator"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74449"
     },
     "add-custom-metadata-to-pdf__v5": {
       "title": "Add Custom Metadata to PDF and Verify",
       "filename": "add-custom-metadata-to-pdf__v5.cs",
-      "description": "Demonstrates how to load a PDF with PdfFileInfo, add a custom metadata entry, retrieve it for verification, and write the result to a text file.",
+      "description": "Demonstrates loading a PDF with PdfFileInfo, adding a custom metadata entry, retrieving it for verification, and writing the result to a text file.",
       "tags": [
         "metadata",
         "pdf",
@@ -1429,48 +1422,49 @@
         "verification"
       ],
       "apis_used": [
-        "PdfFileInfo",
-        "PdfFileInfo.SetMetaInfo",
-        "PdfFileInfo.GetMetaInfo"
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.SetMetaInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.GetMetaInfo"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74450"
     },
     "extract-standard-pdf-metadata-to-csv": {
       "title": "Extract Standard PDF Metadata to CSV",
       "filename": "extract-standard-pdf-metadata-to-csv.cs",
-      "description": "Demonstrates loading a PDF with PdfFileInfo, reading its standard metadata properties, and writing them to a CSV file.",
+      "description": "Shows how to use Aspose.Pdf.Facades.PdfFileInfo to read a PDF's standard metadata fields and write them into a CSV file.",
       "tags": [
         "pdf",
         "metadata",
         "csv",
-        "aspose",
-        "facade"
+        "aspose.pdf",
+        "csharp"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
-        "Aspose.Pdf.Facades.PdfFileInfo.Title",
-        "Aspose.Pdf.Facades.PdfFileInfo.Author",
-        "Aspose.Pdf.Facades.PdfFileInfo.NumberOfPages"
+        "PdfFileInfo.Title",
+        "PdfFileInfo.Author",
+        "PdfFileInfo.Subject",
+        "PdfFileInfo.Keywords",
+        "PdfFileInfo.Header"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74451"
     },
     "extract-first-page-dimensions": {
       "title": "Extract First Page Dimensions from PDF",
       "filename": "extract-first-page-dimensions.cs",
-      "description": "Loads a PDF file using Aspose.Pdf, reads the width and height of the first page, and writes these dimensions to a text file.",
+      "description": "Loads a PDF using Aspose.Pdf, reads the width and height of the first page, and writes those dimensions to a text file.",
       "tags": [
         "pdf",
         "dimensions",
-        "aspose.pdf",
+        "aspose",
         "csharp",
-        "pageinfo"
+        "page-size"
       ],
       "apis_used": [
         "Aspose.Pdf.Document",
@@ -1481,79 +1475,81 @@
         "Aspose.Pdf.PageInfo.Height"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74452"
     },
     "set-custom-pdf-metadata-review-report": {
-      "title": "Set Custom PDF Metadata and Generate Review Report",
+      "title": "Add Custom Metadata to PDF and Generate Report",
       "filename": "set-custom-pdf-metadata-review-report.cs",
-      "description": "Demonstrates how to load a PDF with PdfFileInfo, add a custom metadata entry, retrieve it, and write the value to a text report.",
+      "description": "Loads a PDF with PdfFileInfo, sets a custom metadata entry, saves the updated PDF, and writes the metadata value to a text report file.",
       "tags": [
-        "pdf",
         "metadata",
-        "aspose.pdf",
-        "review",
-        "facade"
+        "pdf",
+        "aspose",
+        "facades",
+        "report"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
         "Aspose.Pdf.Facades.PdfFileInfo.SetMetaInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.Save",
         "Aspose.Pdf.Facades.PdfFileInfo.GetMetaInfo"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74453"
     },
     "modify-pdf-creator-add-custom-metadata": {
-      "title": "Modify PDF Creator and Add Custom Metadata",
+      "title": "Update PDF Creator and Add Custom Metadata",
       "filename": "modify-pdf-creator-add-custom-metadata.cs",
-      "description": "Demonstrates how to load a PDF with PdfFileInfo, change the standard Creator field, add a custom metadata entry, and save the updated document.",
+      "description": "Demonstrates how to load a PDF with PdfFileInfo, modify the standard Creator field, add a custom metadata entry, and save the updated document.",
       "tags": [
+        "pdf",
         "metadata",
         "creator",
         "custom",
-        "pdf",
-        "aspose-pdf"
+        "aspose"
       ],
       "apis_used": [
-        "Aspose.Pdf.Facades.PdfFileInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.Creator",
-        "Aspose.Pdf.Facades.PdfFileInfo.SetMetaInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.Save"
+        "PdfFileInfo",
+        "PdfFileInfo.Creator",
+        "PdfFileInfo.SetMetaInfo",
+        "PdfFileInfo.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74454"
     },
     "check-pdf-validity-and-encryption-status": {
       "title": "Check PDF Validity and Encryption Status",
       "filename": "check-pdf-validity-and-encryption-status.cs",
-      "description": "Demonstrates how to use Aspose.Pdf.Facades.PdfFileInfo to verify that a file is a PDF and whether it is encrypted, then writes the results to a text file.",
+      "description": "Demonstrates how to load a PDF with PdfFileInfo, verify that it is a valid PDF, and determine whether it is encrypted, then write the results to a text file.",
       "tags": [
         "pdf",
-        "metadata",
-        "encryption",
         "validation",
-        "aspose-pdf"
+        "encryption",
+        "aspose",
+        "fileinfo"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
-        "PdfFileInfo.BindPdf",
-        "PdfFileInfo.IsPdfFile",
-        "PdfFileInfo.IsEncrypted"
+        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileInfo.IsPdfFile",
+        "Aspose.Pdf.Facades.PdfFileInfo.IsEncrypted"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74455"
     },
     "retrieve-pdf-page-width": {
-      "title": "Retrieve PDF Page Width with PdfFileInfo",
+      "title": "Get PDF Page Width Using PdfFileInfo",
       "filename": "retrieve-pdf-page-width.cs",
-      "description": "Demonstrates how to load a PDF using Aspose.Pdf.Facades.PdfFileInfo, obtain the width of a specific page, and save the result to a text file.",
+      "description": "Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, retrieve the width of a specific page, and save the value to a text file.",
       "tags": [
         "pdf",
         "page-width",
@@ -1566,14 +1562,14 @@
         "Aspose.Pdf.Facades.PdfFileInfo.GetPageWidth"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74456"
     },
     "retrieve-pdf-page-height": {
-      "title": "Retrieve PDF Page Height with PdfFileInfo",
+      "title": "Get PDF Page Height Using PdfFileInfo",
       "filename": "retrieve-pdf-page-height.cs",
-      "description": "Demonstrates how to load a PDF using Aspose.Pdf.Facades.PdfFileInfo, obtain the height of the first page, and write the value to a text file.",
+      "description": "Shows how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, retrieve the height of a specific page, and write the result to a text file.",
       "tags": [
         "pdf",
         "page-height",
@@ -1583,21 +1579,20 @@
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
         "Aspose.Pdf.Facades.PdfFileInfo.GetPageHeight"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74457"
     },
     "add-custom-metadata-to-pdf-export-header-json": {
-      "title": "Add Custom Metadata to PDF and Export Header to JSON",
+      "title": "Export PDF Custom Metadata to JSON",
       "filename": "add-custom-metadata-to-pdf-export-header-json.cs",
-      "description": "The example demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, add a custom metadata entry, retrieve the document header collection, and serialize it to a JSON file.",
+      "description": "Loads a PDF with PdfFileInfo, adds a custom metadata entry, and writes the PDF header metadata to a formatted JSON file.",
       "tags": [
-        "metadata",
         "pdf",
+        "metadata",
         "json",
         "aspose",
         "facades"
@@ -1609,41 +1604,41 @@
         "Aspose.Pdf.Facades.PdfFileInfo.Header"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74458"
     },
     "set-pdf-author-keywords": {
-      "title": "Set and Retrieve PDF Author and Keywords using PdfFileInfo",
+      "title": "Set PDF Author and Keywords with PdfFileInfo",
       "filename": "set-pdf-author-keywords.cs",
-      "description": "Demonstrates loading a PDF with PdfFileInfo, setting the Author and Keywords metadata, saving the changes, and writing the retrieved values to a text file.",
+      "description": "Demonstrates how to load a PDF using Aspose.Pdf.Facades.PdfFileInfo, set the Author and Keywords metadata, save the changes, and write the values to a text file.",
       "tags": [
+        "pdf",
         "metadata",
         "author",
         "keywords",
-        "pdf",
         "aspose"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
-        "PdfFileInfo.BindPdf",
-        "PdfFileInfo.Save",
-        "PdfFileInfo.Author",
-        "PdfFileInfo.Keywords"
+        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
+        "Aspose.Pdf.Facades.PdfFileInfo.Save",
+        "Aspose.Pdf.Facades.PdfFileInfo.Author",
+        "Aspose.Pdf.Facades.PdfFileInfo.Keywords"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74459"
     },
     "set-extract-pdf-title-metadata": {
-      "title": "Set and Extract PDF Title Metadata with PdfFileInfo",
+      "title": "Set and Retrieve PDF Title Metadata",
       "filename": "set-extract-pdf-title-metadata.cs",
-      "description": "Demonstrates how to bind a PDF file using PdfFileInfo, set the document title, save the changes, and then retrieve the title to write it to a text file.",
+      "description": "Shows how to load a PDF with PdfFileInfo, assign a new Title, save the file, then read the Title back and write it to a text file.",
       "tags": [
-        "pdf",
         "metadata",
         "title",
+        "pdf",
         "aspose.pdf",
         "facade"
       ],
@@ -1654,14 +1649,14 @@
         "Aspose.Pdf.Facades.PdfFileInfo.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74460"
     },
     "read-pdf-creator-moddate": {
-      "title": "Read PDF Creator and Modification Date with PdfFileInfo",
+      "title": "Extract PDF Creator and Modification Date to Text File",
       "filename": "read-pdf-creator-moddate.cs",
-      "description": "Shows how to load a PDF using Aspose.Pdf.Facades.PdfFileInfo, extract the Creator and ModDate metadata, and save the combined information to a text file.",
+      "description": "Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, read the Creator and ModDate metadata, and write them to a text file.",
       "tags": [
         "pdf",
         "metadata",
@@ -1670,26 +1665,27 @@
         "aspose"
       ],
       "apis_used": [
-        "Aspose.Pdf.Facades.PdfFileInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
-        "Aspose.Pdf.Facades.PdfFileInfo.Creator",
-        "Aspose.Pdf.Facades.PdfFileInfo.ModDate"
+        "PdfFileInfo",
+        "PdfFileInfo.BindPdf",
+        "PdfFileInfo.Creator",
+        "PdfFileInfo.ModDate",
+        "PdfFileInfo.Dispose"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74461"
     },
     "set-multiple-standard-pdf-metadata": {
-      "title": "Set Multiple Standard PDF Metadata Fields",
+      "title": "Set Multiple Standard Metadata Fields in PDF",
       "filename": "set-multiple-standard-pdf-metadata.cs",
       "description": "Demonstrates how to load a PDF with PdfFileInfo, assign standard metadata properties such as Author, Title, and Creator, and save the updated document.",
       "tags": [
-        "pdf",
         "metadata",
+        "pdf",
         "author",
         "title",
-        "aspose-pdf"
+        "creator"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
@@ -1699,7 +1695,7 @@
         "Aspose.Pdf.Facades.PdfFileInfo.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74462"
     },
@@ -1728,47 +1724,47 @@
     "read-pdf-subject-metadata": {
       "title": "Read PDF Subject Metadata and Save to Text File",
       "filename": "read-pdf-subject-metadata.cs",
-      "description": "Demonstrates loading a PDF with PdfFileInfo, extracting the Subject metadata, and writing it to a text file.",
+      "description": "Demonstrates how to load a PDF with Aspose.Pdf.Facades, retrieve the Subject metadata property, and write it to a text file.",
       "tags": [
+        "pdf",
         "metadata",
         "subject",
-        "pdf",
-        "aspose-pdf",
-        "file-io"
+        "aspose",
+        "csharp"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.Subject"
+        "PdfFileInfo.Subject"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74464"
     },
     "check-pdf-encryption-status-report": {
-      "title": "Check PDF Encryption Status and Create Report",
+      "title": "Check PDF Encryption and Generate Report",
       "filename": "check-pdf-encryption-status-report.cs",
-      "description": "Loads a PDF using Aspose.Pdf.Facades.PdfFileInfo, determines if it is encrypted, and writes the result to an EncryptionReport.txt file.",
+      "description": "Demonstrates using Aspose.Pdf.Facades.PdfFileInfo to determine if a PDF is encrypted and writing the result to a text file.",
       "tags": [
         "pdf",
         "encryption",
         "report",
         "aspose",
-        "facade"
+        "csharp"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
-        "PdfFileInfo.IsEncrypted"
+        "Aspose.Pdf.Facades.PdfFileInfo.IsEncrypted"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74465"
     },
     "set-retrieve-custom-pdf-metadata": {
-      "title": "Set and Retrieve Custom PDF Metadata with PdfFileInfo",
+      "title": "Set and Retrieve Custom PDF Metadata using PdfFileInfo",
       "filename": "set-retrieve-custom-pdf-metadata.cs",
-      "description": "Demonstrates loading a PDF using PdfFileInfo, adding a custom metadata entry, extracting it, and saving the value to a text file.",
+      "description": "Demonstrates how to add a custom metadata entry to a PDF with PdfFileInfo, save the changes, and then read the value back and write it to a text file.",
       "tags": [
         "metadata",
         "pdf",
@@ -1779,133 +1775,138 @@
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
         "Aspose.Pdf.Facades.PdfFileInfo.SetMetaInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.GetMetaInfo"
+        "Aspose.Pdf.Facades.PdfFileInfo.GetMetaInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74466"
     },
     "read-pdf-standard-metadata-to-text": {
-      "title": "Read PDF Standard Metadata and Write to Text File",
+      "title": "Read PDF Standard Metadata with PdfFileInfo",
       "filename": "read-pdf-standard-metadata-to-text.cs",
-      "description": "Demonstrates how to load a PDF with PdfFileInfo, extract its standard metadata properties, and save each property as a separate line in a text file.",
+      "description": "Loads a PDF using Aspose.Pdf.Facades.PdfFileInfo, extracts the standard metadata fields (title, author, subject, etc.) and writes them to a separate text file.",
       "tags": [
-        "metadata",
         "pdf",
-        "aspose",
-        "pdfinfo",
-        "text-output"
+        "metadata",
+        "aspose-pdf",
+        "pdffileinfo",
+        "csharp"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
-        "Aspose.Pdf.Facades.PdfFileInfo.Title",
-        "Aspose.Pdf.Facades.PdfFileInfo.Author",
-        "Aspose.Pdf.Facades.PdfFileInfo.Subject",
-        "Aspose.Pdf.Facades.PdfFileInfo.Keywords",
-        "Aspose.Pdf.Facades.PdfFileInfo.CreationDate"
+        "PdfFileInfo.Title",
+        "PdfFileInfo.Author",
+        "PdfFileInfo.Subject",
+        "PdfFileInfo.Keywords",
+        "PdfFileInfo.Creator",
+        "PdfFileInfo.Producer",
+        "PdfFileInfo.CreationDate"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74467"
     },
     "add-reviewdate-metadata-and-report": {
-      "title": "Add Custom ReviewDate Metadata to PDF and Generate Report",
+      "title": "Set Custom PDF Metadata and Generate Report",
       "filename": "add-reviewdate-metadata-and-report.cs",
-      "description": "Demonstrates how to load a PDF with PdfFileInfo, set a custom metadata entry (ReviewDate), save the updated PDF, and create a text report containing the stored date.",
+      "description": "Demonstrates loading a PDF with PdfFileInfo, adding or updating a custom metadata entry, saving the modified PDF, and creating a text report containing the metadata value.",
       "tags": [
-        "metadata",
         "pdf",
-        "aspose",
-        "custom",
-        "report"
+        "metadata",
+        "aspose.pdf",
+        "report",
+        "csharp"
       ],
       "apis_used": [
-        "Aspose.Pdf.Facades.PdfFileInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.SetMetaInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.GetMetaInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.Save"
+        "PdfFileInfo",
+        "PdfFileInfo.BindPdf",
+        "PdfFileInfo.SetMetaInfo",
+        "PdfFileInfo.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74468"
     },
     "set-verify-pdf-author-metadata": {
-      "title": "Set and Verify PDF Author Metadata",
+      "title": "Set and Verify PDF Author Metadata using PdfFileInfo",
       "filename": "set-verify-pdf-author-metadata.cs",
-      "description": "Demonstrates loading a PDF with PdfFileInfo, setting the Author metadata, saving the modified file, reloading it to verify the Author value, and writing the verification result to a text file.",
+      "description": "Demonstrates loading a PDF with PdfFileInfo, setting the Author metadata, saving the document, reading the value back, and recording the verification result.",
       "tags": [
-        "pdf",
         "metadata",
         "author",
-        "aspose.pdf",
-        "facade"
+        "pdf",
+        "aspose-pdf",
+        "verification"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.Author",
-        "Aspose.Pdf.Facades.PdfFileInfo.Save"
+        "PdfFileInfo.BindPdf",
+        "PdfFileInfo.Author",
+        "PdfFileInfo.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74469"
     },
     "add-custom-metadata-to-pdf__v7": {
-      "title": "Add Custom Metadata to PDF and Export to Text",
+      "title": "Add Custom XMP Metadata to PDF and Export to Text",
       "filename": "add-custom-metadata-to-pdf__v7.cs",
-      "description": "Demonstrates how to load a PDF with PdfFileInfo, set a custom metadata entry, retrieve all metadata keys (using reflection when needed), and write the key‑value pairs to a text file.",
+      "description": "Demonstrates how to bind a PDF to the XMP metadata facade, add a custom metadata entry (ProjectPhase), save the updated PDF, and extract all metadata into a text file.",
       "tags": [
         "metadata",
+        "xmp",
         "pdf",
-        "custom",
-        "facade",
-        "aspnet"
+        "aspose",
+        "custom"
       ],
       "apis_used": [
-        "Aspose.Pdf.Facades.PdfFileInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.SetMetaInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.GetMetaInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.GetMetaInfoKeys"
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Save",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Close"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74470"
     },
     "read-pdf-creator-metadata-to-text": {
       "title": "Read PDF Creator Metadata and Save to Text File",
       "filename": "read-pdf-creator-metadata-to-text.cs",
-      "description": "Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, retrieve the Creator metadata property, and write it to a plain text file.",
+      "description": "Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, retrieve the Creator metadata property, and write that value to a plain text file.",
       "tags": [
         "pdf",
         "metadata",
         "creator",
         "aspose.pdf",
-        "csharp"
+        "file-io"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
         "Aspose.Pdf.Facades.PdfFileInfo.Creator"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74471"
     },
     "set-pdf-keywords-and-custom-metadata": {
-      "title": "Set PDF Keywords and Custom Metadata using PdfFileInfo",
+      "title": "Set PDF Keywords and Custom Metadata with PdfFileInfo",
       "filename": "set-pdf-keywords-and-custom-metadata.cs",
-      "description": "Demonstrates how to load a PDF with PdfFileInfo, assign standard Keywords, add a custom metadata entry, and save the updated document.",
+      "description": "Demonstrates how to load a PDF using PdfFileInfo, assign standard Keywords, add a custom metadata entry, and save the updated document.",
       "tags": [
-        "pdf",
         "metadata",
         "keywords",
         "custom-metadata",
+        "pdf",
         "aspose-pdf"
       ],
       "apis_used": [
@@ -1915,42 +1916,41 @@
         "PdfFileInfo.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74472"
     },
     "retrieve-pdf-page-dimensions": {
-      "title": "Retrieve PDF Page Dimensions Using PdfFileInfo",
+      "title": "Retrieve PDF Page Dimensions with PdfFileInfo",
       "filename": "retrieve-pdf-page-dimensions.cs",
-      "description": "Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, obtain the width and height of the first page, and write the dimensions to a text report.",
+      "description": "Demonstrates how to load a PDF using Aspose.Pdf.Facades.PdfFileInfo, obtain the width and height of the first page, and write the dimensions to a text report.",
       "tags": [
         "pdf",
         "dimensions",
-        "PdfFileInfo",
-        "Aspose.Pdf",
-        "C#"
+        "aspose.pdf",
+        "facade",
+        "csharp"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
         "Aspose.Pdf.Facades.PdfFileInfo.GetPageWidth",
         "Aspose.Pdf.Facades.PdfFileInfo.GetPageHeight"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74473"
     },
     "add-and-retrieve-custom-pdf-metadata": {
-      "title": "Add and Retrieve Custom PDF Metadata (Owner)",
+      "title": "Add and Retrieve Custom PDF Metadata using PdfFileInfo",
       "filename": "add-and-retrieve-custom-pdf-metadata.cs",
-      "description": "Demonstrates loading a PDF with PdfFileInfo, adding a custom metadata entry, retrieving it, and saving the value to a text file.",
+      "description": "Demonstrates how to load a PDF with the PdfFileInfo facade, add a custom metadata entry, retrieve it, and write the value to a text file.",
       "tags": [
-        "metadata",
         "pdf",
+        "metadata",
         "aspose",
-        "custom",
-        "facade"
+        "facade",
+        "csharp"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
@@ -1958,279 +1958,266 @@
         "Aspose.Pdf.Facades.PdfFileInfo.GetMetaInfo"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74474"
     },
     "add-custom-metadata-to-pdf-export-json": {
-      "title": "Add Custom Metadata to PDF and Export as JSON",
+      "title": "Add Custom Metadata to PDF Header and Export as JSON",
       "filename": "add-custom-metadata-to-pdf-export-json.cs",
-      "description": "Demonstrates loading a PDF with PdfFileInfo, adding custom metadata entries to the Header hashtable, saving the changes, and exporting the metadata to a formatted JSON report.",
+      "description": "Demonstrates loading a PDF with Aspose.Pdf.Facades.PdfFileInfo, adding custom metadata entries to the document's Header hashtable, and exporting the header information to a JSON report.",
       "tags": [
         "pdf",
         "metadata",
         "json",
         "aspose",
-        "facades"
+        "header"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.Header",
-        "Aspose.Pdf.Facades.PdfFileInfo.Save"
+        "Aspose.Pdf.Facades.PdfFileInfo.Header"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74475"
     },
     "read-pdf-metadata-to-text": {
       "title": "Read PDF Metadata and Save to Text File",
       "filename": "read-pdf-metadata-to-text.cs",
-      "description": "Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, extract the Subject, Author, and Keywords properties, and write the combined information to a text file.",
+      "description": "Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, extract the Subject, Author, and Keywords metadata fields, and write the combined information to a text file.",
       "tags": [
         "pdf",
         "metadata",
-        "aspose",
-        "csharp",
-        "facade"
+        "aspose.pdf",
+        "facade",
+        "csharp"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
-        "PdfFileInfo.Subject",
-        "PdfFileInfo.Author",
-        "PdfFileInfo.Keywords"
+        "Aspose.Pdf.Facades.PdfFileInfo.Subject",
+        "Aspose.Pdf.Facades.PdfFileInfo.Author",
+        "Aspose.Pdf.Facades.PdfFileInfo.Keywords"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74476"
     },
     "set-pdf-author-and-custom-metadata": {
-      "title": "Set PDF Author and Custom Metadata using PdfFileInfo",
+      "title": "Set Author and Custom Metadata in PDF using PdfFileInfo",
       "filename": "set-pdf-author-and-custom-metadata.cs",
-      "description": "Shows how to load a PDF with PdfFileInfo, assign the Author property, add a custom metadata entry, and save the updated document.",
+      "description": "Demonstrates loading a PDF with PdfFileInfo, setting the Author property, adding a custom metadata entry, and saving the updated document to a new file.",
       "tags": [
         "metadata",
         "author",
-        "custom",
+        "custom-metadata",
         "pdf",
-        "facade"
+        "Aspose.Pdf"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
         "Aspose.Pdf.Facades.PdfFileInfo.Author",
         "Aspose.Pdf.Facades.PdfFileInfo.SetMetaInfo",
         "Aspose.Pdf.Facades.PdfFileInfo.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74477"
     },
     "validate-pdf-file-using-pdffileinfo": {
       "title": "Validate PDF File Using PdfFileInfo",
       "filename": "validate-pdf-file-using-pdffileinfo.cs",
-      "description": "Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, verify its validity via the IsPdfFile property, and write the verification result to a text file.",
+      "description": "Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, check its IsPdfFile property to verify validity, and write the verification result to a text file.",
       "tags": [
-        "pdf validation",
+        "pdf",
+        "validation",
         "PdfFileInfo",
         "Aspose.Pdf",
-        "C#",
-        "file-output"
+        "text-output"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
         "Aspose.Pdf.Facades.PdfFileInfo.IsPdfFile"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74478"
     },
     "set-extract-pdf-keywords": {
       "title": "Set and Extract PDF Keywords using PdfFileInfo",
       "filename": "set-extract-pdf-keywords.cs",
-      "description": "Demonstrates loading a PDF with PdfFileInfo, setting the Keywords metadata, saving the updated file, and writing the extracted keywords to a text file.",
+      "description": "Shows how to load a PDF with PdfFileInfo, set the Keywords metadata, retrieve it, write it to a text file, and persist the change by re‑saving the document.",
       "tags": [
-        "pdf",
         "metadata",
         "keywords",
+        "pdf",
         "aspose.pdf",
         "facade"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
         "Aspose.Pdf.Facades.PdfFileInfo.BindPdf",
-        "Aspose.Pdf.Facades.PdfFileInfo.Save",
-        "Aspose.Pdf.Facades.PdfFileInfo.Keywords"
+        "Aspose.Pdf.Facades.PdfFileInfo.Keywords",
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Save"
       ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74479"
     },
     "add-custom-metadata-to-pdf__v8": {
-      "title": "Add Custom Metadata to PDF and Export to Text",
+      "title": "Add Custom Metadata to PDF and Export Custom Entries",
       "filename": "add-custom-metadata-to-pdf__v8.cs",
-      "description": "Demonstrates loading a PDF with PdfFileInfo, adding or updating a custom metadata entry, retrieving all metadata keys (using reflection for version‑agnostic support), and writing the key/value pairs to a text file.",
+      "description": "Shows how to add or update a custom metadata field in a PDF using PdfFileInfo, then read all custom XMP metadata entries with PdfXmpMetadata and write them to a text file.",
       "tags": [
         "metadata",
         "pdf",
-        "aspose",
-        "facade",
-        "reflection"
+        "custom",
+        "xmp",
+        "aspose-pdf"
       ],
       "apis_used": [
-        "Aspose.Pdf.Facades.PdfFileInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.SetMetaInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.GetMetaInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.GetMetaInfoNames",
-        "Aspose.Pdf.Facades.PdfFileInfo.Close"
+        "PdfFileInfo",
+        "PdfFileInfo.SetMetaInfo",
+        "PdfFileInfo.Save",
+        "PdfXmpMetadata",
+        "PdfXmpMetadata.BindPdf",
+        "PdfXmpMetadata.Keys",
+        "PdfXmpMetadata.TryGetValue",
+        "XmpValue.ToStringValue"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74480"
     },
     "read-pdf-modification-date__v2": {
       "title": "Read PDF Modification Date and Save to Text File",
       "filename": "read-pdf-modification-date__v2.cs",
-      "description": "Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, extract the ModDate metadata, convert it to a DateTime, and write the result to a text file.",
+      "description": "Shows how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, read the ModDate metadata, and write it to a text file for record keeping.",
       "tags": [
-        "pdf",
+        "PdfFileInfo",
+        "ModDate",
         "metadata",
-        "moddate",
-        "aspose-pdf",
-        "csharp"
+        "Aspose.Pdf",
+        "C#"
       ],
       "apis_used": [
-        "Aspose.Pdf.Facades.PdfFileInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.ModDate"
+        "PdfFileInfo",
+        "PdfFileInfo.ModDate"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74481"
     },
     "set-and-verify-pdf-creator-metadata": {
-      "title": "Set and Verify PDF Creator Metadata",
+      "title": "Set And Verify Pdf Creator Metadata",
       "filename": "set-and-verify-pdf-creator-metadata.cs",
-      "description": "Demonstrates loading a PDF with PdfFileInfo, setting the Creator metadata, saving the updated file, and verifying the value by reading it back and writing the result to a text file.",
-      "tags": [
-        "pdf",
-        "metadata",
-        "creator",
-        "aspose.pdf",
-        "facade"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfFileInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo..ctor",
-        "Aspose.Pdf.Facades.PdfFileInfo.Creator (set)",
-        "Aspose.Pdf.Facades.PdfFileInfo.Creator (get)",
-        "Aspose.Pdf.Facades.PdfFileInfo.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "description": "",
+      "tags": [],
+      "apis_used": [],
+      "difficulty": "",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74482"
     },
     "set-custom-pdf-metadata-save-text": {
-      "title": "Set Custom PDF Metadata and Save to Text File",
+      "title": "Add Custom Metadata to PDF and Export to Text",
       "filename": "set-custom-pdf-metadata-save-text.cs",
-      "description": "Demonstrates how to load a PDF with PdfFileInfo, add a custom metadata entry, retrieve it, and write the value to a text file.",
+      "description": "Demonstrates loading a PDF with PdfFileInfo, setting a custom metadata entry, saving the changes, retrieving the value, and writing it to a text file.",
       "tags": [
-        "pdf",
         "metadata",
+        "pdf",
         "aspose",
-        "facade",
-        "csharp"
+        "custom",
+        "facade"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
         "Aspose.Pdf.Facades.PdfFileInfo.SetMetaInfo",
-        "Aspose.Pdf.Facades.PdfFileInfo.GetMetaInfo"
+        "Aspose.Pdf.Facades.PdfFileInfo.GetMetaInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74483"
     },
     "extract-pdf-title-to-text": {
-      "title": "Extract PDF Title and Save to Text File",
+      "title": "Extract PDF Title Metadata to Text File",
       "filename": "extract-pdf-title-to-text.cs",
-      "description": "Demonstrates how to load a PDF with Aspose.Pdf, read the document's Title metadata, and write it to a plain text file.",
+      "description": "Shows how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, read the document's Title metadata, and write the value to a text file.",
       "tags": [
         "pdf",
         "metadata",
         "title",
         "aspose.pdf",
-        "csharp"
+        "facade"
       ],
       "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.DocumentInfo",
-        "Aspose.Pdf.Document.Info",
-        "Aspose.Pdf.DocumentInfo.Title"
+        "Aspose.Pdf.Facades.PdfFileInfo",
+        "Aspose.Pdf.Facades.PdfFileInfo.Title"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74484"
     },
     "export-custom-pdf-metadata-to-json": {
-      "title": "Export Custom PDF Metadata to JSON",
+      "title": "Export PDF Custom Metadata to JSON",
       "filename": "export-custom-pdf-metadata-to-json.cs",
-      "description": "Loads a PDF, registers a custom XMP namespace, adds several custom metadata entries, extracts those entries, and writes them to a JSON file.",
+      "description": "Loads a PDF, adds built‑in and custom metadata entries, collects all metadata pairs, and writes them to a pretty‑printed JSON file.",
       "tags": [
-        "pdf",
         "metadata",
-        "xmp",
+        "pdf",
         "json",
-        "custom"
+        "custom-properties",
+        "aspose-pdf"
       ],
       "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.TryGetValue",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Close"
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.DocumentInfo",
+        "Aspose.Pdf.DocumentInfo.Author",
+        "Aspose.Pdf.DocumentInfo.Item[String]",
+        "Aspose.Pdf.DocumentInfo.Keys"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74485"
     },
     "pdf-page-size-report": {
-      "title": "Generate PDF Page Size Report",
+      "title": "Generate PDF Page Size Report Using PdfFileInfo",
       "filename": "pdf-page-size-report.cs",
-      "description": "Loads a PDF, uses PdfFileInfo to obtain the page count, reads each page's width and height, and writes the dimensions to a text report.",
+      "description": "Loads a PDF with PdfFileInfo, reads each page's width and height via PageInfo, and writes the dimensions to a text file.",
       "tags": [
         "pdf",
         "page-size",
         "report",
         "aspose-pdf",
-        "facade"
+        "facades"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
         "Aspose.Pdf.Document",
-        "Aspose.Pdf.Page",
         "Aspose.Pdf.PageInfo",
-        "Aspose.Pdf.PageInfo.Width",
-        "Aspose.Pdf.PageInfo.Height"
+        "Aspose.Pdf.Document.Pages",
+        "Aspose.Pdf.Facades.PdfFileInfo.NumberOfPages"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74486"
     },
     "set-pdf-metadata-with-pdffileinfo__v2": {
-      "title": "Set PDF Metadata and Custom Property with PdfFileInfo",
+      "title": "Set PDF Metadata Using PdfFileInfo Facade",
       "filename": "set-pdf-metadata-with-pdffileinfo__v2.cs",
-      "description": "Demonstrates loading a PDF, assigning standard metadata (Author, Title) and a custom metadata entry, then saving the updated document using Aspose.Pdf.Facades.PdfFileInfo.",
+      "description": "Demonstrates loading a PDF with PdfFileInfo, setting the Author and Title properties, adding a custom metadata entry, and saving the updated document.",
       "tags": [
         "metadata",
         "pdf",
@@ -2246,80 +2233,131 @@
         "Aspose.Pdf.Facades.PdfFileInfo.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74487"
     },
     "read-pdf-creator-keywords-to-text": {
       "title": "Read PDF Creator and Keywords and Save to Text File",
       "filename": "read-pdf-creator-keywords-to-text.cs",
-      "description": "Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, retrieve the Creator and Keywords metadata, and write them to a text file.",
+      "description": "Demonstrates how to load a PDF with Aspose.Pdf.Facades, retrieve the Creator and Keywords metadata, and write the combined information to a text file.",
       "tags": [
         "pdf-metadata",
         "creator",
         "keywords",
         "aspose-pdf",
-        "facade"
+        "facades"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
         "Aspose.Pdf.Facades.PdfFileInfo.Creator",
-        "Aspose.Pdf.Facades.PdfFileInfo.Keywords"
+        "Aspose.Pdf.Facades.PdfFileInfo.Keywords",
+        "Aspose.Pdf.Facades.PdfFileInfo.Dispose"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74488"
     },
     "check-pdf-encryption-status__v5": {
       "title": "Check PDF Encryption Status and Save Result",
       "filename": "check-pdf-encryption-status__v5.cs",
-      "description": "Demonstrates how to load a PDF with Aspose.Pdf.Facades.PdfFileInfo, determine whether it is encrypted, and write the boolean result to a text file.",
+      "description": "Demonstrates using Aspose.Pdf.Facades.PdfFileInfo to determine if a PDF is encrypted and writing the boolean outcome to a text file.",
       "tags": [
         "pdf",
         "encryption",
-        "aspose",
         "metadata",
-        "file-io"
+        "aspose.pdf",
+        "facade"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfFileInfo",
         "Aspose.Pdf.Facades.PdfFileInfo.IsEncrypted"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74489"
     },
     "add-custom-xmp-metadata-report": {
-      "title": "Add Custom XMP Metadata and Create a PDF Report",
+      "title": "Add Custom Metadata and Generate PDF Metadata Report",
       "filename": "add-custom-xmp-metadata-report.cs",
-      "description": "Demonstrates how to bind a PDF to the XMP metadata facade, register a custom namespace, add a custom metadata entry, and export all metadata entries to a text report.",
+      "description": "Demonstrates how to add a custom metadata entry to a PDF using PdfFileInfo and then enumerate all metadata (built‑in and custom) with PdfXmpMetadata to create a text report.",
       "tags": [
         "metadata",
-        "xmp",
-        "custom",
         "pdf",
+        "aspose",
+        "custom",
         "report"
+      ],
+      "apis_used": [
+        "PdfFileInfo",
+        "PdfFileInfo.SetMetaInfo",
+        "PdfXmpMetadata",
+        "PdfXmpMetadata.BindPdf",
+        "PdfXmpMetadata.Keys",
+        "PdfXmpMetadata.TryGetValue",
+        "PdfXmpMetadata.Close"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74490"
+    },
+    "add-xmp-metadata-to-pdf": {
+      "title": "Add XMP Metadata to a PDF Document",
+      "filename": "add-xmp-metadata-to-pdf.cs",
+      "description": "Demonstrates how to bind a PDF file to the XMP metadata handler, register a namespace, add predefined Dublin Core metadata fields, and save the updated PDF using Aspose.Pdf.Facades.",
+      "tags": [
+        "xmp",
+        "metadata",
+        "pdf",
+        "aspose",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Save",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Close",
+        "Aspose.Pdf.Facades.XmpValue"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74491"
+    },
+    "add-xmp-metadata-to-pdf__v2": {
+      "title": "Add XMP Metadata to PDF using Aspose.Pdf Facade",
+      "filename": "add-xmp-metadata-to-pdf__v2.cs",
+      "description": "Shows how to load an existing PDF, create a PdfXmpMetadata facade, add Dublin Core XMP properties, and save the document with the updated metadata.",
+      "tags": [
+        "XMP",
+        "metadata",
+        "PDF",
+        "Aspose.Pdf",
+        "facade"
       ],
       "apis_used": [
         "PdfXmpMetadata",
         "PdfXmpMetadata.BindPdf",
         "PdfXmpMetadata.RegisterNamespaceURI",
         "PdfXmpMetadata.Add",
-        "PdfXmpMetadata.Keys",
-        "PdfXmpMetadata.TryGetValue",
-        "PdfXmpMetadata.Close"
+        "PdfXmpMetadata.Save",
+        "XmpValue",
+        "DefaultMetadataProperties"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
-      "task_id": "74490"
+      "task_id": "74492"
     },
-    "add-xmp-metadata-to-pdf": {
-      "title": "Add XMP Metadata to PDF using Aspose.Pdf.Facades",
-      "filename": "add-xmp-metadata-to-pdf.cs",
-      "description": "Shows how to bind a PDF, register the Dublin Core namespace, set common XMP properties (title, creator, description, subject) and save the document with the new metadata.",
+    "add-xmp-metadata-to-pdf__v3": {
+      "title": "Add XMP Metadata to PDF and List Its Properties",
+      "filename": "add-xmp-metadata-to-pdf__v3.cs",
+      "description": "Demonstrates how to bind a PDF to Aspose.Pdf.Facades.PdfXmpMetadata, set built‑in and custom XMP properties, enumerate them by parsing the raw XMP packet, and save the updated PDF.",
       "tags": [
         "xmp",
         "metadata",
@@ -2329,70 +2367,23 @@
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.DefaultMetadataProperties",
+        "Aspose.Pdf.Facades.XmpValue",
         "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
         "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Save",
-        "Aspose.Pdf.Facades.XmpValue"
+        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74491"
-    },
-    "add-xmp-metadata-to-pdf__v2": {
-      "title": "Add XMP Metadata to a PDF",
-      "filename": "add-xmp-metadata-to-pdf__v2.cs",
-      "description": "Demonstrates loading a PDF, registering a namespace, adding XMP metadata fields, and saving the updated document using the Aspose.Pdf.Facades PdfXmpMetadata class.",
-      "tags": [
-        "xmp",
-        "metadata",
-        "pdf",
-        "aspose",
-        "facade"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Save",
-        "Aspose.Pdf.Facades.XmpValue"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74492"
-    },
-    "add-xmp-metadata-to-pdf__v3": {
-      "title": "Add and Enumerate XMP Metadata in a PDF",
-      "filename": "add-xmp-metadata-to-pdf__v3.cs",
-      "description": "Demonstrates how to bind a PDF to the PdfXmpMetadata facade, register namespaces, add or replace XMP properties, save the PDF, and then read back and list all leaf metadata elements.",
-      "tags": [
-        "xmp",
-        "metadata",
-        "pdf",
-        "aspose",
-        "facade"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Save",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74493"
     },
     "update-pdf-xmp-metadata": {
-      "title": "Update PDF XMP Metadata Using PdfXmpMetadata",
+      "title": "Update PDF XMP Metadata with PdfXmpMetadata",
       "filename": "update-pdf-xmp-metadata.cs",
-      "description": "Demonstrates how to bind an existing PDF to the PdfXmpMetadata facade, modify predefined XMP properties, and save the document with the updated metadata.",
+      "description": "Demonstrates how to bind a PDF to Aspose.Pdf.Facades.PdfXmpMetadata, modify built‑in XMP properties, and save the document with the updated metadata.",
       "tags": [
         "XMP",
         "metadata",
@@ -2403,11 +2394,13 @@
       "apis_used": [
         "Aspose.Pdf.Facades.PdfXmpMetadata",
         "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Contains",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Remove",
         "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
         "Aspose.Pdf.Facades.PdfXmpMetadata.Save"
       ],
       "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74494"
     },
@@ -2435,497 +2428,14 @@
       "task_id": "74495"
     },
     "add-custom-xmp-metadata-to-pdf__v3": {
-      "title": "Add Custom XMP Metadata to PDF and List All Properties",
-      "filename": "add-custom-xmp-metadata-to-pdf__v3.cs",
-      "description": "Demonstrates how to bind a PDF to Aspose.Pdf.Facades.PdfXmpMetadata, register a custom namespace, add or update XMP entries, enumerate all metadata properties, and save the updated PDF.",
-      "tags": [
-        "xmp",
-        "metadata",
-        "pdf",
-        "custom-namespace",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Contains",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Remove",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Save",
-        "Aspose.Pdf.Facades.XmpValue"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74496"
-    },
-    "remove-dublin-core-xmp-metadata": {
-      "title": "Remove Dublin Core XMP Metadata from PDF",
-      "filename": "remove-dublin-core-xmp-metadata.cs",
-      "description": "Loads a PDF, binds its XMP metadata, removes specified Dublin Core properties, and saves the cleaned PDF document.",
-      "tags": [
-        "pdf",
-        "xmp",
-        "metadata",
-        "dublin-core",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Contains",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Remove",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Save",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Close"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74497"
-    },
-    "remove-unwanted-xmp-metadata-from-pdf": {
-      "title": "Remove Unwanted XMP Metadata from PDF",
-      "filename": "remove-unwanted-xmp-metadata-from-pdf.cs",
-      "description": "Loads a PDF, binds its XMP packet, removes specified XMP properties, enumerates the remaining metadata, and saves the updated PDF.",
-      "tags": [
-        "pdf",
-        "xmp",
-        "metadata",
-        "aspnet",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Contains",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Remove",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Save",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Close",
-        "Aspose.Pdf.Document"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74498"
-    },
-    "extract-export-xmp-metadata-from-pdf": {
-      "title": "Extract and Export XMP Metadata from PDF",
-      "filename": "extract-export-xmp-metadata-from-pdf.cs",
-      "description": "Demonstrates how to load a PDF, read its XMP metadata using the PdfXmpMetadata facade, and save the metadata to an external .xmp file.",
-      "tags": [
-        "pdf",
-        "xmp",
-        "metadata",
-        "extraction",
-        "aspose.pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.SaveXmpMetadata"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74499"
-    },
-    "extract-export-xmp-metadata-pdf": {
-      "title": "Extract and Export XMP Metadata from a PDF",
-      "filename": "extract-export-xmp-metadata-pdf.cs",
-      "description": "Loads a PDF, reads its XMP metadata using Aspose.Pdf.Facades.PdfXmpMetadata, enumerates the XML nodes, and saves the metadata to an external XML file.",
-      "tags": [
-        "pdf",
-        "xmp",
-        "metadata",
-        "extraction",
-        "aspose.pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74500"
-    },
-    "extract-export-xmp-metadata-pdf__v2": {
-      "title": "Extract and Export XMP Metadata from a PDF",
-      "filename": "extract-export-xmp-metadata-pdf__v2.cs",
-      "description": "Demonstrates how to load a PDF, bind the XMP metadata handler, read specific XMP fields, and export the full XMP packet to an external file using Aspose.Pdf.",
-      "tags": [
-        "pdf",
-        "xmp",
-        "metadata",
-        "extraction",
-        "aspose"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.TryGetValue",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Close"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74501"
-    },
-    "extract-xmp-metadata-from-pdf__v3": {
-      "title": "Extract XMP Metadata from a PDF and Save to Files",
-      "filename": "extract-xmp-metadata-from-pdf__v3.cs",
-      "description": "Demonstrates how to bind to a PDF, read specific XMP properties, export the full XMP packet, and write selected metadata to a text file using Aspose.Pdf.",
-      "tags": [
-        "pdf",
-        "metadata",
-        "xmp",
-        "extraction",
-        "aspose"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.TryGetValue",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata",
-        "Aspose.Pdf.XmpValue"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74502"
-    },
-    "extract-xmp-metadata-from-pdf__v4": {
-      "title": "Extract XMP Metadata from PDF",
-      "filename": "extract-xmp-metadata-from-pdf__v4.cs",
-      "description": "The example opens a PDF, binds it to a PdfXmpMetadata object, reads the XMP packet, parses the XML and writes selected metadata fields (title, creator, description, keywords, creator tool) to a text file.",
-      "tags": [
-        "pdf",
-        "metadata",
-        "xmp",
-        "aspose.pdf",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74503"
-    },
-    "extract-xmp-metadata-summary": {
-      "title": "Extract XMP Metadata from PDF and Generate Summary Report",
-      "filename": "extract-xmp-metadata-summary.cs",
-      "description": "The example opens a PDF, uses Aspose.Pdf.Facades.PdfXmpMetadata to retrieve the XMP packet, parses selected metadata fields, and writes a concise summary report to a text file.",
-      "tags": [
-        "xmp",
-        "metadata",
-        "pdf",
-        "summary",
-        "aspose"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74504"
-    },
-    "extract-xmp-metadata-report": {
-      "title": "Extract XMP Metadata from PDF and Generate Report",
-      "filename": "extract-xmp-metadata-report.cs",
-      "description": "Demonstrates how to bind a PDF to PdfXmpMetadata, retrieve the XMP packet, parse the XML, and write a human‑readable metadata report file.",
-      "tags": [
-        "pdf",
-        "xmp",
-        "metadata",
-        "report",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74505"
-    },
-    "extract-xmp-metadata-from-pdf__v5": {
-      "title": "Extract XMP Metadata from PDF and Save to File",
-      "filename": "extract-xmp-metadata-from-pdf__v5.cs",
-      "description": "Demonstrates how to bind a PDF document, retrieve its XMP metadata using Aspose.Pdf.Facades, and write the metadata to a separate .xmp file.",
-      "tags": [
-        "pdf",
-        "metadata",
-        "xmp",
-        "extraction",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "PdfXmpMetadata.BindPdf",
-        "PdfXmpMetadata.GetXmpMetadata"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74506"
-    },
-    "extract-xmp-metadata-from-pdf__v6": {
-      "title": "Extract XMP Metadata from PDF",
-      "filename": "extract-xmp-metadata-from-pdf__v6.cs",
-      "description": "Demonstrates how to load a PDF with Aspose.Pdf, retrieve its XMP metadata using the PdfXmpMetadata facade, and save the metadata to a separate file.",
-      "tags": [
-        "pdf",
-        "xmp",
-        "metadata",
-        "extraction",
-        "aspose"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74507"
-    },
-    "extract-xmp-metadata-from-pdf__v7": {
-      "title": "Extract XMP Metadata from PDF",
-      "filename": "extract-xmp-metadata-from-pdf__v7.cs",
-      "description": "Demonstrates how to read XMP metadata from a PDF using Aspose.Pdf.Facades, parse the XML, and export each metadata field to a text file.",
-      "tags": [
-        "pdf",
-        "xmp",
-        "metadata",
-        "extraction",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74508"
-    },
-    "embed-xmp-metadata-into-pdf": {
-      "title": "Embed XMP Metadata into PDF",
-      "filename": "embed-xmp-metadata-into-pdf.cs",
-      "description": "Loads an existing PDF, injects custom XMP metadata from an XML string, and saves the updated document.",
-      "tags": [
-        "xmp",
-        "metadata",
-        "pdf",
-        "aspose",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Document.SetXmpMetadata",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74509"
-    },
-    "embed-xmp-metadata-into-pdf-report": {
-      "title": "Embed XMP Metadata into PDF and Generate Validation Report",
-      "filename": "embed-xmp-metadata-into-pdf-report.cs",
-      "description": "Demonstrates how to bind a PDF to the PdfXmpMetadata facade, add Dublin Core XMP properties, save the updated PDF, validate the embedded metadata, and write a simple validation report.",
-      "tags": [
-        "xmp",
-        "metadata",
-        "pdf",
-        "validation",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.XmpValue",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Save",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.TryGetValue",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74510"
-    },
-    "embed-xmp-metadata-pdf-summary": {
-      "title": "Embed XMP Metadata into a PDF and Create a Summary Report",
-      "filename": "embed-xmp-metadata-pdf-summary.cs",
-      "description": "Demonstrates how to load a PDF, add custom and built‑in XMP metadata using the PdfXmpMetadata facade, save the updated PDF, enumerate all metadata entries, and write a textual summary report.",
-      "tags": [
-        "XMP",
-        "metadata",
-        "PDF",
-        "Aspose.Pdf",
-        "facade"
-      ],
-      "apis_used": [
-        "PdfXmpMetadata.BindPdf",
-        "PdfXmpMetadata.RegisterNamespaceURI",
-        "PdfXmpMetadata.Add",
-        "PdfXmpMetadata.Contains",
-        "PdfXmpMetadata.Remove",
-        "PdfXmpMetadata.Save",
-        "PdfXmpMetadata.Keys",
-        "PdfXmpMetadata.TryGetValue"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74511"
-    },
-    "extract-xmp-metadata-from-pdf__v8": {
-      "title": "Extract XMP Metadata from PDF",
-      "filename": "extract-xmp-metadata-from-pdf__v8.cs",
-      "description": "Demonstrates how to bind to a PDF, retrieve its XMP packet, parse the XML and write all leaf metadata properties to a text file.",
-      "tags": [
-        "pdf",
-        "xmp",
-        "metadata",
-        "extraction",
-        "aspose"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74512"
-    },
-    "add-custom-xmp-metadata-to-pdf__v4": {
       "title": "Add Custom XMP Metadata to PDF",
-      "filename": "add-custom-xmp-metadata-to-pdf__v4.cs",
-      "description": "Shows how to bind a PDF, register a custom XMP namespace, add custom XMP entries, and export the updated metadata to an external .xmp file using Aspose.Pdf.",
+      "filename": "add-custom-xmp-metadata-to-pdf__v3.cs",
+      "description": "Shows how to load a PDF, register a custom XMP namespace, add custom XMP properties, enumerate all metadata entries, and save the PDF with the updated metadata.",
       "tags": [
         "xmp",
         "metadata",
-        "pdf",
         "custom-namespace",
-        "aspose"
-      ],
-      "apis_used": [
-        "PdfXmpMetadata",
-        "PdfXmpMetadata.BindPdf",
-        "PdfXmpMetadata.RegisterNamespaceURI",
-        "PdfXmpMetadata.Add",
-        "PdfXmpMetadata.Save",
-        "XmpValue"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74513"
-    },
-    "remove-unwanted-xmp-metadata-from-pdf__v2": {
-      "title": "Remove Unwanted XMP Metadata from PDF",
-      "filename": "remove-unwanted-xmp-metadata-from-pdf__v2.cs",
-      "description": "Shows how to bind a PDF, delete specific XMP properties, validate the remaining XMP packet, and save the modified document using Aspose.Pdf.",
-      "tags": [
-        "xmp",
-        "metadata",
         "pdf",
-        "aspose",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "PdfXmpMetadata.BindPdf",
-        "PdfXmpMetadata.Contains",
-        "PdfXmpMetadata.Remove",
-        "PdfXmpMetadata.GetXmpMetadata",
-        "PdfXmpMetadata.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74514"
-    },
-    "extract-pdf-xmp-metadata": {
-      "title": "Extract and Save PDF XMP Metadata",
-      "filename": "extract-pdf-xmp-metadata.cs",
-      "description": "The example loads a PDF, binds the XMP metadata facade, extracts the raw XMP packet, parses it into individual properties, and writes those properties to a text file.",
-      "tags": [
-        "pdf",
-        "xmp",
-        "metadata",
-        "extraction",
-        "aspose"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Close"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74515"
-    },
-    "remove-unwanted-xmp-metadata-from-pdf__v3": {
-      "title": "Remove Unwanted XMP Metadata from PDF",
-      "filename": "remove-unwanted-xmp-metadata-from-pdf__v3.cs",
-      "description": "Shows how to bind a PDF with PdfXmpMetadata, delete specific XMP entries, validate the resulting XML packet, and save the cleaned PDF.",
-      "tags": [
-        "pdf",
-        "xmp",
-        "metadata",
-        "aspose",
-        "cleanup"
-      ],
-      "apis_used": [
-        "PdfXmpMetadata",
-        "PdfXmpMetadata.BindPdf",
-        "PdfXmpMetadata.Keys",
-        "PdfXmpMetadata.GetNamespaceURIByPrefix",
-        "PdfXmpMetadata.Contains",
-        "PdfXmpMetadata.Remove",
-        "PdfXmpMetadata.GetXmpMetadata",
-        "PdfXmpMetadata.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74516"
-    },
-    "add-custom-xmp-metadata-to-pdf__v5": {
-      "title": "Add Custom XMP Metadata to PDF and Export",
-      "filename": "add-custom-xmp-metadata-to-pdf__v5.cs",
-      "description": "Demonstrates how to bind a PDF, register a custom XMP namespace, add custom properties, enumerate all entries, and export the raw XMP packet to an external file.",
-      "tags": [
-        "xmp",
-        "metadata",
-        "pdf",
-        "custom-namespace",
         "aspose-pdf"
       ],
       "apis_used": [
@@ -2935,23 +2445,666 @@
         "PdfXmpMetadata.Keys",
         "PdfXmpMetadata.TryGetValue",
         "PdfXmpMetadata.Save",
-        "PdfXmpMetadata.GetXmpMetadata",
+        "PdfXmpMetadata.Close",
         "XmpValue"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74496"
+    },
+    "remove-dublin-core-xmp-metadata": {
+      "title": "Remove Unwanted XMP Metadata from PDF",
+      "filename": "remove-dublin-core-xmp-metadata.cs",
+      "description": "Demonstrates how to load a PDF, bind it to the XMP metadata handler, delete specific XMP entries, and save the cleaned document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "xmp",
+        "metadata",
+        "remove",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Remove",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74497"
+    },
+    "remove-unwanted-xmp-metadata-from-pdf": {
+      "title": "Remove and Enumerate XMP Metadata in a PDF",
+      "filename": "remove-unwanted-xmp-metadata-from-pdf.cs",
+      "description": "Demonstrates how to bind XMP metadata to an existing PDF, delete specific XMP entries, parse the remaining metadata, and save the updated document using Aspose.Pdf.",
+      "tags": [
+        "pdf",
+        "xmp",
+        "metadata",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Remove",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74498"
+    },
+    "extract-export-xmp-metadata-from-pdf": {
+      "title": "Export or Create XMP Metadata from PDF",
+      "filename": "extract-export-xmp-metadata-from-pdf.cs",
+      "description": "Loads a PDF, accesses its XMP metadata using PdfXmpMetadata, creates minimal metadata when none exists, and writes the XMP packet to an external XML file.",
+      "tags": [
+        "pdf",
+        "xmp",
+        "metadata",
+        "export",
+        "aspose.pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "PdfXmpMetadata.BindPdf",
+        "PdfXmpMetadata.GetXmpMetadata",
+        "PdfXmpMetadata.RegisterNamespaceURI",
+        "PdfXmpMetadata.Add",
+        "PdfXmpMetadata.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74499"
+    },
+    "extract-export-xmp-metadata-pdf": {
+      "title": "Extract and Export PDF XMP Metadata",
+      "filename": "extract-export-xmp-metadata-pdf.cs",
+      "description": "Demonstrates how to bind a PDF to the XMP metadata handler, retrieve the XMP packet, enumerate its elements, and save the raw metadata to an external XML file.",
+      "tags": [
+        "pdf",
+        "xmp",
+        "metadata",
+        "extraction",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74500"
+    },
+    "extract-export-xmp-metadata-pdf__v2": {
+      "title": "Extract and Export PDF XMP Metadata",
+      "filename": "extract-export-xmp-metadata-pdf__v2.cs",
+      "description": "Shows how to bind a PDF to the PdfXmpMetadata facade, retrieve the raw XMP packet, parse selected metadata fields, and write them to a text file.",
+      "tags": [
+        "pdf",
+        "xmp",
+        "metadata",
+        "extraction",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Close"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74501"
+    },
+    "extract-xmp-metadata-from-pdf__v3": {
+      "title": "Extract XMP Metadata from PDF and Export to File",
+      "filename": "extract-xmp-metadata-from-pdf__v3.cs",
+      "description": "Shows how to bind a PDF to PdfXmpMetadata, register a namespace, read specific XMP fields such as title and creator, and save the complete XMP packet to an external file.",
+      "tags": [
+        "xmp",
+        "metadata",
+        "pdf",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.TryGetValue",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74502"
+    },
+    "extract-xmp-metadata-from-pdf__v4": {
+      "title": "Extract PDF XMP Metadata to Text File",
+      "filename": "extract-xmp-metadata-from-pdf__v4.cs",
+      "description": "Shows how to bind a PDF with PdfXmpMetadata, retrieve the XMP packet, parse selected XMP fields, and write them to a plain‑text metadata file.",
+      "tags": [
+        "pdf",
+        "xmp",
+        "metadata",
+        "extraction",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74503"
+    },
+    "extract-xmp-metadata-summary": {
+      "title": "Extract XMP Metadata from PDF and Generate Summary Report",
+      "filename": "extract-xmp-metadata-summary.cs",
+      "description": "The example opens a PDF, binds it to the PdfXmpMetadata facade, reads common XMP fields (title, creator, dates, etc.) and writes a formatted summary to a text file.",
+      "tags": [
+        "xmp",
+        "metadata",
+        "pdf",
+        "summary",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.TryGetValue",
+        "Aspose.Pdf.Facades.XmpValue.ToStringValue"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74504"
+    },
+    "extract-xmp-metadata-report": {
+      "title": "Extract XMP Metadata from PDF and Generate Report",
+      "filename": "extract-xmp-metadata-report.cs",
+      "description": "The example opens a PDF, reads its XMP metadata using the PdfXmpMetadata facade, parses the XML and writes a plain‑text report of all leaf metadata fields.",
+      "tags": [
+        "pdf",
+        "xmp",
+        "metadata",
+        "report",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74505"
+    },
+    "extract-xmp-metadata-from-pdf__v5": {
+      "title": "Extract XMP Metadata from PDF",
+      "filename": "extract-xmp-metadata-from-pdf__v5.cs",
+      "description": "Shows how to open a PDF, bind it to PdfXmpMetadata, retrieve the raw XMP packet and save it as an .xmp metadata file.",
+      "tags": [
+        "pdf",
+        "xmp",
+        "metadata",
+        "extraction",
+        "aspose.pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74506"
+    },
+    "extract-xmp-metadata-from-pdf__v6": {
+      "title": "Extract XMP Metadata from PDF",
+      "filename": "extract-xmp-metadata-from-pdf__v6.cs",
+      "description": "Shows how to open a PDF file, retrieve its XMP metadata using the PdfXmpMetadata facade, and write the metadata to an external .xmp file.",
+      "tags": [
+        "pdf",
+        "xmp",
+        "metadata",
+        "extraction",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74507"
+    },
+    "extract-xmp-metadata-from-pdf__v7": {
+      "title": "Extract and Export PDF XMP Metadata",
+      "filename": "extract-xmp-metadata-from-pdf__v7.cs",
+      "description": "Demonstrates how to load a PDF with Aspose.Pdf, retrieve its XMP metadata, enumerate the XML fields, and save both a readable text file and the raw XMP packet.",
+      "tags": [
+        "pdf",
+        "metadata",
+        "xmp",
+        "extraction",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.SaveXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.SetXmpMetadata"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74508"
+    },
+    "embed-xmp-metadata-into-pdf": {
+      "title": "Embed XMP Metadata into PDF",
+      "filename": "embed-xmp-metadata-into-pdf.cs",
+      "description": "Shows how to load a PDF, create an XMP metadata packet from an XML string, embed it using SetXmpMetadata, and save the updated document.",
+      "tags": [
+        "pdf",
+        "xmp",
+        "metadata",
+        "embedding",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.SetXmpMetadata",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74509"
+    },
+    "embed-xmp-metadata-into-pdf-report": {
+      "title": "Embed and Validate XMP Metadata in PDF",
+      "filename": "embed-xmp-metadata-into-pdf-report.cs",
+      "description": "Shows how to load a PDF, create or load XMP metadata, validate it, generate a report, and embed the metadata back into the PDF using Aspose.Pdf.",
+      "tags": [
+        "XMP",
+        "metadata",
+        "PDF",
+        "Aspose.Pdf",
+        "validation"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "PdfXmpMetadata.BindPdf",
+        "PdfXmpMetadata.Add",
+        "PdfXmpMetadata.GetXmpMetadata",
+        "Document.SetXmpMetadata",
+        "Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74510"
+    },
+    "embed-xmp-metadata-pdf-summary": {
+      "title": "Embed XMP Metadata into a PDF and Generate a Summary Report",
+      "filename": "embed-xmp-metadata-pdf-summary.cs",
+      "description": "Demonstrates how to bind a PDF with the PdfXmpMetadata facade, add Dublin Core XMP properties, save the updated document, retrieve the raw XMP packet, and write a simple summary report.",
+      "tags": [
+        "XMP",
+        "metadata",
+        "PDF",
+        "Aspose.Pdf",
+        "report"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74511"
+    },
+    "extract-xmp-metadata-from-pdf__v8": {
+      "title": "Extract XMP Metadata from PDF and Save to Text File",
+      "filename": "extract-xmp-metadata-from-pdf__v8.cs",
+      "description": "Shows how to bind a PDF to the PdfXmpMetadata facade, enumerate all XMP property keys, retrieve their values, and write the key‑value pairs to a text file.",
+      "tags": [
+        "pdf",
+        "xmp",
+        "metadata",
+        "aspose.pdf",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Keys",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.TryGetValue",
+        "Aspose.Pdf.Xmp.XmpValue.ToStringValue"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74512"
+    },
+    "add-custom-xmp-metadata-to-pdf__v4": {
+      "title": "Add Custom XMP Metadata to PDF and Export",
+      "filename": "add-custom-xmp-metadata-to-pdf__v4.cs",
+      "description": "Demonstrates how to register a custom XMP namespace, add a custom property to a PDF's metadata, save the changes, and export the updated XMP packet to an external file.",
+      "tags": [
+        "xmp",
+        "metadata",
+        "custom-namespace",
+        "pdf",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Document.Metadata",
+        "Aspose.Pdf.Document.Metadata.RegisterNamespaceUri",
+        "Aspose.Pdf.Document.Metadata.Item",
+        "Aspose.Pdf.Document.Save",
+        "Aspose.Pdf.Document.GetXmpMetadata"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74513"
+    },
+    "remove-unwanted-xmp-metadata-from-pdf__v2": {
+      "title": "Remove Unwanted XMP Metadata from a PDF",
+      "filename": "remove-unwanted-xmp-metadata-from-pdf__v2.cs",
+      "description": "The example opens a PDF, extracts its XMP packet, removes selected metadata entries, validates required fields, writes the modified XMP back, and saves the updated document.",
+      "tags": [
+        "xmp",
+        "metadata",
+        "pdf",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata",
+        "Aspose.Pdf.Document.SetXmpMetadata",
+        "Aspose.Pdf.Document.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74514"
+    },
+    "extract-pdf-xmp-metadata": {
+      "title": "Extract and Enumerate XMP Metadata from PDF",
+      "filename": "extract-pdf-xmp-metadata.cs",
+      "description": "Loads a PDF, binds it to the PdfXmpMetadata facade, enumerates all XMP properties and writes their names, values, and namespaces to a text file.",
+      "tags": [
+        "pdf",
+        "xmp",
+        "metadata",
+        "enumeration",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Keys",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.TryGetValue",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.GetNamespaceURIByPrefix",
+        "Aspose.Pdf.Xmp.XmpValue.ToStringValue"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74515"
+    },
+    "remove-unwanted-xmp-metadata-from-pdf__v3": {
+      "title": "Remove XMP Metadata Entries from PDF",
+      "filename": "remove-unwanted-xmp-metadata-from-pdf__v3.cs",
+      "description": "Demonstrates how to load a PDF, bind its XMP metadata, remove built‑in and custom XMP properties, and save the updated document.",
+      "tags": [
+        "xmp",
+        "metadata",
+        "pdf",
+        "aspose",
+        "removal"
+      ],
+      "apis_used": [
+        "PdfXmpMetadata",
+        "PdfXmpMetadata.BindPdf",
+        "PdfXmpMetadata.Contains",
+        "PdfXmpMetadata.Remove",
+        "PdfXmpMetadata.RegisterNamespaceURI",
+        "PdfXmpMetadata.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74516"
+    },
+    "add-custom-xmp-metadata-to-pdf__v5": {
+      "title": "Add Custom XMP Metadata to PDF and Export",
+      "filename": "add-custom-xmp-metadata-to-pdf__v5.cs",
+      "description": "Shows how to load a PDF, bind XMP metadata, register a custom namespace, add custom XMP properties, enumerate them, and export the raw XMP packet to an external file.",
+      "tags": [
+        "xmp",
+        "metadata",
+        "pdf",
+        "custom-namespace",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Document",
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.XmpValue",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Close"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74517"
     },
     "add-custom-xmp-metadata-to-pdf__v6": {
       "title": "Add Custom XMP Metadata to PDF",
       "filename": "add-custom-xmp-metadata-to-pdf__v6.cs",
-      "description": "Shows how to bind a PDF to XMP metadata, register a custom namespace, add a new XMP property, and save the updated PDF file.",
+      "description": "Loads a PDF, binds its existing XMP metadata, registers a custom namespace, adds a new XMP property, and saves the updated document.",
       "tags": [
         "xmp",
         "metadata",
         "pdf",
-        "custom-property",
+        "custom-namespace",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74518"
+    },
+    "add-xmp-metadata-property-to-pdf": {
+      "title": "Add Custom XMP Metadata to PDF using PdfXmpMetadata",
+      "filename": "add-xmp-metadata-property-to-pdf.cs",
+      "description": "Shows how to load a PDF, bind it to a PdfXmpMetadata handler, register a namespace, add a new XMP property, and save the document with the updated metadata.",
+      "tags": [
+        "XMP",
+        "metadata",
+        "PdfXmpMetadata",
+        "Aspose.Pdf",
+        "C#"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Save",
+        "Aspose.Pdf.XmpValue"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74519"
+    },
+    "add-custom-xmp-metadata-to-pdf__v7": {
+      "title": "Add Custom XMP Metadata to PDF",
+      "filename": "add-custom-xmp-metadata-to-pdf__v7.cs",
+      "description": "Shows how to load a PDF, bind it with the PdfXmpMetadata facade, register a custom namespace, add a new XMP property, and save the document with the updated metadata.",
+      "tags": [
+        "xmp",
+        "metadata",
+        "pdf",
+        "aspose",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Save",
+        "Aspose.Pdf.XmpValue"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74520"
+    },
+    "add-custom-xmp-metadata-to-pdf__v8": {
+      "title": "Add Custom XMP Metadata to PDF",
+      "filename": "add-custom-xmp-metadata-to-pdf__v8.cs",
+      "description": "Shows how to bind a PDF to a PdfXmpMetadata object, register a custom namespace, add a custom XMP property, and save the updated PDF.",
+      "tags": [
+        "xmp",
+        "metadata",
+        "pdf",
+        "custom-namespace",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "PdfXmpMetadata",
+        "PdfXmpMetadata.BindPdf",
+        "PdfXmpMetadata.RegisterNamespaceURI",
+        "PdfXmpMetadata.Add",
+        "PdfXmpMetadata.Save"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74521"
+    },
+    "add-custom-xmp-metadata-to-pdf__v9": {
+      "title": "Add Custom XMP Metadata to PDF",
+      "filename": "add-custom-xmp-metadata-to-pdf__v9.cs",
+      "description": "Shows how to bind a PDF, register a custom XMP namespace, add a new metadata property, and save the updated document.",
+      "tags": [
+        "xmp",
+        "metadata",
+        "pdf",
+        "custom-namespace",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "PdfXmpMetadata",
+        "PdfXmpMetadata.BindPdf",
+        "PdfXmpMetadata.RegisterNamespaceURI",
+        "PdfXmpMetadata.Add",
+        "PdfXmpMetadata.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74522"
+    },
+    "add-custom-xmp-metadata-to-pdf__v10": {
+      "title": "Add Custom XMP Metadata to PDF",
+      "filename": "add-custom-xmp-metadata-to-pdf__v10.cs",
+      "description": "Demonstrates how to bind a PDF to a PdfXmpMetadata object, register a custom namespace, add a new XMP property, and save the updated document.",
+      "tags": [
+        "xmp",
+        "metadata",
+        "pdf",
+        "custom-namespace",
+        "aspnet"
+      ],
+      "apis_used": [
+        "PdfXmpMetadata",
+        "PdfXmpMetadata.BindPdf",
+        "PdfXmpMetadata.RegisterNamespaceURI",
+        "PdfXmpMetadata.Add",
+        "PdfXmpMetadata.Save",
+        "XmpValue"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74523"
+    },
+    "add-custom-xmp-metadata-to-pdf__v11": {
+      "title": "Add Custom XMP Metadata to PDF",
+      "filename": "add-custom-xmp-metadata-to-pdf__v11.cs",
+      "description": "Shows how to bind a PDF with PdfXmpMetadata, register a custom namespace, add a new XMP property, and save the updated document.",
+      "tags": [
+        "xmp",
+        "metadata",
+        "pdf",
+        "custom-namespace",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74524"
+    },
+    "add-custom-xmp-metadata-to-pdf__v12": {
+      "title": "Add Custom XMP Metadata to PDF",
+      "filename": "add-custom-xmp-metadata-to-pdf__v12.cs",
+      "description": "Demonstrates how to bind a PDF to a PdfXmpMetadata object, register a custom namespace, add a new XMP property, and save the updated PDF.",
+      "tags": [
+        "xmp",
+        "metadata",
+        "pdf",
+        "custom-namespace",
         "aspose-pdf"
       ],
       "apis_used": [
@@ -2963,88 +3116,37 @@
         "XmpValue"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
-      "task_id": "74518"
+      "task_id": "74525"
     },
-    "add-xmp-metadata-property-to-pdf": {
-      "title": "Add XMP Metadata Property to PDF",
-      "filename": "add-xmp-metadata-property-to-pdf.cs",
-      "description": "Demonstrates how to bind an existing PDF, register a namespace, add a custom XMP metadata property, and save the updated document using the PdfXmpMetadata facade.",
-      "tags": [
-        "XMP",
-        "metadata",
-        "PDF",
-        "Aspose.Pdf",
-        "facade"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Contains",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Remove",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Save",
-        "Aspose.Pdf.Facades.XmpValue"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74519"
-    },
-    "add-custom-xmp-metadata-to-pdf__v7": {
+    "add-custom-xmp-metadata-to-pdf__v13": {
       "title": "Add Custom XMP Metadata to PDF",
-      "filename": "add-custom-xmp-metadata-to-pdf__v7.cs",
+      "filename": "add-custom-xmp-metadata-to-pdf__v13.cs",
       "description": "Demonstrates how to bind a PDF to the XMP metadata handler, register a custom namespace, add a new XMP property, and save the updated document.",
       "tags": [
         "xmp",
         "metadata",
         "pdf",
         "custom-namespace",
-        "aspose-pdf"
+        "aspnet"
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Save",
-        "Aspose.Pdf.Xmp.XmpValue"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74520"
-    },
-    "add-custom-xmp-metadata-to-pdf__v8": {
-      "title": "Add Custom XMP Metadata to PDF",
-      "filename": "add-custom-xmp-metadata-to-pdf__v8.cs",
-      "description": "Shows how to bind a PDF to PdfXmpMetadata, register a custom namespace, add a new XMP property, and save the updated document.",
-      "tags": [
-        "xmp",
-        "metadata",
-        "pdf",
-        "custom-namespace",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "PdfXmpMetadata",
         "PdfXmpMetadata.BindPdf",
         "PdfXmpMetadata.RegisterNamespaceURI",
         "PdfXmpMetadata.Add",
-        "PdfXmpMetadata.Save",
-        "Aspose.Pdf.XmpValue"
+        "PdfXmpMetadata.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
-      "task_id": "74521"
+      "task_id": "74526"
     },
-    "add-custom-xmp-metadata-to-pdf__v9": {
-      "title": "Add Custom XMP Metadata to a PDF",
-      "filename": "add-custom-xmp-metadata-to-pdf__v9.cs",
-      "description": "Demonstrates how to bind an existing PDF to the XMP metadata handler, register a custom namespace, add a new XMP property, and save the updated document.",
+    "add-custom-xmp-metadata-to-pdf__v14": {
+      "title": "Add Custom XMP Metadata to PDF",
+      "filename": "add-custom-xmp-metadata-to-pdf__v14.cs",
+      "description": "Demonstrates how to bind XMP metadata to a PDF, register a custom namespace, add a new metadata property, and save the updated document using Aspose.Pdf.",
       "tags": [
         "xmp",
         "metadata",
@@ -3053,22 +3155,93 @@
         "custom-property"
       ],
       "apis_used": [
+        "PdfXmpMetadata",
+        "PdfXmpMetadata.BindPdf",
+        "PdfXmpMetadata.RegisterNamespaceURI",
+        "PdfXmpMetadata.Add",
+        "PdfXmpMetadata.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74527"
+    },
+    "add-xmp-metadata-to-pdf__v4": {
+      "title": "Add Custom XMP Metadata to PDF using PdfXmpMetadata",
+      "filename": "add-xmp-metadata-to-pdf__v4.cs",
+      "description": "Demonstrates loading a PDF, binding it to PdfXmpMetadata, registering a custom namespace, adding two XMP properties, and saving the updated document.",
+      "tags": [
+        "xmp",
+        "metadata",
+        "pdf",
+        "facades",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Save"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74528"
+    },
+    "add-custom-xmp-metadata-to-pdf__v15": {
+      "title": "Add Custom XMP Metadata to PDF",
+      "filename": "add-custom-xmp-metadata-to-pdf__v15.cs",
+      "description": "Loads a PDF, binds an XMP metadata handler, registers a custom namespace, adds two custom XMP properties, and saves the updated document.",
+      "tags": [
+        "xmp",
+        "metadata",
+        "pdf",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
         "Aspose.Pdf.Facades.PdfXmpMetadata",
         "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
         "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
         "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
         "Aspose.Pdf.Facades.PdfXmpMetadata.Save",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Close"
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Close",
+        "Aspose.Pdf.XmpValue"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
-      "task_id": "74522"
+      "task_id": "74529"
     },
-    "add-custom-xmp-metadata-to-pdf__v10": {
-      "title": "Add Custom XMP Metadata to PDF",
-      "filename": "add-custom-xmp-metadata-to-pdf__v10.cs",
-      "description": "Demonstrates how to bind an existing PDF to the PdfXmpMetadata facade, register a custom namespace, add a new XMP property, and save the updated document.",
+    "add-custom-xmp-metadata-to-pdf__v16": {
+      "title": "Add Two XMP Metadata Properties to a PDF",
+      "filename": "add-custom-xmp-metadata-to-pdf__v16.cs",
+      "description": "Demonstrates how to bind an existing PDF, register a namespace, add two XMP metadata fields, and save the updated document using Aspose.Pdf.",
+      "tags": [
+        "xmp",
+        "metadata",
+        "pdf",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Save",
+        "Aspose.Pdf.XmpValue"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74530"
+    },
+    "add-two-xmp-metadata-properties-to-pdf": {
+      "title": "Add Custom XMP Metadata to a PDF",
+      "filename": "add-two-xmp-metadata-properties-to-pdf.cs",
+      "description": "Demonstrates how to bind an existing PDF, register a custom namespace, add two XMP metadata properties, and save the document with the new metadata using Aspose.Pdf facades.",
       "tags": [
         "xmp",
         "metadata",
@@ -3078,100 +3251,26 @@
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Save",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Close"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74523"
-    },
-    "add-custom-xmp-metadata-to-pdf__v11": {
-      "title": "Add Custom XMP Metadata to PDF",
-      "filename": "add-custom-xmp-metadata-to-pdf__v11.cs",
-      "description": "Shows how to bind a PDF to a PdfXmpMetadata object, register a custom namespace, add or replace an XMP property, and save the PDF with the new metadata.",
-      "tags": [
-        "xmp",
-        "metadata",
-        "custom-namespace",
-        "pdf",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Contains",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Remove",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Save",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Close"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74524"
-    },
-    "add-custom-xmp-metadata-to-pdf__v12": {
-      "title": "Add Custom XMP Metadata to PDF",
-      "filename": "add-custom-xmp-metadata-to-pdf__v12.cs",
-      "description": "Shows how to load a PDF, register a custom XMP namespace, add a new XMP metadata property, and save the document with the updated metadata.",
-      "tags": [
-        "pdf",
-        "metadata",
-        "xmp",
-        "aspose-pdf",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Metadata",
-        "Aspose.Pdf.Metadata.RegisterNamespaceUri",
-        "Aspose.Pdf.Metadata.set_Item",
-        "Aspose.Pdf.Document.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74525"
-    },
-    "add-custom-xmp-metadata-to-pdf__v13": {
-      "title": "Add Custom XMP Metadata to PDF",
-      "filename": "add-custom-xmp-metadata-to-pdf__v13.cs",
-      "description": "Shows how to bind a PDF to PdfXmpMetadata, register a custom namespace, add a new XMP property, and save the updated PDF file.",
-      "tags": [
-        "xmp",
-        "metadata",
-        "pdf",
-        "custom-property",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "PdfXmpMetadata",
         "PdfXmpMetadata.BindPdf",
         "PdfXmpMetadata.RegisterNamespaceURI",
-        "PdfXmpMetadata.Contains",
-        "PdfXmpMetadata.Remove",
         "PdfXmpMetadata.Add",
-        "PdfXmpMetadata.Save"
+        "PdfXmpMetadata.Save",
+        "PdfXmpMetadata.Close"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
-      "task_id": "74526"
+      "task_id": "74531"
     },
-    "add-custom-xmp-metadata-to-pdf__v14": {
-      "title": "Add Custom XMP Metadata to PDF using PdfXmpMetadata",
-      "filename": "add-custom-xmp-metadata-to-pdf__v14.cs",
-      "description": "Shows how to bind a PDF with the PdfXmpMetadata facade, register a custom namespace, add or replace a custom XMP property, and save the document with the new metadata.",
+    "add-xmp-metadata-to-pdf__v5": {
+      "title": "Add Two XMP Metadata Properties to PDF",
+      "filename": "add-xmp-metadata-to-pdf__v5.cs",
+      "description": "Shows how to load a PDF, bind it to a PdfXmpMetadata facade, register a custom namespace, add two XMP metadata properties, and save the updated file.",
       "tags": [
         "xmp",
         "metadata",
         "pdf",
-        "aspose",
+        "aspose.pdf",
         "facade"
       ],
       "apis_used": [
@@ -3183,14 +3282,151 @@
         "XmpValue"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
-      "task_id": "74527"
+      "task_id": "74532"
     },
-    "add-xmp-metadata-to-pdf__v4": {
-      "title": "Add XMP Metadata to a PDF with PdfXmpMetadata",
-      "filename": "add-xmp-metadata-to-pdf__v4.cs",
-      "description": "Demonstrates how to bind an existing PDF to the PdfXmpMetadata facade, register a namespace, add custom XMP properties, and save the document with the new metadata.",
+    "read-xmp-metadata-property-to-text": {
+      "title": "Read PDF XMP Metadata and Save to Text File",
+      "filename": "read-xmp-metadata-property-to-text.cs",
+      "description": "The example loads a PDF, binds it to the XMP metadata handler, registers the Dublin Core namespace, retrieves a specific metadata property, and writes the value to a text file.",
+      "tags": [
+        "pdf",
+        "xmp",
+        "metadata",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.TryGetValue",
+        "Aspose.Pdf.Facades.XmpValue.ToStringValue"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74533"
+    },
+    "read-pdf-xmp-title-metadata": {
+      "title": "Read XMP Metadata from PDF and Save to Text",
+      "filename": "read-pdf-xmp-title-metadata.cs",
+      "description": "The example demonstrates how to bind XMP metadata to a PDF, retrieve a specific metadata property (e.g., the title), and write the extracted value to a text file.",
+      "tags": [
+        "pdf",
+        "xmp",
+        "metadata",
+        "aspose",
+        "csharp"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.TryGetValue",
+        "Aspose.Pdf.Xmp.XmpValue.ToStringValue"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74534"
+    },
+    "extract-xmp-metadata-from-pdf__v9": {
+      "title": "Extract PDF XMP Metadata and Save to Text",
+      "filename": "extract-xmp-metadata-from-pdf__v9.cs",
+      "description": "Demonstrates how to bind a PDF with Aspose.Pdf.Facades.PdfXmpMetadata, read specific XMP properties (dc:title and dc:creator), and write the extracted values to a text file.",
+      "tags": [
+        "xmp",
+        "metadata",
+        "pdf",
+        "extraction",
+        "aspnet"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.TryGetValue",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Close",
+        "Aspose.Pdf.Facades.XmpValue"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74535"
+    },
+    "read-xmp-metadata-from-pdf__v3": {
+      "title": "Extract XMP Metadata from PDF and Save to Text",
+      "filename": "read-xmp-metadata-from-pdf__v3.cs",
+      "description": "Demonstrates how to bind a PDF file with Aspose.Pdf.Facades.PdfXmpMetadata, read specific XMP properties (title and creator), and write the values to a text file.",
+      "tags": [
+        "xmp",
+        "metadata",
+        "pdf",
+        "extraction",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.TryGetValue",
+        "Aspose.Pdf.Facades.XmpValue",
+        "Aspose.Pdf.Facades.XmpValue.ToStringValue"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74536"
+    },
+    "read-xmp-metadata-from-pdf__v4": {
+      "title": "Extract XMP Metadata from PDF and Save to Text",
+      "filename": "read-xmp-metadata-from-pdf__v4.cs",
+      "description": "Shows how to bind a PDF with Aspose.Pdf.Facades.PdfXmpMetadata, read common XMP properties (title, creator, description) and write the values to a text file.",
+      "tags": [
+        "xmp",
+        "metadata",
+        "pdf",
+        "extraction",
+        "aspose"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.XmpValue",
+        "PdfXmpMetadata.BindPdf",
+        "PdfXmpMetadata.TryGetValue",
+        "XmpValue.ToStringValue"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74537"
+    },
+    "extract-xmp-metadata-from-pdf__v10": {
+      "title": "Extract XMP Metadata from PDF",
+      "filename": "extract-xmp-metadata-from-pdf__v10.cs",
+      "description": "Shows how to bind a PDF to PdfXmpMetadata, read specific XMP properties, and write the values to a text file.",
+      "tags": [
+        "pdf",
+        "xmp",
+        "metadata",
+        "extraction",
+        "aspose-pdf"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.TryGetValue",
+        "Aspose.Pdf.Facades.XmpValue",
+        "Aspose.Pdf.Facades.XmpValue.ToStringValue"
+      ],
+      "difficulty": "beginner",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74538"
+    },
+    "add-custom-xmp-metadata-to-pdf__v17": {
+      "title": "Add Custom XMP Metadata to PDF using Aspose.Pdf.Facades",
+      "filename": "add-custom-xmp-metadata-to-pdf__v17.cs",
+      "description": "Demonstrates how to bind a PDF with Aspose.Pdf.Facades, register a custom XMP namespace, add and retrieve a custom XMP property, and save the updated document.",
       "tags": [
         "xmp",
         "metadata",
@@ -3203,17 +3439,18 @@
         "PdfXmpMetadata.BindPdf",
         "PdfXmpMetadata.RegisterNamespaceURI",
         "PdfXmpMetadata.Add",
+        "PdfXmpMetadata.TryGetValue",
         "PdfXmpMetadata.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
-      "task_id": "74528"
+      "task_id": "74539"
     },
-    "add-custom-xmp-metadata-to-pdf__v15": {
-      "title": "Add Custom XMP Metadata to PDF",
-      "filename": "add-custom-xmp-metadata-to-pdf__v15.cs",
-      "description": "Shows how to bind a PDF to a PdfXmpMetadata object, register a custom namespace, add two custom XMP properties, and save the updated file.",
+    "add-custom-xmp-metadata-to-pdf__v18": {
+      "title": "Add Custom XMP Metadata to PDF and Save",
+      "filename": "add-custom-xmp-metadata-to-pdf__v18.cs",
+      "description": "Shows how to bind a PDF to the XMP metadata handler, register a custom namespace, add and retrieve a custom XMP property, and save the PDF with the new metadata.",
       "tags": [
         "xmp",
         "metadata",
@@ -3222,313 +3459,29 @@
         "aspose"
       ],
       "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Save",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Close",
-        "Aspose.Pdf.Facades.XmpValue"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74529"
-    },
-    "add-custom-xmp-metadata-to-pdf__v16": {
-      "title": "Add Custom XMP Metadata to PDF",
-      "filename": "add-custom-xmp-metadata-to-pdf__v16.cs",
-      "description": "Loads a PDF, registers a custom XMP namespace, adds two custom metadata properties, and saves the document with the updated XMP packet.",
-      "tags": [
-        "xmp",
-        "metadata",
-        "pdf",
-        "custom-namespace",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Save",
-        "Aspose.Pdf.Facades.XmpValue"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74530"
-    },
-    "add-two-xmp-metadata-properties-to-pdf": {
-      "title": "Add Two XMP Metadata Properties to PDF",
-      "filename": "add-two-xmp-metadata-properties-to-pdf.cs",
-      "description": "Shows how to bind an existing PDF to the PdfXmpMetadata facade, register a namespace, add two XMP metadata entries, and save the updated file.",
-      "tags": [
-        "xmp",
-        "metadata",
-        "pdf",
-        "aspose",
-        "facade"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.XmpValue",
-        "PdfXmpMetadata.BindPdf",
-        "PdfXmpMetadata.RegisterNamespaceURI",
-        "PdfXmpMetadata.Add",
-        "PdfXmpMetadata.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74531"
-    },
-    "add-xmp-metadata-to-pdf__v5": {
-      "title": "Add XMP Metadata to a PDF with PdfXmpMetadata",
-      "filename": "add-xmp-metadata-to-pdf__v5.cs",
-      "description": "Demonstrates loading a PDF, binding XMP metadata via the PdfXmpMetadata facade, adding two custom XMP properties, and saving the updated document.",
-      "tags": [
-        "xmp",
-        "metadata",
-        "pdf",
-        "aspose",
-        "facade"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.XmpValue",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Save"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74532"
-    },
-    "read-xmp-metadata-property-to-text": {
-      "title": "Read XMP Metadata Property from PDF and Save to Text File",
-      "filename": "read-xmp-metadata-property-to-text.cs",
-      "description": "Demonstrates how to bind a PDF with Aspose.Pdf.Facades.PdfXmpMetadata, retrieve a specific XMP metadata property, and write its value to a text file.",
-      "tags": [
-        "xmp",
-        "metadata",
-        "pdf",
-        "aspose",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.TryGetValue",
-        "Aspose.Pdf.XmpValue",
-        "Aspose.Pdf.XmpValue.ToStringValue"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74533"
-    },
-    "read-pdf-xmp-title-metadata": {
-      "title": "Read PDF XMP Title Metadata and Save to Text File",
-      "filename": "read-pdf-xmp-title-metadata.cs",
-      "description": "Demonstrates how to bind XMP metadata to a PDF, retrieve the dc:title property, and write the value to a text file using Aspose.Pdf.",
-      "tags": [
-        "pdf",
-        "xmp",
-        "metadata",
-        "aspose",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.TryGetValue",
-        "Aspose.Pdf.Facades.XmpValue",
-        "Aspose.Pdf.Facades.XmpValue.ToStringValue"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74534"
-    },
-    "extract-xmp-metadata-from-pdf__v9": {
-      "title": "Extract XMP Metadata from PDF and Save to Text",
-      "filename": "extract-xmp-metadata-from-pdf__v9.cs",
-      "description": "Shows how to bind a PDF to a PdfXmpMetadata object, read XMP properties such as title and creator, and write the values to a text file.",
-      "tags": [
-        "xmp",
-        "metadata",
-        "pdf",
-        "aspose",
-        "extraction"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.TryGetValue",
-        "Aspose.Pdf.Facades.XmpValue",
-        "Aspose.Pdf.Facades.XmpValue.ToStringValue"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74535"
-    },
-    "read-xmp-metadata-from-pdf__v3": {
-      "title": "Read XMP Metadata from PDF and Write to Text File",
-      "filename": "read-xmp-metadata-from-pdf__v3.cs",
-      "description": "Demonstrates how to bind a PDF to the Aspose.Pdf.Facades.PdfXmpMetadata handler, retrieve XMP properties such as title and creator, and save the values to a text file.",
-      "tags": [
-        "pdf",
-        "xmp",
-        "metadata",
-        "aspose",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.TryGetValue",
-        "Aspose.Pdf.Facades.XmpValue",
-        "Aspose.Pdf.Facades.XmpValue.ToStringValue"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74536"
-    },
-    "read-xmp-metadata-from-pdf__v4": {
-      "title": "Read XMP Metadata from PDF and Save to Text File",
-      "filename": "read-xmp-metadata-from-pdf__v4.cs",
-      "description": "The example shows how to bind a PDF to the PdfXmpMetadata facade, register a namespace, retrieve XMP properties such as title, creator, and description, and write the values to a text file.",
-      "tags": [
-        "xmp",
-        "metadata",
-        "pdf",
-        "aspose",
-        "facade"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.TryGetValue",
-        "Aspose.Pdf.Xmp.XmpValue.ToStringValue"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74537"
-    },
-    "extract-xmp-metadata-from-pdf__v10": {
-      "title": "Extract XMP Metadata from PDF",
-      "filename": "extract-xmp-metadata-from-pdf__v10.cs",
-      "description": "Demonstrates how to bind a PDF file to the PdfXmpMetadata facade, read XMP properties (title, creator, description) using TryGetValue, and write the values to a text file.",
-      "tags": [
-        "xmp",
-        "metadata",
-        "pdf",
-        "aspose",
-        "extraction"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.TryGetValue",
-        "Aspose.Pdf.XmpValue",
-        "Aspose.Pdf.XmpValue.ToStringValue"
-      ],
-      "difficulty": "beginner",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74538"
-    },
-    "add-custom-xmp-metadata-to-pdf__v17": {
-      "title": "Add Custom XMP Metadata to PDF",
-      "filename": "add-custom-xmp-metadata-to-pdf__v17.cs",
-      "description": "Shows how to bind a PDF with PdfXmpMetadata, register a custom XMP namespace, add and retrieve a custom property, and save the updated PDF.",
-      "tags": [
-        "xmp",
-        "metadata",
-        "pdf",
-        "custom-namespace",
-        "aspose-pdf"
-      ],
-      "apis_used": [
         "PdfXmpMetadata",
         "PdfXmpMetadata.BindPdf",
         "PdfXmpMetadata.RegisterNamespaceURI",
         "PdfXmpMetadata.Add",
         "PdfXmpMetadata.TryGetValue",
-        "PdfXmpMetadata.Save"
+        "PdfXmpMetadata.Save",
+        "XmpValue"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74539"
-    },
-    "add-custom-xmp-metadata-to-pdf__v18": {
-      "title": "Add Custom XMP Metadata to PDF",
-      "filename": "add-custom-xmp-metadata-to-pdf__v18.cs",
-      "description": "Shows how to bind a PDF with PdfXmpMetadata, register a custom namespace, add and retrieve a custom XMP property, and save the updated PDF.",
-      "tags": [
-        "xmp",
-        "metadata",
-        "pdf",
-        "custom-namespace",
-        "aspose-pdf"
-      ],
-      "apis_used": [
-        "PdfXmpMetadata",
-        "PdfXmpMetadata.BindPdf",
-        "PdfXmpMetadata.RegisterNamespaceURI",
-        "PdfXmpMetadata.Add",
-        "PdfXmpMetadata.TryGetValue",
-        "PdfXmpMetadata.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74540"
     },
     "add-custom-xmp-metadata-to-pdf__v19": {
-      "title": "Add Custom XMP Metadata to PDF and Retrieve It",
+      "title": "Add Custom XMP Metadata to PDF using PdfXmpMetadata",
       "filename": "add-custom-xmp-metadata-to-pdf__v19.cs",
-      "description": "Demonstrates how to bind XMP metadata to a PDF, register a custom namespace, add and retrieve custom XMP properties, and save the updated document.",
+      "description": "Demonstrates how to bind an existing PDF, register a custom namespace, add and retrieve XMP metadata properties, and save the updated document.",
       "tags": [
         "xmp",
         "metadata",
         "pdf",
         "aspose",
-        "csharp"
-      ],
-      "apis_used": [
-        "Aspose.Pdf.Document",
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.XmpValue",
-        "PdfXmpMetadata.BindPdf",
-        "PdfXmpMetadata.RegisterNamespaceURI",
-        "PdfXmpMetadata.Add",
-        "PdfXmpMetadata.TryGetValue",
-        "Document.Save"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74541"
-    },
-    "add-custom-xmp-metadata-to-pdf__v20": {
-      "title": "Add Custom XMP Metadata to a PDF",
-      "filename": "add-custom-xmp-metadata-to-pdf__v20.cs",
-      "description": "Demonstrates how to bind XMP metadata to a PDF, register a custom namespace, add and retrieve custom properties, and save the updated document.",
-      "tags": [
-        "xmp",
-        "metadata",
-        "pdf",
-        "custom-properties",
-        "aspose-pdf"
+        "facades"
       ],
       "apis_used": [
         "PdfXmpMetadata",
@@ -3539,39 +3492,38 @@
         "PdfXmpMetadata.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74541"
+    },
+    "add-custom-xmp-metadata-to-pdf__v20": {
+      "title": "Add and Retrieve XMP Metadata in PDF",
+      "filename": "add-custom-xmp-metadata-to-pdf__v20.cs",
+      "description": "Shows how to bind a PDF to the PdfXmpMetadata facade, add custom XMP properties, save the updated PDF, and read the properties back for verification.",
+      "tags": [
+        "xmp",
+        "metadata",
+        "pdf",
+        "aspose",
+        "facade"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Save",
+        "Aspose.Pdf.Facades.PdfXmpMetadata.TryGetValue",
+        "Aspose.Pdf.Facades.XmpValue"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74542"
     },
     "add-custom-xmp-metadata-to-pdf__v21": {
       "title": "Add Custom XMP Metadata to PDF",
       "filename": "add-custom-xmp-metadata-to-pdf__v21.cs",
-      "description": "Shows how to bind a PDF, register a custom XMP namespace, add and retrieve custom metadata entries, and save the updated PDF.",
-      "tags": [
-        "xmp",
-        "metadata",
-        "pdf",
-        "aspose",
-        "custom-namespace"
-      ],
-      "apis_used": [
-        "PdfXmpMetadata",
-        "PdfXmpMetadata.BindPdf",
-        "PdfXmpMetadata.RegisterNamespaceURI",
-        "PdfXmpMetadata.Add",
-        "PdfXmpMetadata.TryGetValue",
-        "PdfXmpMetadata.Save",
-        "XmpValue"
-      ],
-      "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
-      "status": "verified",
-      "task_id": "74543"
-    },
-    "add-custom-xmp-metadata-to-pdf__v22": {
-      "title": "Add Custom XMP Metadata to PDF using PdfXmpMetadata",
-      "filename": "add-custom-xmp-metadata-to-pdf__v22.cs",
-      "description": "Loads a PDF, binds it to PdfXmpMetadata, registers a custom namespace, adds three XMP metadata entries, retrieves them, and saves the updated PDF.",
+      "description": "Shows how to bind a PDF to PdfXmpMetadata, register a custom namespace, add and read XMP metadata entries, and save the PDF with the new metadata.",
       "tags": [
         "xmp",
         "metadata",
@@ -3581,86 +3533,114 @@
       ],
       "apis_used": [
         "Aspose.Pdf.Facades.PdfXmpMetadata",
+        "PdfXmpMetadata.BindPdf",
+        "PdfXmpMetadata.RegisterNamespaceURI",
+        "PdfXmpMetadata.Add",
+        "PdfXmpMetadata.TryGetValue",
+        "PdfXmpMetadata.Save",
+        "PdfXmpMetadata.Close"
+      ],
+      "difficulty": "intermediate",
+      "generated_at": "2027-01-01T08:33:50Z",
+      "status": "verified",
+      "task_id": "74543"
+    },
+    "add-custom-xmp-metadata-to-pdf__v22": {
+      "title": "Add Custom XMP Metadata to PDF",
+      "filename": "add-custom-xmp-metadata-to-pdf__v22.cs",
+      "description": "Shows how to bind a PDF to PdfXmpMetadata, register a custom namespace, add and read XMP metadata entries, and save the PDF with the new metadata.",
+      "tags": [
+        "XMP",
+        "metadata",
+        "custom-namespace",
+        "Aspose.Pdf",
+        "PdfXmpMetadata"
+      ],
+      "apis_used": [
+        "Aspose.Pdf.Facades.PdfXmpMetadata",
         "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
         "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
         "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
         "Aspose.Pdf.Facades.PdfXmpMetadata.TryGetValue",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Save"
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Save",
+        "Aspose.Pdf.XmpValue"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74544"
     },
     "read-update-xmp-metadata-pdf": {
       "title": "Read and Update XMP Metadata in a PDF",
       "filename": "read-update-xmp-metadata-pdf.cs",
-      "description": "Shows how to bind a PDF to PdfXmpMetadata, retrieve existing XMP metadata, add a custom property under a custom namespace, and save the updated PDF.",
+      "description": "Demonstrates loading a PDF, binding it to Aspose.Pdf.Facades.PdfXmpMetadata, retrieving existing XMP values, adding a custom property, and saving the updated document.",
       "tags": [
         "xmp",
         "metadata",
         "pdf",
         "aspose.pdf",
-        "csharp"
+        "facades"
       ],
       "apis_used": [
+        "Aspose.Pdf.Document",
         "Aspose.Pdf.Facades.PdfXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.GetXmpMetadata",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Save"
+        "PdfXmpMetadata.BindPdf",
+        "PdfXmpMetadata.TryGetValue",
+        "PdfXmpMetadata.RegisterNamespaceURI",
+        "PdfXmpMetadata.Add",
+        "PdfXmpMetadata.Save"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74545"
     },
     "read-update-xmp-metadata-pdf__v2": {
-      "title": "Read and Update XMP Metadata in a PDF",
+      "title": "Update PDF XMP Metadata and Add Custom Property",
       "filename": "read-update-xmp-metadata-pdf__v2.cs",
-      "description": "Shows how to bind a PDF with the XMP metadata facade, read an existing XMP property, add a new custom property, and save the updated PDF using Aspose.Pdf.",
+      "description": "Loads a PDF, reads any existing XMP metadata, registers a custom namespace, adds a new custom property, and saves the PDF with the updated XMP packet.",
       "tags": [
         "xmp",
         "metadata",
         "pdf",
         "aspose",
-        "csharp"
+        "custom-property"
       ],
       "apis_used": [
         "PdfXmpMetadata",
         "PdfXmpMetadata.BindPdf",
-        "PdfXmpMetadata.TryGetValue",
+        "PdfXmpMetadata.GetXmpMetadata",
+        "PdfXmpMetadata.RegisterNamespaceURI",
         "PdfXmpMetadata.Add",
         "PdfXmpMetadata.Save",
         "XmpValue"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74546"
     },
     "read-update-xmp-metadata-pdf__v3": {
-      "title": "Read and Update XMP Metadata in a PDF",
+      "title": "Read and Update XMP Metadata in PDF",
       "filename": "read-update-xmp-metadata-pdf__v3.cs",
-      "description": "Shows how to bind a PDF to the PdfXmpMetadata facade, read existing XMP values, add custom namespace properties, and save the updated PDF.",
+      "description": "Shows how to bind a PDF to the PdfXmpMetadata facade, read existing Dublin Core XMP values, add custom XMP properties with a new namespace, and save the updated PDF.",
       "tags": [
         "xmp",
         "metadata",
         "pdf",
         "custom-properties",
-        "aspose-pdf"
+        "facade"
       ],
       "apis_used": [
-        "Aspose.Pdf.Facades.PdfXmpMetadata",
         "Aspose.Pdf.Facades.PdfXmpMetadata.BindPdf",
         "Aspose.Pdf.Facades.PdfXmpMetadata.TryGetValue",
         "Aspose.Pdf.Facades.PdfXmpMetadata.RegisterNamespaceURI",
         "Aspose.Pdf.Facades.PdfXmpMetadata.Add",
-        "Aspose.Pdf.Facades.PdfXmpMetadata.Save"
+        "Aspose.Pdf.Facades.PdfXmpMetadata.Save",
+        "Aspose.Pdf.Facades.XmpValue"
       ],
       "difficulty": "intermediate",
-      "generated_at": "2026-11-29T14:32:01Z",
+      "generated_at": "2027-01-01T08:33:50Z",
       "status": "verified",
       "task_id": "74547"
     }

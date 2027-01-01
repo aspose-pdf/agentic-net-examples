@@ -1,69 +1,58 @@
-// Read and Update XMP Metadata in a PDF
+// Update PDF XMP Metadata and Add Custom Property
 //
-// Shows how to bind a PDF with the XMP metadata facade, read an existing XMP property, add a new
-// custom property, and save the updated PDF using Aspose.Pdf.
+// Loads a PDF, reads any existing XMP metadata, registers a custom namespace, adds a new custom
+// property, and saves the PDF with the updated XMP packet.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using System.Text;
 using Aspose.Pdf.Facades;
+using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath  = "MinutesB.pdf";
+        const string inputPath = "MinutesB.pdf";
         const string outputPath = "MinutesB_Updated.pdf";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // Bind the PDF with the XMP metadata facade
-        using (PdfXmpMetadata xmp = new PdfXmpMetadata())
+        // Bind the PDF to the XMP metadata facade
+        using (var xmp = new PdfXmpMetadata())
         {
             xmp.BindPdf(inputPath);
 
-            // -----------------------------------------------------------------
-            // 1. Read an existing XMP property (e.g., dc:title)
-            // -----------------------------------------------------------------
-            // The Dublin Core namespace (dc) is built‑in, so we can address the
-            // property directly with the "dc:title" key.
-            if (xmp.TryGetValue("dc:title", out XmpValue titleValue))
-            {
-                Console.WriteLine($"Existing title: {titleValue.ToStringValue()}");
-            }
-            else
-            {
-                Console.WriteLine("Existing title: (none)");
-            }
+            // Retrieve existing XMP metadata as raw bytes and display it as a string (if any)
+            byte[] rawXmp = xmp.GetXmpMetadata();
+            string existingXmp = rawXmp != null && rawXmp.Length > 0
+                ? Encoding.UTF8.GetString(rawXmp).Trim('\0', '\uFEFF', '\r', '\n', ' ')
+                : string.Empty;
+            Console.WriteLine("Existing XMP metadata:");
+            Console.WriteLine(existingXmp);
 
-            // -----------------------------------------------------------------
-            // 2. Add a new custom property
-            // -----------------------------------------------------------------
-            // Register a custom namespace (optional – Dublin Core is already known).
-            // Here we reuse the Dublin Core namespace for demonstration.
-            // If you prefer a custom namespace, uncomment the RegisterNamespaceURI line
-            // and use the corresponding prefix in the key.
-            // xmp.RegisterNamespaceURI("ex", "http://example.com/ns/1.0/");
+            // Register a custom namespace (adjust the URI as needed)
+            const string prefix = "my";
+            const string uri = "http://example.com/my";
+            xmp.RegisterNamespaceURI(prefix, uri);
 
-            // Add the property. The key must be in the form "prefix:propertyName".
-            // Using the dc prefix for simplicity.
-            const string customKey = "dc:description";
-            // Remove the property first if it already exists to avoid duplicate errors.
-            if (xmp.Contains(customKey))
-            {
-                xmp.Remove(customKey);
-            }
-            xmp.Add(customKey, new XmpValue("Updated minutes with additional notes."));
+            // Add a new custom property. Use the fully‑qualified name "prefix:PropertyName".
+            string propertyName = $"{prefix}:newProperty";
+            string propertyValue = "Updated by Aspose.Pdf";
 
-            // -----------------------------------------------------------------
-            // 3. Save the updated PDF
-            // -----------------------------------------------------------------
+            // If the property already exists, remove it first to avoid duplicates.
+            if (xmp.Contains(propertyName))
+                xmp.Remove(propertyName);
+
+            xmp.Add(propertyName, new XmpValue(propertyValue));
+
+            // Save the updated PDF. The XMP packet is written automatically.
             xmp.Save(outputPath);
         }
 

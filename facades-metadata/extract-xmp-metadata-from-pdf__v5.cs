@@ -1,13 +1,12 @@
-// Extract XMP Metadata from PDF and Save to File
+// Extract XMP Metadata from PDF
 //
-// Demonstrates how to bind a PDF document, retrieve its XMP metadata using Aspose.Pdf.Facades, and
-// write the metadata to a separate .xmp file.
+// Shows how to open a PDF, bind it to PdfXmpMetadata, retrieve the raw XMP packet and save it as an
+// .xmp metadata file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
-using System.Text;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -25,24 +24,23 @@ class Program
 
         try
         {
-            // Create the XMP metadata facade and bind the PDF
+            // Instantiate the XMP metadata facade and bind the PDF
             using (PdfXmpMetadata xmp = new PdfXmpMetadata())
             {
                 xmp.BindPdf(pdfPath);
 
-                // GetXmpMetadata returns a byte[]; convert it to a UTF‑8 string
-                byte[] xmpBytes = xmp.GetXmpMetadata();
-                string xmpData = Encoding.UTF8.GetString(xmpBytes);
+                // Retrieve the raw XMP packet as a byte array
+                byte[] packet = xmp.GetXmpMetadata();
 
-                // Write the XMP data to a separate metadata file
-                File.WriteAllText(metadataPath, xmpData);
+                // Write the packet to an external .xmp file
+                File.WriteAllBytes(metadataPath, packet);
+
+                Console.WriteLine($"XMP metadata saved to '{metadataPath}'.");
             }
-
-            Console.WriteLine($"XMP metadata saved to '{metadataPath}'.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error: {ex.Message}");
+            Console.Error.WriteLine($"Error extracting XMP metadata: {ex.Message}");
         }
     }
 }

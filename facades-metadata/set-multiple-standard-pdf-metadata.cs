@@ -1,9 +1,9 @@
-// Set Multiple Standard PDF Metadata Fields
+// Set Multiple Standard Metadata Fields in PDF
 //
 // Demonstrates how to load a PDF with PdfFileInfo, assign standard metadata properties such as
 // Author, Title, and Creator, and save the updated document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,35 +13,27 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "MultiStandardMeta.pdf";
 
-        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        try
+        // PdfFileInfo implements IDisposable, so wrap it in a using block.
+        using (PdfFileInfo info = new PdfFileInfo(inputPath))
         {
-            // Load PDF metadata using PdfFileInfo (implements IDisposable)
-            using (PdfFileInfo pdfInfo = new PdfFileInfo(inputPath))
-            {
-                // Set standard metadata fields
-                pdfInfo.Author = "John Doe";
-                pdfInfo.Title = "Sample Document with Metadata";
-                pdfInfo.Creator = "My Application";
+            // Set standard metadata fields.
+            info.Author  = "John Doe";
+            info.Title   = "Sample Document with Multiple Metadata";
+            info.Creator = "Aspose.Pdf.Facades Example";
 
-                // Save the PDF with the updated metadata
-                pdfInfo.Save(outputPath);
-            }
+            // Save the PDF with the updated metadata.
+            info.Save(outputPath);
+        }
 
-            Console.WriteLine($"PDF saved with metadata to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"PDF saved with updated metadata to '{outputPath}'.");
     }
 }

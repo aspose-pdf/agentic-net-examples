@@ -1,57 +1,58 @@
-// Extract and Export XMP Metadata from PDF
+// Export or Create XMP Metadata from PDF
 //
-// Demonstrates how to load a PDF, read its XMP metadata using the PdfXmpMetadata facade, and save
-// the metadata to an external .xmp file.
+// Loads a PDF, accesses its XMP metadata using PdfXmpMetadata, creates minimal metadata when none
+// exists, and writes the XMP packet to an external XML file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Text;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf;
+using Aspose.Pdf.Facades; // PdfXmpMetadata lives here
 
 class Program
 {
     static void Main()
     {
-        const string pdfPath = "input.pdf";
-        const string metadataPath = "metadata.xmp";
+        const string pdfPath = "input.pdf";          // source PDF
+        const string metadataPath = "metadata.xml"; // file to export XMP metadata
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"PDF not found: {pdfPath}");
             return;
         }
 
-        try
+        // Bind the XMP facade to the PDF file
+        using (var xmp = new PdfXmpMetadata())
         {
-            // Create an instance of PdfXmpMetadata (facade API)
-            PdfXmpMetadata xmp = new PdfXmpMetadata();
-
-            // Bind the PDF document to the XMP metadata object
             xmp.BindPdf(pdfPath);
 
-            // Retrieve the XMP metadata as a byte array
-            byte[] xmpBytes = xmp.GetXmpMetadata();
+            // Retrieve the raw XMP packet (byte[])
+            byte[] rawPacket = xmp.GetXmpMetadata();
 
-            if (xmpBytes == null || xmpBytes.Length == 0)
+            // If the PDF does not contain XMP metadata, create a minimal packet
+            if (rawPacket == null || rawPacket.Length == 0)
             {
-                Console.WriteLine("The PDF does not contain any XMP metadata.");
-            }
-            else
-            {
-                // Convert the byte array to a UTF‑8 string for display or further processing
-                string xmpXml = Encoding.UTF8.GetString(xmpBytes);
+                // Optional: register a custom namespace (e.g., Dublin Core)
+                xmp.RegisterNamespaceURI("dc", "http://purl.org/dc/elements/1.1/");
 
-                // Export the XMP metadata to a separate file (either by writing the string or using the facade method)
-                File.WriteAllText(metadataPath, xmpXml);
-                // Alternatively you could call: xmp.SaveXmpMetadata(metadataPath);
-                Console.WriteLine($"XMP metadata exported to '{metadataPath}'.");
+                // Add a simple title property
+                xmp.Add("dc:title", "Sample PDF");
+
+                // Persist the new metadata back into the PDF (overwrite the original file)
+                xmp.Save(pdfPath);
+
+                // Refresh the packet after saving
+                rawPacket = xmp.GetXmpMetadata();
             }
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error processing PDF: {ex.Message}");
+
+            // Export the (existing or newly created) XMP metadata to an external XML file
+            string xml = Encoding.UTF8.GetString(rawPacket);
+            File.WriteAllText(metadataPath, xml, Encoding.UTF8);
+
+            Console.WriteLine($"XMP metadata exported to '{metadataPath}'.");
         }
     }
 }

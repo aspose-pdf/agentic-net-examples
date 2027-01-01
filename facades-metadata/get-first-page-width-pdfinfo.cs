@@ -1,43 +1,37 @@
-// Get First Page Width Using PdfFileInfo
+// Get First Page Width from PDF using PdfFileInfo
 //
-// Demonstrates how to load a PDF with the PdfFileInfo facade, retrieve the width of the first page,
-// and save the value to a text file.
+// Shows how to load a PDF with PdfFileInfo, retrieve the width of the first page, and write the
+// value to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;
+using Aspose.Pdf.Facades;   // PdfFileInfo resides here
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "PageSize.txt";
+        const string inputPdf = "input.pdf";
+        const string outputTxt = "PageSize.txt";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdf}");
             return;
         }
 
-        try
+        // PdfFileInfo implements IDisposable, so wrap it in a using block
+        using (PdfFileInfo pdfInfo = new PdfFileInfo(inputPdf))
         {
-            // Load PDF file information using the PdfFileInfo facade
-            PdfFileInfo pdfInfo = new PdfFileInfo(inputPath);
-
-            // Get the width of the first page (pages are 1‑based)
+            // Page indices are 1‑based; get the width of the first page
             double pageWidth = pdfInfo.GetPageWidth(1);
 
-            // Write the width value to a text file
-            File.WriteAllText(outputPath, pageWidth.ToString());
+            // Write the width to a text file
+            File.WriteAllText(outputTxt, $"First page width: {pageWidth}");
+        }
 
-            Console.WriteLine($"First page width saved to '{outputPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        Console.WriteLine($"Page width saved to '{outputTxt}'.");
     }
 }

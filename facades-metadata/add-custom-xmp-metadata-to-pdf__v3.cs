@@ -1,12 +1,11 @@
-// Add Custom XMP Metadata to PDF and List All Properties
+// Add Custom XMP Metadata to PDF
 //
-// Demonstrates how to bind a PDF to Aspose.Pdf.Facades.PdfXmpMetadata, register a custom namespace,
-// add or update XMP entries, enumerate all metadata properties, and save the updated PDF.
+// Shows how to load a PDF, register a custom XMP namespace, add custom XMP properties, enumerate
+// all metadata entries, and save the PDF with the updated metadata.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
-using System.Collections.Generic;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
@@ -16,7 +15,7 @@ class Program
     static void Main()
     {
         const string inputPath = "input.pdf";
-        const string outputPath = "output_with_xmp.pdf";
+        const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
         {
@@ -24,27 +23,23 @@ class Program
             return;
         }
 
-        // Bind the PDF to the XMP metadata handler
+        // Bind the PDF to the XMP metadata facade
         var xmp = new PdfXmpMetadata();
         xmp.BindPdf(inputPath);
 
-        // Custom namespace for our entries
-        const string customNs = "http://example.com/customns/";
-        const string prefix = "ex"; // any prefix you like
+        // Register a custom namespace (prefix -> URI)
+        const string customPrefix = "custom";
+        const string customUri = "http://example.com/custom/";
+        xmp.RegisterNamespaceURI(customPrefix, customUri);
 
-        // Register the custom namespace
-        xmp.RegisterNamespaceURI(prefix, customNs);
+        // Add custom XMP properties using the registered prefix
+        // XmpValue lives in Aspose.Pdf (added via using Aspose.Pdf; above)
+        xmp.Add($"{customPrefix}:Author",  new XmpValue("John Doe"));
+        xmp.Add($"{customPrefix}:Project", new XmpValue("AsposeDemo"));
+        xmp.Add($"{customPrefix}:Version", new XmpValue("1.0"));
 
-        // Add / update custom XMP properties (key format: "prefix:Name")
-        xmp.Add($"{prefix}:Author", new XmpValue("John Doe"));
-        xmp.Add($"{prefix}:Project", new XmpValue("Aspose PDF Demo"));
-        // If a property may already exist, remove it before re‑adding
-        if (xmp.Contains($"{prefix}:Version"))
-            xmp.Remove($"{prefix}:Version");
-        xmp.Add($"{prefix}:Version", new XmpValue("1.0"));
-
-        // Enumerate all XMP properties
-        Console.WriteLine("XMP Metadata properties:");
+        // Enumerate all XMP properties (standard + custom)
+        Console.WriteLine("XMP Metadata:");
         foreach (string key in xmp.Keys)
         {
             if (xmp.TryGetValue(key, out XmpValue value))
@@ -53,10 +48,9 @@ class Program
             }
         }
 
-        // Save the PDF with the updated metadata
+        // Save the PDF with the updated XMP metadata
         xmp.Save(outputPath);
         xmp.Close();
-
         Console.WriteLine($"PDF saved with XMP metadata to '{outputPath}'.");
     }
 }

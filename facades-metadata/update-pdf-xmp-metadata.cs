@@ -1,9 +1,9 @@
-// Update PDF XMP Metadata Using PdfXmpMetadata
+// Update PDF XMP Metadata with PdfXmpMetadata
 //
-// Demonstrates how to bind an existing PDF to the PdfXmpMetadata facade, modify predefined XMP
+// Demonstrates how to bind a PDF to Aspose.Pdf.Facades.PdfXmpMetadata, modify built‑in XMP
 // properties, and save the document with the updated metadata.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,22 +23,32 @@ class Program
             return;
         }
 
-        // Bind the PDF to the XMP metadata handler and manipulate predefined properties
-        using (PdfXmpMetadata xmp = new PdfXmpMetadata())
+        // Bind the PDF to the XMP metadata handler
+        using (var xmp = new PdfXmpMetadata())
         {
-            // Bind the existing PDF file
             xmp.BindPdf(inputPath);
 
-            // Add/overwrite predefined XMP properties using string keys
-            xmp.Add("Title", "Sample Document Title");
-            xmp.Add("Author", "Alice Example");
-            xmp.Add("Subject", "Demonstration of XMP metadata");
-            xmp.Add("Keywords", "Aspose,PDF,XMP,Metadata");
-            xmp.Add("CreatorTool", "Aspose.Pdf for .NET");
-            xmp.Add("CreateDate", DateTime.UtcNow.ToString("o"));
-            xmp.Add("ModifyDate", DateTime.UtcNow.ToString("o"));
+            // Helper to (re)assign a built‑in XMP property using string keys
+            void SetIfExistsOrAdd(string propertyName, object value)
+            {
+                if (xmp.Contains(propertyName))
+                {
+                    xmp.Remove(propertyName);
+                }
+                // PdfXmpMetadata.Add accepts a string key and a value (string, DateTime, etc.)
+                xmp.Add(propertyName, value);
+            }
 
-            // Save the PDF with the updated XMP metadata
+            // Manipulate predefined XMP properties via string keys
+            SetIfExistsOrAdd("Title", "Sample PDF Title");
+            SetIfExistsOrAdd("Author", "John Doe");
+            SetIfExistsOrAdd("Subject", "Demonstration of XMP metadata manipulation");
+            SetIfExistsOrAdd("Keywords", "Aspose.Pdf, XMP, Metadata");
+            SetIfExistsOrAdd("CreatorTool", "Aspose.Pdf for .NET");
+            SetIfExistsOrAdd("CreateDate", DateTime.UtcNow);
+            SetIfExistsOrAdd("ModifyDate", DateTime.UtcNow);
+
+            // Save the PDF with the updated metadata
             xmp.Save(outputPath);
         }
 

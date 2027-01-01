@@ -1,9 +1,9 @@
-// Set Custom PDF Metadata and Save to Text File
+// Add Custom Metadata to PDF and Export to Text
 //
-// Demonstrates how to load a PDF with PdfFileInfo, add a custom metadata entry, retrieve it, and
-// write the value to a text file.
+// Demonstrates loading a PDF with PdfFileInfo, setting a custom metadata entry, saving the changes,
+// retrieving the value, and writing it to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,32 +13,34 @@ class Program
 {
     static void Main()
     {
-        // Paths for input PDF and output text file
-        const string inputPdfPath = "input.pdf";
-        const string outputTxtPath = "ConfidentialFlag.txt";
+        const string inputPdf = "input.pdf";
+        const string outputTxt = "ConfidentialFlag.txt";
 
-        // Verify the input PDF exists
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
         try
         {
-            // Load PDF metadata information using PdfFileInfo (facade API)
-            PdfFileInfo pdfInfo = new PdfFileInfo(inputPdfPath);
+            // Load PDF file information
+            using (PdfFileInfo pdfInfo = new PdfFileInfo(inputPdf))
+            {
+                // Add or update custom metadata
+                pdfInfo.SetMetaInfo("Confidential", "No");
 
-            // Add custom metadata entry: key = "Confidential", value = "No"
-            pdfInfo.SetMetaInfo("Confidential", "No");
+                // Persist changes to the PDF (overwrites the original file)
+                pdfInfo.Save(inputPdf);
 
-            // Retrieve the value just set
-            string confidentialValue = pdfInfo.GetMetaInfo("Confidential") ?? string.Empty;
+                // Retrieve the metadata value
+                string confidentialValue = pdfInfo.GetMetaInfo("Confidential") ?? string.Empty;
 
-            // Write the retrieved metadata to a text file
-            File.WriteAllText(outputTxtPath, confidentialValue);
+                // Write the extracted value to a text file
+                File.WriteAllText(outputTxt, confidentialValue);
+            }
 
-            Console.WriteLine($"Metadata 'Confidential' saved to '{outputTxtPath}'.");
+            Console.WriteLine($"Metadata 'Confidential' saved to '{outputTxt}'.");
         }
         catch (Exception ex)
         {

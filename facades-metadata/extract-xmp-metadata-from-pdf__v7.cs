@@ -1,56 +1,75 @@
-// Extract XMP Metadata from PDF
+// Extract and Export PDF XMP Metadata
 //
-// Demonstrates how to read XMP metadata from a PDF using Aspose.Pdf.Facades, parse the XML, and
-// export each metadata field to a text file.
+// Demonstrates how to load a PDF with Aspose.Pdf, retrieve its XMP metadata, enumerate the XML
+// fields, and save both a readable text file and the raw XMP packet.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
 using System.Text;
-using System.Xml.Linq;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
+using System.Xml.Linq;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputMetadata = "metadata.txt";
+        const string pdfPath = "input.pdf";
+        const string metadataTxtPath = "metadata.txt";
 
-        if (!File.Exists(inputPdf))
+        if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPdf}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        // PdfXmpMetadata provides methods to read XMP metadata from a PDF.
-        PdfXmpMetadata xmp = new PdfXmpMetadata();
-
-        // GetXmpMetadata returns a byte[]; convert it to a string using UTF‑8 encoding.
-        byte[] xmpBytes = xmp.GetXmpMetadata(inputPdf);
-        if (xmpBytes == null || xmpBytes.Length == 0)
+        // Load the PDF document – PdfXmpMetadata works with a Document instance, not a file path.
+        using (Document doc = new Document(pdfPath))
         {
-            Console.WriteLine("No XMP metadata found in the PDF.");
-            return;
-        }
-        string xmpXml = Encoding.UTF8.GetString(xmpBytes);
-
-        // Parse the XML to enumerate individual metadata fields.
-        XDocument xmlDoc = XDocument.Parse(xmpXml);
-
-        using (StreamWriter writer = new StreamWriter(outputMetadata))
-        {
-            // Write each leaf element (name/value) to the output file.
-            foreach (XElement element in xmlDoc.Descendants())
+            // Instantiate PdfXmpMetadata with the Document object.
+            using (PdfXmpMetadata xmp = new PdfXmpMetadata(doc))
             {
-                if (!element.HasElements && !string.IsNullOrWhiteSpace(element.Value))
+                // GetXmpMetadata returns a byte[]; convert it to a UTF‑8 string for XML parsing.
+                byte[] xmpBytes = xmp.GetXmpMetadata();
+
+                if (xmpBytes == null || xmpBytes.Length == 0)
                 {
-                    writer.WriteLine($"{element.Name.LocalName}: {element.Value}");
+                    Console.WriteLine("No XMP metadata present in the PDF.");
+                    return;
                 }
+
+                string xmpXml = Encoding.UTF8.GetString(xmpBytes);
+
+                // Parse the XML and enumerate all elements.
+                XDocument xmlDoc = XDocument.Parse(xmpXml);
+
+                using (StreamWriter writer = new StreamWriter(metadataTxtPath, false))
+                {
+                    foreach (XElement element in xmlDoc.Descendants())
+                    {
+                        string name = element.Name.LocalName;
+                        if (!string.IsNullOrEmpty(element.Name.NamespaceName))
+                        {
+                            string prefix = element.GetPrefixOfNamespace(element.Name.Namespace);
+                            if (!string.IsNullOrEmpty(prefix))
+                                name = $"{prefix}:{name}";
+                        }
+
+                        string value = element.Value;
+                        writer.WriteLine($"{name}: {value}");
+                    }
+                }
+
+                // Save the raw XMP XML. The SaveXmpMetadata method may be unavailable in some versions,
+                // so we write the byte array directly.
+                string rawXmpPath = Path.ChangeExtension(pdfPath, ".xmp");
+                File.WriteAllBytes(rawXmpPath, xmpBytes);
+
+                Console.WriteLine($"Metadata exported to '{metadataTxtPath}'.");
+                Console.WriteLine($"Raw XMP saved to '{rawXmpPath}'.");
             }
         }
-
-        Console.WriteLine($"Metadata exported to '{outputMetadata}'.");
     }
 }

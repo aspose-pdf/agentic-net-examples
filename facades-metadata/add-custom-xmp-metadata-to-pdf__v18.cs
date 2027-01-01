@@ -1,9 +1,9 @@
-// Add Custom XMP Metadata to PDF
+// Add Custom XMP Metadata to PDF and Save
 //
-// Shows how to bind a PDF with PdfXmpMetadata, register a custom namespace, add and retrieve a
-// custom XMP property, and save the updated PDF.
+// Shows how to bind a PDF to the XMP metadata handler, register a custom namespace, add and
+// retrieve a custom XMP property, and save the PDF with the new metadata.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,32 +23,35 @@ class Program
             return;
         }
 
-        // Create the XMP metadata facade and bind the PDF
+        // Create an instance of the XMP metadata handler
         using (PdfXmpMetadata xmp = new PdfXmpMetadata())
         {
+            // Bind the existing PDF to the XMP handler
             xmp.BindPdf(inputPath);
 
-            // Define a custom namespace URI and register a prefix for it
-            string customNamespace = "http://example.com/customns/";
-            string prefix = "ex"; // any short prefix you like
+            // Define a custom namespace URI (must be a valid URI) and a prefix
+            const string customNamespace = "http://example.com/customns/";
+            const string prefix = "ex"; // any short prefix you like
+
+            // Register the custom namespace
             xmp.RegisterNamespaceURI(prefix, customNamespace);
 
-            // Add a new custom XMP property (key: ex:ProjectID, value: 12345)
-            string qualifiedKey = $"{prefix}:ProjectID";
-            xmp.Add(qualifiedKey, new XmpValue("12345"));
+            // Add a new custom XMP property using the "prefix:name" key syntax
+            string propertyKey = $"{prefix}:ProjectID";
+            xmp.Add(propertyKey, new XmpValue("12345"));
 
             // Retrieve the property to verify it was added
             string retrievedValue = null;
-            if (xmp.TryGetValue(qualifiedKey, out XmpValue val))
+            if (xmp.TryGetValue(propertyKey, out XmpValue value))
             {
-                retrievedValue = val.ToStringValue();
+                retrievedValue = value.ToStringValue();
             }
-            Console.WriteLine($"Retrieved XMP property: ProjectID = {retrievedValue}");
+            Console.WriteLine($"Retrieved XMP property 'ProjectID': {retrievedValue}");
 
             // Save the PDF with the updated XMP metadata
             xmp.Save(outputPath);
         }
 
-        Console.WriteLine($"PDF with updated metadata saved as '{outputPath}'.");
+        Console.WriteLine($"PDF saved with metadata as '{outputPath}'.");
     }
 }

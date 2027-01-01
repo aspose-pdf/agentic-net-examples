@@ -1,46 +1,45 @@
 // Extract PDF Header Metadata to Text File
 //
-// Loads a PDF using Aspose.Pdf.Facades.PdfFileInfo, reads the Header dictionary, and writes each
-// metadata key‑value pair to a text file.
+// Loads a PDF using Aspose.Pdf.Facades.PdfFileInfo, reads the Header hashtable, and writes each
+// key‑value pair to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
-using System.IO;
 using System.Collections.Generic;
+using System.IO;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "MetadataList.txt";
+        const string inputPdf = "input.pdf";
+        const string outputTxt = "MetadataList.txt";
 
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
         try
         {
-            // Load PDF file information using the Facades API
-            PdfFileInfo pdfInfo = new PdfFileInfo(inputPath);
+            // Load PDF metadata using PdfFileInfo (Facades API)
+            PdfFileInfo info = new PdfFileInfo();
+            info.BindPdf(inputPdf);
 
-            // The Header property is a Dictionary<string,string> (exposes IDictionary<string,string>)
-            IDictionary<string, string> header = pdfInfo.Header;
-
-            // Write each metadata entry to the output text file
-            using (StreamWriter writer = new StreamWriter(outputPath, false))
+            // Write each header entry to the text file
+            using (StreamWriter writer = new StreamWriter(outputTxt, false))
             {
-                foreach (KeyValuePair<string, string> entry in header)
+                // Header is an IDictionary<string,string>
+                foreach (KeyValuePair<string, string> kvp in info.Header)
                 {
-                    writer.WriteLine($"{entry.Key}: {entry.Value}");
+                    writer.WriteLine($"{kvp.Key}: {kvp.Value}");
                 }
             }
 
-            Console.WriteLine($"Metadata successfully written to '{outputPath}'.");
+            Console.WriteLine($"Metadata written to '{outputTxt}'.");
         }
         catch (Exception ex)
         {

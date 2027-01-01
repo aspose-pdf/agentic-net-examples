@@ -1,54 +1,39 @@
-// Add Custom ReviewDate Metadata to PDF and Generate Report
+// Set Custom PDF Metadata and Generate Report
 //
-// Demonstrates how to load a PDF with PdfFileInfo, set a custom metadata entry (ReviewDate), save
-// the updated PDF, and create a text report containing the stored date.
+// Demonstrates loading a PDF with PdfFileInfo, adding or updating a custom metadata entry, saving
+// the modified PDF, and creating a text report containing the metadata value.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;   // PdfFileInfo is in this namespace
-using Aspose.Pdf;          // for PdfFileInfo type (also accessible via Facades)
+using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath  = "input.pdf";
-        const string outputPdfPath = "output.pdf";
-        const string reportPath    = "ReviewDateReport.txt";
-        const string metaKey       = "ReviewDate";
-        const string metaValue     = "2023-12-01";
+        const string inputPdf   = "input.pdf";
+        const string outputPdf  = "output.pdf";
+        const string reportPath = "ReviewDateReport.txt";
+        const string metaKey    = "ReviewDate";
+        const string metaValue  = "2023-12-01";
 
-        // Verify input file exists
-        if (!File.Exists(inputPdfPath))
+        // Verify the source PDF exists
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
+            Console.Error.WriteLine($"File not found: {inputPdf}");
             return;
         }
 
-        try
-        {
-            // Load PDF metadata using PdfFileInfo
-            PdfFileInfo pdfInfo = new PdfFileInfo(inputPdfPath);
+        // Load the PDF, set custom metadata, and save the updated file
+        PdfFileInfo pdfInfo = new PdfFileInfo();
+        pdfInfo.BindPdf(inputPdf);                     // Load the PDF
+        pdfInfo.SetMetaInfo(metaKey, metaValue);       // Add/overwrite custom metadata
+        pdfInfo.Save(outputPdf);                       // Persist changes (can overwrite original if desired)
 
-            // Add or update custom metadata entry
-            pdfInfo.SetMetaInfo(metaKey, metaValue);
-
-            // Save the PDF with the new metadata
-            pdfInfo.Save(outputPdfPath);
-
-            // Retrieve the metadata to confirm and write the report
-            string retrievedValue = pdfInfo.GetMetaInfo(metaKey) ?? string.Empty;
-            File.WriteAllText(reportPath, $"ReviewDate: {retrievedValue}");
-
-            Console.WriteLine($"Metadata '{metaKey}' set to '{retrievedValue}'.");
-            Console.WriteLine($"Updated PDF saved to '{outputPdfPath}'.");
-            Console.WriteLine($"Report written to '{reportPath}'.");
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
+        // Generate a simple text report containing the ReviewDate value
+        File.WriteAllText(reportPath, metaValue);
+        Console.WriteLine($"Metadata '{metaKey}' set to '{metaValue}'. Report written to '{reportPath}'.");
     }
 }

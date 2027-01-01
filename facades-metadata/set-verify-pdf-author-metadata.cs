@@ -1,49 +1,67 @@
-// Set and Verify PDF Author Metadata
+// Set and Verify PDF Author Metadata using PdfFileInfo
 //
-// Demonstrates loading a PDF with PdfFileInfo, setting the Author metadata, saving the modified
-// file, reloading it to verify the Author value, and writing the verification result to a text
-// file.
+// Demonstrates loading a PDF with PdfFileInfo, setting the Author metadata, saving the document,
+// reading the value back, and recording the verification result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
-        const string outputPath = "output.pdf";
-        const string checkFile = "AuthorCheck.txt";
-        const string newAuthor = "John Doe";
+        const string inputPdfPath  = "input.pdf";
+        const string outputPdfPath = "output.pdf";
+        const string checkFilePath = "AuthorCheck.txt";
+        const string newAuthor     = "John Doe";
 
-        // Ensure the source PDF exists
-        if (!File.Exists(inputPath))
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPdfPath}");
             return;
         }
 
-        // Load PDF metadata, set the Author, and save the modified PDF
-        PdfFileInfo pdfInfo = new PdfFileInfo(inputPath);
-        pdfInfo.Author = newAuthor;
-        pdfInfo.Save(outputPath);
-
-        // Reload the saved PDF to verify the Author property
-        PdfFileInfo verifyInfo = new PdfFileInfo(outputPath);
-        string authorValue = verifyInfo.Author ?? string.Empty;
-
-        // Record the verification result in a text file
-        try
+        // -----------------------------------------------------------------
+        // 1. Load the PDF with PdfFileInfo, set the Author metadata and save.
+        // -----------------------------------------------------------------
+        using (PdfFileInfo pdfInfo = new PdfFileInfo())
         {
-            File.WriteAllText(checkFile, $"Author: {authorValue}");
-            Console.WriteLine($"Author verification written to {checkFile}");
+            // Bind the existing PDF file.
+            pdfInfo.BindPdf(inputPdfPath);
+
+            // Set the Author property.
+            pdfInfo.Author = newAuthor;
+
+            // Save the modified PDF to a new file.
+            pdfInfo.Save(outputPdfPath);
         }
-        catch (Exception ex)
+
+        // -----------------------------------------------------------------
+        // 2. Verify that the Author was written correctly.
+        // -----------------------------------------------------------------
+        string verifiedAuthor;
+        using (PdfFileInfo pdfInfo = new PdfFileInfo())
         {
-            Console.Error.WriteLine($"Failed to write verification file: {ex.Message}");
+            pdfInfo.BindPdf(outputPdfPath);
+            verifiedAuthor = pdfInfo.Author;
         }
+
+        bool authorMatches = string.Equals(verifiedAuthor, newAuthor, StringComparison.Ordinal);
+
+        // -----------------------------------------------------------------
+        // 3. Record the verification result in AuthorCheck.txt.
+        // -----------------------------------------------------------------
+        using (StreamWriter writer = new StreamWriter(checkFilePath, false))
+        {
+            writer.WriteLine($"Expected Author: {newAuthor}");
+            writer.WriteLine($"Actual Author  : {verifiedAuthor}");
+            writer.WriteLine($"Verification   : {(authorMatches ? "PASS" : "FAIL")}");
+        }
+
+        Console.WriteLine($"Author verification result written to '{checkFilePath}'.");
     }
 }

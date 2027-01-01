@@ -1,9 +1,9 @@
-// Add XMP Metadata Property to PDF
+// Add Custom XMP Metadata to PDF using PdfXmpMetadata
 //
-// Demonstrates how to bind an existing PDF, register a namespace, add a custom XMP metadata
-// property, and save the updated document using the PdfXmpMetadata facade.
+// Shows how to load a PDF, bind it to a PdfXmpMetadata handler, register a namespace, add a new XMP
+// property, and save the document with the updated metadata.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -17,44 +17,31 @@ class Program
         const string inputPath = "DocumentB.pdf";
         const string outputPath = "DocumentB_Meta.pdf";
 
-        // Verify the source file exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Use the PdfXmpMetadata facade to edit XMP metadata
-        using (var xmp = new PdfXmpMetadata())
+        // Create an XMP metadata handler
+        using (PdfXmpMetadata xmp = new PdfXmpMetadata())
         {
-            // Bind the existing PDF file
+            // Bind the existing PDF document to the XMP handler
             xmp.BindPdf(inputPath);
 
-            // Namespace URI for Dublin Core (dc) elements
-            const string dcNamespace = "http://purl.org/dc/elements/1.1/";
-            const string prefix = "dc";
-            const string propertyName = "creator";
-            const string propertyValue = "John Doe";
+            // Register the Dublin Core namespace (if not already present)
+            const string dcPrefix = "dc";
+            const string dcUri = "http://purl.org/dc/elements/1.1/";
+            xmp.RegisterNamespaceURI(dcPrefix, dcUri);
 
-            // Register the namespace (no‑op if already registered)
-            xmp.RegisterNamespaceURI(prefix, dcNamespace);
-
-            // Build the qualified property key (e.g., "dc:creator")
-            string qualifiedKey = $"{prefix}:{propertyName}";
-
-            // If the property already exists, remove it before adding the new value
-            if (xmp.Contains(qualifiedKey))
-            {
-                xmp.Remove(qualifiedKey);
-            }
-
-            // Add the custom XMP property using XmpValue
-            xmp.Add(qualifiedKey, new XmpValue(propertyValue));
+            // Add a custom XMP property using the registered namespace
+            // The Add method expects an XmpValue instance.
+            xmp.Add($"{dcPrefix}:creator", new XmpValue("John Doe"));
 
             // Save the PDF with the updated XMP metadata
             xmp.Save(outputPath);
         }
 
-        Console.WriteLine($"Metadata updated and saved to '{outputPath}'.");
+        Console.WriteLine($"Metadata added and saved to '{outputPath}'.");
     }
 }

@@ -1,9 +1,9 @@
-// Read PDF XMP Title Metadata and Save to Text File
+// Read XMP Metadata from PDF and Save to Text
 //
-// Demonstrates how to bind XMP metadata to a PDF, retrieve the dc:title property, and write the
-// value to a text file using Aspose.Pdf.
+// The example demonstrates how to bind XMP metadata to a PDF, retrieve a specific metadata property
+// (e.g., the title), and write the extracted value to a text file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +15,7 @@ class Program
     static void Main()
     {
         const string pdfPath = "ReportB.pdf";
-        const string outputPath = "ReportB_Meta.txt";
+        const string txtPath = "ReportB_Meta.txt";
 
         if (!File.Exists(pdfPath))
         {
@@ -23,22 +23,22 @@ class Program
             return;
         }
 
-        // Bind XMP metadata to the PDF and retrieve a property
+        // Bind XMP metadata to the PDF
         using (PdfXmpMetadata xmp = new PdfXmpMetadata())
         {
             xmp.BindPdf(pdfPath);
 
-            // Retrieve the title (dc:title) using TryGetValue
+            // Retrieve a metadata property (e.g., the title) using TryGetValue
             string title = string.Empty;
             if (xmp.TryGetValue("dc:title", out XmpValue value))
             {
-                title = value.ToStringValue();
+                title = value?.ToStringValue() ?? string.Empty;
             }
 
             // Write the retrieved value to a text file
-            File.WriteAllText(outputPath, title);
+            File.WriteAllText(txtPath, title);
         }
 
-        Console.WriteLine($"Metadata written to '{outputPath}'.");
+        Console.WriteLine($"Metadata written to '{txtPath}'.");
     }
 }

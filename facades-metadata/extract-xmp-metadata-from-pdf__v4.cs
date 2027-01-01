@@ -1,10 +1,9 @@
-// Extract XMP Metadata from PDF
+// Extract PDF XMP Metadata to Text File
 //
-// The example opens a PDF, binds it to a PdfXmpMetadata object, reads the XMP packet, parses the
-// XML and writes selected metadata fields (title, creator, description, keywords, creator tool) to
-// a text file.
+// Shows how to bind a PDF with PdfXmpMetadata, retrieve the XMP packet, parse selected XMP fields,
+// and write them to a plain‑text metadata file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades metadata), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades metadata), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -18,56 +17,75 @@ class Program
     static void Main()
     {
         const string pdfPath = "input.pdf";
-        const string metadataOutputPath = "metadata.txt";
+        const string metadataPath = "metadata.txt";
 
         if (!File.Exists(pdfPath))
         {
-            Console.Error.WriteLine($"PDF file not found: {pdfPath}");
+            Console.Error.WriteLine($"File not found: {pdfPath}");
             return;
         }
 
-        // Bind the PDF to the XMP metadata handler
-        PdfXmpMetadata xmp = new PdfXmpMetadata();
-        xmp.BindPdf(pdfPath);
-
-        // Retrieve the raw XMP packet as a byte array and convert it to a UTF‑8 string
-        byte[] xmpBytes = xmp.GetXmpMetadata();
-        string xmpXml = Encoding.UTF8.GetString(xmpBytes);
-
-        // Parse the XML
-        XDocument xmpDoc = XDocument.Parse(xmpXml);
-
-        // Helper to fetch a value from a given namespace and element name
-        string GetValue(string ns, string localName)
+        try
         {
-            XNamespace nsUri = ns;
-            var element = xmpDoc.Root?.Descendants(nsUri + localName).FirstOrDefault();
-            return element?.Value ?? string.Empty;
+            // Bind the PDF to a PdfXmpMetadata facade
+            using (var xmp = new PdfXmpMetadata())
+            {
+                xmp.BindPdf(pdfPath);
+
+                // Retrieve the raw XMP packet and parse it as XML
+                byte[] packet = xmp.GetXmpMetadata();
+                // The packet may contain leading/trailing nulls or BOM – trim them
+                string xml = Encoding.UTF8.GetString(packet)
+                                 .Trim('\0', '\uFEFF', ' ', '\r', '\n');
+                var doc = XDocument.Parse(xml);
+
+                // Helper to read a value by its qualified name (e.g., "dc:title")
+                string GetValue(string qualifiedName)
+                {
+                    // Split prefix and local name
+                    var parts = qualifiedName.Split(':');
+                    if (parts.Length != 2) return string.Empty;
+                    string localName = parts[1];
+
+                    // Find the first element with the matching local name (ignoring namespace)
+                    var element = doc.Descendants()
+                                     .FirstOrDefault(e => e.Name.LocalName.Equals(localName, StringComparison.OrdinalIgnoreCase));
+                    if (element == null) return string.Empty;
+
+                    // If the element contains child elements (e.g., an rdf:Alt for title), concatenate their values
+                    if (element.HasElements)
+                    {
+                        // Join all leaf values with a comma
+                        var leafValues = element.Descendants()
+                                                .Where(le => !le.HasElements)
+                                                .Select(le => le.Value.Trim())
+                                                .Where(v => !string.IsNullOrEmpty(v));
+                        return string.Join(", ", leafValues);
+                    }
+                    return element.Value.Trim();
+                }
+
+                // Retrieve selected XMP properties
+                string title      = GetValue("dc:title");
+                string creator    = GetValue("dc:creator");
+                string producer   = GetValue("pdf:Producer");
+                string createDate = GetValue("xmp:CreateDate");
+
+                // Write the extracted metadata to a plain‑text file
+                using (var writer = new StreamWriter(metadataPath, false))
+                {
+                    writer.WriteLine($"Title: {title}");
+                    writer.WriteLine($"Creator: {creator}");
+                    writer.WriteLine($"Producer: {producer}");
+                    writer.WriteLine($"CreateDate: {createDate}");
+                }
+
+                Console.WriteLine($"Metadata extracted to '{metadataPath}'.");
+            }
         }
-
-        // Common XMP namespaces
-        const string dc = "http://purl.org/dc/elements/1.1/";
-        const string xmpNs = "http://ns.adobe.com/xap/1.0/";
-        const string pdfNs = "http://ns.adobe.com/pdf/1.3/";
-
-        // Retrieve specific fields
-        string title = GetValue(dc, "title");
-        string creator = GetValue(dc, "creator");
-        string description = GetValue(dc, "description");
-        string keywords = GetValue(pdfNs, "Keywords");
-        string creatorTool = GetValue(xmpNs, "CreatorTool");
-
-        // Build the output content
-        StringBuilder sb = new StringBuilder();
-        sb.AppendLine($"Title: {title}");
-        sb.AppendLine($"Creator: {creator}");
-        sb.AppendLine($"Description: {description}");
-        sb.AppendLine($"Keywords: {keywords}");
-        sb.AppendLine($"CreatorTool: {creatorTool}");
-
-        // Write metadata to a file
-        File.WriteAllText(metadataOutputPath, sb.ToString());
-
-        Console.WriteLine($"Metadata extracted to '{metadataOutputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }
