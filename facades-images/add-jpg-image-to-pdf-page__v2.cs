@@ -1,9 +1,9 @@
-// Add JPG Image to Specific PDF Page Using PdfFileMend
+// Add JPG Image to a Specific PDF Page with PdfFileMend
 //
-// Demonstrates how to bind an existing PDF with PdfFileMend, insert a JPG image onto page 19 at
-// specified coordinates, and save the modified document.
+// Demonstrates how to bind an existing PDF, insert a JPG image onto page 19 at given coordinates,
+// and save the modified document using Aspose.Pdf.Facades.PdfFileMend.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades images), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,45 +13,41 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";   // source PDF
-        const string imagePath = "image.jpg";     // JPG to insert
-        const string outputPdfPath = "output.pdf"; // result PDF
+        const string inputPdf  = "input.pdf";
+        const string imageJpg  = "image.jpg";
+        const string outputPdf = "output.pdf";
+        const int    pageNum   = 19;
+        const float  xPos      = 400f;
+        const float  yPos      = 400f;
+        // Define the size of the inserted image (you can adjust as needed).
+        const float  imgWidth  = 200f;
+        const float  imgHeight = 200f;
 
-        // Verify required files exist
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Source PDF not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
             return;
         }
-        if (!File.Exists(imagePath))
+
+        if (!File.Exists(imageJpg))
         {
-            Console.Error.WriteLine($"Image file not found: {imagePath}");
+            Console.Error.WriteLine($"Image file not found: {imageJpg}");
             return;
         }
 
-        // PdfFileMend does NOT implement IDisposable – do NOT wrap in using
+        // PdfFileMend does not implement IDisposable, so no using block is required.
         PdfFileMend mend = new PdfFileMend();
 
-        // Bind the existing PDF document
-        mend.BindPdf(inputPdfPath);
+        // Load (bind) the source PDF.
+        mend.BindPdf(inputPdf);
 
-        // Add the JPG image to page 19.
-        // Coordinates are specified as lower‑left (llx, lly) and upper‑right (urx, ury).
-        // Here the image lower‑left corner is placed at (400,400) and its size is set to 200×200.
-        float llx = 400f;
-        float lly = 400f;
-        float urx = 600f; // llx + width (200)
-        float ury = 600f; // lly + height (200)
+        // Add the JPG image to page 19 at coordinates (400,400).
+        // Use the overload that takes an int[] of page numbers and also requires width and height.
+        mend.AddImage(imageJpg, new int[] { pageNum }, xPos, yPos, imgWidth, imgHeight);
 
-        // AddImage expects a Stream for the image and float values for the rectangle.
-        using (FileStream imgStream = File.OpenRead(imagePath))
-        {
-            mend.AddImage(imgStream, 19, llx, lly, urx, ury);
-        }
+        // Save the modified PDF.
+        mend.Save(outputPdf);
 
-        // Save the modified PDF
-        mend.Save(outputPdfPath);
-
-        Console.WriteLine($"Image added and PDF saved to '{outputPdfPath}'.");
+        Console.WriteLine($"Image added and PDF saved to '{outputPdf}'.");
     }
 }

@@ -8,7 +8,7 @@ parent: ../agents.md
 
 # AGENTS - facades-images
 
-> **Facades images** in PDF using C# / .NET -- **37** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+> **Facades images** in PDF using C# / .NET -- **36** verified, compile-tested examples for **Aspose.PDF for .NET** 26.12.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
 
 ## Persona
 
@@ -23,17 +23,16 @@ See the root [agents.md](../agents.md) for repository-wide conventions and bound
 
 ## Required Namespaces
 
-- `using Aspose.Pdf.Facades;` (35/37 files) ← category-specific
-- `using Aspose.Pdf;` (18/37 files)
-- `using Aspose.Pdf.Devices;` (5/37 files)
-- `using Aspose.Pdf.Text;` (1/37 files)
-- `using System;` (37/37 files)
-- `using System.IO;` (37/37 files)
-- `using System.Drawing;` (4/37 files)
-- `using System.Drawing.Imaging;` (3/37 files)
-- `using System.Collections.Generic;` (1/37 files)
-- `using System.Linq;` (1/37 files)
-- `using System.Text;` (1/37 files)
+- `using Aspose.Pdf.Facades;` (35/36 files) ← category-specific
+- `using Aspose.Pdf;` (15/36 files)
+- `using Aspose.Pdf.Devices;` (5/36 files)
+- `using Aspose.Pdf.Drawing;` (2/36 files)
+- `using Aspose.Pdf.Text;` (2/36 files)
+- `using System;` (36/36 files)
+- `using System.IO;` (36/36 files)
+- `using System.Drawing.Imaging;` (5/36 files)
+- `using System.Drawing;` (1/36 files)
+- `using System.Text;` (1/36 files)
 
 ## Common Code Pattern
 
@@ -50,40 +49,40 @@ tool.Save("output.pdf");
 
 | File | Title | Key APIs | Description |
 |------|-------|----------|-------------|
-| [add-and-replace-image-in-pdf](./add-and-replace-image-in-pdf.cs) | Add and Replace Image in PDF using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Shows how to bind a PDF, add an image at specific page coordinates, and replace it by adding anot... |
-| [add-bmp-image-to-pdf-page](./add-bmp-image-to-pdf-page.cs) | Add BMP Image to Specific PDF Page using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Demonstrates how to bind an existing PDF, insert a BMP image onto page 16 at coordinates (50,50) ... |
-| [add-gif-image-to-pdf-page](./add-gif-image-to-pdf-page.cs) | Add GIF Image to Specific PDF Page using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Demonstrates binding an existing PDF, inserting a GIF image onto page 17 at given coordinates, an... |
-| [add-gif-image-to-pdf-page__v2](./add-gif-image-to-pdf-page__v2.cs) | Add GIF Image to Specific PDF Page using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Shows how to bind an existing PDF, insert a GIF image onto page 44 at coordinates (180,180) with ... |
-| [add-image-and-caption-to-pdf-page](./add-image-and-caption-to-pdf-page.cs) | Add Image and Caption to Specific PDF Page | `PdfFileMend`, `BindPdf`, `AddImage` | Shows how to bind an existing PDF, insert an image on page 11 at given coordinates, add formatted... |
-| [add-image-and-text-overlay-to-pdf-page](./add-image-and-text-overlay-to-pdf-page.cs) | Add Image and Text Overlay to PDF Page with PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Shows how to bind an existing PDF, place an image on page 33 at (250,250) and add formatted text ... |
-| [add-image-to-pdf-page-using-pdffilemend](./add-image-to-pdf-page-using-pdffilemend.cs) | Add Image to Specific PDF Page Using PdfFileMend | `Document`, `PdfFileMend`, `BindPdf` | Demonstrates loading a PDF, binding it to PdfFileMend, adding an image to page 2 at coordinates (... |
-| [add-image-to-pdf-page-using-pdffilemend__v2](./add-image-to-pdf-page-using-pdffilemend__v2.cs) | Add Image to Specific PDF Page Using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Demonstrates loading a PDF, inserting an image onto page six with PdfFileMend while specifying a ... |
-| [add-image-to-specific-page-using-pdffilemend](./add-image-to-specific-page-using-pdffilemend.cs) | Add Image to Specific Page Using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Demonstrates how to bind an existing PDF, insert an image into a defined rectangle on page 27, an... |
-| [add-image-to-specific-pdf-page](./add-image-to-specific-pdf-page.cs) | Add Image to Specific PDF Page Using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Demonstrates binding an existing PDF with PdfFileMend, inserting an image into a defined rectangl... |
-| [add-jpg-image-to-pdf-page](./add-jpg-image-to-pdf-page.cs) | Add JPG Image to Specific PDF Page Using PdfFileMend | `PdfFileMend`, `Document`, `BindPdf` | Shows how to bind an existing PDF with PdfFileMend, insert a JPG image onto page two at given coo... |
-| [add-jpg-image-to-pdf-page__v2](./add-jpg-image-to-pdf-page__v2.cs) | Add JPG Image to Specific PDF Page Using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Demonstrates how to bind an existing PDF with PdfFileMend, insert a JPG image onto page 19 at spe... |
-| [add-jpg-image-to-pdf-page__v3](./add-jpg-image-to-pdf-page__v3.cs) | Add JPG Image to Specific PDF Page using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Demonstrates how to bind an existing PDF, insert a JPG image onto page 25 at coordinates (250,250... |
-| [add-multiple-images-to-pdf-pages](./add-multiple-images-to-pdf-pages.cs) | Add Multiple Images to Specific PDF Pages using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Demonstrates binding an existing PDF, inserting different images onto separate pages at specified... |
-| [add-png-image-to-first-page-pdf](./add-png-image-to-first-page-pdf.cs) | Add PNG Image to First Page of PDF using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Demonstrates binding an existing PDF, inserting a PNG image from a stream onto page 1 within a sp... |
-| [add-png-image-to-pdf-page__v2](./add-png-image-to-pdf-page__v2.cs) | Add PNG Image to a Specific PDF Page with PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Demonstrates how to bind an existing PDF, insert a PNG image onto page 18 at given coordinates, a... |
-| [add-png-image-to-specific-pdf-page](./add-png-image-to-specific-pdf-page.cs) | Add PNG Image to Specific PDF Page Using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Demonstrates binding an existing PDF, inserting a PNG image from a memory stream onto page 24 at ... |
-| [add-scaled-image-to-pdf-page](./add-scaled-image-to-pdf-page.cs) | Add Scaled Image to Specific PDF Page | `Document`, `PdfFileMend`, `BindPdf` | Demonstrates loading a PDF, inserting an image onto page four with custom width and height using ... |
-| [bind-pdf-convert-first-page-to-png](./bind-pdf-convert-first-page-to-png.cs) | Bind PDF and Convert First Page to PNG | `PdfFileMend`, `BindPdf`, `Save` | Shows how to linearize a PDF using PdfFileMend and then render its first page as a PNG image with... |
-| [convert-pdf-page-41-to-bmp](./convert-pdf-page-41-to-bmp.cs) | Convert PDF Page 41 to BMP using PdfConverter | `PdfConverter`, `BindPdf`, `StartPage` | Shows how to bind a PDF with Aspose.Pdf.Facades.PdfConverter, render page 41 to a TIFF at 150 DPI... |
-| [convert-pdf-pages-to-png__v12](./convert-pdf-pages-to-png__v12.cs) | Convert Specific PDF Pages to PNG Images | `Document`, `PngDevice`, `Resolution` | Demonstrates loading a PDF with Aspose.Pdf, extracting pages 42 and 43, and saving each as a sepa... |
-| [convert-pdf-to-multi-page-tiff__v7](./convert-pdf-to-multi-page-tiff__v7.cs) | Convert PDF to Multi‑Page TIFF | `Document`, `Resolution`, `TiffSettings` | Demonstrates how to bind a PDF document, configure resolution and TIFF settings, and render the e... |
-| [extract-image-add-to-pdf-page](./extract-image-add-to-pdf-page.cs) | Extract Image and Add to Specific PDF Page | `PdfExtractor`, `BindPdf`, `ExtractImage` | Demonstrates how to extract the first image from a PDF using PdfExtractor and then insert that im... |
-| [extract-images-from-pdf__v16](./extract-images-from-pdf__v16.cs) | Extract Images from PDF using PdfExtractor | `PdfExtractor`, `BindPdf`, `ExtractImage` | Shows how to bind a PDF with Aspose.Pdf.Facades.PdfExtractor, extract all embedded images, and sa... |
-| [extract-images-pdf-csv-manifest__v2](./extract-images-pdf-csv-manifest__v2.cs) | Extract PDF Images and Generate CSV Manifest with PdfFileMen... | `PdfFileMend`, `BindPdf`, `Document` | The example binds a PDF using PdfFileMend, iterates through each page to extract embedded images,... |
-| [insert-image-into-pdf-using-pdffilemend](./insert-image-into-pdf-using-pdffilemend.cs) | Insert Image into PDF using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Demonstrates how to bind an existing PDF, insert an image onto a specific page using PdfFileMend,... |
+| [add-and-replace-image-in-pdf](./add-and-replace-image-in-pdf.cs) | Add and Replace Image in PDF using PdfFileMend and PdfConten... | `PdfFileMend`, `BindPdf`, `AddImage` | Shows how to bind a PDF, insert an image at specific page coordinates with PdfFileMend, then repl... |
+| [add-bmp-image-to-pdf-page](./add-bmp-image-to-pdf-page.cs) | Add BMP Image to Specific PDF Page using PdfFileMend | `PdfFileMend`, `Document`, `BindPdf` | Demonstrates binding a PDF with PdfFileMend, inserting a BMP image onto page 16 at coordinates (5... |
+| [add-gif-image-to-pdf-page](./add-gif-image-to-pdf-page.cs) | Add GIF Image to Specific PDF Page using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Demonstrates binding an existing PDF with PdfFileMend, inserting a GIF image onto page 17 at give... |
+| [add-gif-image-to-pdf-page__v2](./add-gif-image-to-pdf-page__v2.cs) | Add GIF Image to Specific PDF Page Using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Demonstrates how to bind an existing PDF, insert a GIF image from a stream onto page 44 at given ... |
+| [add-image-and-caption-to-pdf-page](./add-image-and-caption-to-pdf-page.cs) | Add Image and Caption to Specific PDF Page | `PdfFileMend`, `BindPdf`, `AddImage` | Shows how to bind an existing PDF with PdfFileMend, insert an image on page 11 at (250,250), add ... |
+| [add-image-and-text-overlay-to-pdf-page](./add-image-and-text-overlay-to-pdf-page.cs) | Add Image and Formatted Text Overlay to Specific PDF Page | `PdfFileMend`, `BindPdf`, `AddImage` | Shows how to bind an existing PDF with PdfFileMend, place an image on page 33 at (250,250), overl... |
+| [add-image-to-pdf-page-using-pdffilemend](./add-image-to-pdf-page-using-pdffilemend.cs) | Add Image to Specific PDF Page | `PdfFileMend`, `BindPdf`, `AddImage` | Demonstrates loading a PDF, inserting an image onto page two at given coordinates using PdfFileMe... |
+| [add-image-to-pdf-page-using-pdffilemend__v2](./add-image-to-pdf-page-using-pdffilemend__v2.cs) | Add Image to Specific PDF Page Preserving Aspect Ratio | `Document`, `PdfFileMend`, `BindPdf` | Shows how to load a PDF, compute an image's height to maintain its original aspect ratio, and ins... |
+| [add-image-to-specific-page-using-pdffilemend](./add-image-to-specific-page-using-pdffilemend.cs) | Add Image to Specific PDF Page Using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Shows how to bind an existing PDF, insert an image into a rectangle on page 27, and save the upda... |
+| [add-image-to-specific-pdf-page](./add-image-to-specific-pdf-page.cs) | Add Image to Specific PDF Page Using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Demonstrates how to bind an existing PDF with PdfFileMend, insert an image into a defined rectang... |
+| [add-jpg-image-to-pdf-page](./add-jpg-image-to-pdf-page.cs) | Add JPG Image to Specific PDF Page using PdfFileMend | `PdfFileMend`, `Document`, `BindPdf` | Demonstrates how to bind an existing PDF with PdfFileMend, insert a JPG image onto page two at gi... |
+| [add-jpg-image-to-pdf-page__v2](./add-jpg-image-to-pdf-page__v2.cs) | Add JPG Image to a Specific PDF Page with PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Demonstrates how to bind an existing PDF, insert a JPG image onto page 19 at given coordinates, a... |
+| [add-jpg-image-to-pdf-page__v3](./add-jpg-image-to-pdf-page__v3.cs) | Add JPG Image to Specific PDF Page Using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Shows how to bind an existing PDF with PdfFileMend, insert a JPG image onto page 25 at given coor... |
+| [add-multiple-images-to-pdf-pages](./add-multiple-images-to-pdf-pages.cs) | Add Multiple Images to Specific PDF Pages Using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Shows how to bind an existing PDF, insert several images at defined coordinates on different page... |
+| [add-png-image-to-first-page-pdf](./add-png-image-to-first-page-pdf.cs) | Add PNG Image to First Page of PDF using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Demonstrates binding an existing PDF, inserting a PNG image from a stream onto page 1 within a de... |
+| [add-png-image-to-pdf-page__v2](./add-png-image-to-pdf-page__v2.cs) | Add PNG Image to a Specific PDF Page with PdfFileMend | `PdfFileMend`, `Document`, `BindPdf` | Demonstrates how to bind an existing PDF using PdfFileMend, insert a PNG image onto page 18 at co... |
+| [add-png-image-to-specific-pdf-page](./add-png-image-to-specific-pdf-page.cs) | Add PNG Image to Specific PDF Page Using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Shows how to bind an existing PDF with PdfFileMend, insert a PNG image from a memory stream onto ... |
+| [add-scaled-image-to-pdf-page](./add-scaled-image-to-pdf-page.cs) | Add Image to Specific PDF Page Using PdfFileMend | `Document`, `PdfFileMend`, `BindPdf` | Loads a PDF, binds it to PdfFileMend, adds an image to page 4 with scaled width and height, and s... |
+| [bind-pdf-convert-first-page-to-png](./bind-pdf-convert-first-page-to-png.cs) | Bind PDF and Export First Page as PNG | `BindPdf`, `Save`, `BindPdf` | Demonstrates how to bind a PDF using PdfFileMend, then convert its first page to a PNG image with... |
+| [convert-pdf-page-41-to-bmp](./convert-pdf-page-41-to-bmp.cs) | Bind PDF and Convert Page 41 to BMP | `PdfFileMend`, `Document`, `Substitutions` | Shows how to bind a PDF with PdfFileMend, optionally substitute fonts, and render a specific page... |
+| [convert-pdf-pages-to-png__v12](./convert-pdf-pages-to-png__v12.cs) | Convert Specific PDF Pages to PNG Using PdfFileMend and PdfC... | `PdfFileMend`, `PdfConverter`, `BindPdf` | Shows how to bind a PDF with PdfFileMend and then convert pages 42 and 43 into separate PNG image... |
+| [convert-pdf-to-multi-page-tiff__v7](./convert-pdf-to-multi-page-tiff__v7.cs) | Convert PDF to Multi‑Page TIFF using PdfFileMend | `BindPdf`, `Document`, `BindPdf` | Shows how to bind a PDF with PdfFileMend and then convert the entire document into a multi‑page T... |
+| [extract-image-add-to-pdf-page](./extract-image-add-to-pdf-page.cs) | Extract an Image and Insert It on a Specific PDF Page | `PdfExtractor`, `BindPdf`, `ExtractImage` | Demonstrates how to use Aspose.Pdf.Facades to extract the first image from a PDF and then add tha... |
+| [extract-images-from-pdf__v16](./extract-images-from-pdf__v16.cs) | Extract Images from PDF using PdfExtractor | `PdfExtractor`, `BindPdf`, `ExtractImage` | Shows how to bind a PDF with Aspose.Pdf.Facades.PdfExtractor, iterate through all embedded images... |
+| [extract-images-pdf-csv-manifest__v2](./extract-images-pdf-csv-manifest__v2.cs) | Extract Images from PDF and Create CSV Manifest | `Document`, `Page`, `Resources` | Shows how to load a PDF with Aspose.Pdf, extract each page's images to PNG files, and generate a ... |
+| [insert-image-into-pdf-using-pdffilemend](./insert-image-into-pdf-using-pdffilemend.cs) | Insert Image into PDF using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Shows how to bind an existing PDF, add an image to a specific page, and save the modified documen... |
 | [insert-image-into-pdf-using-pdffilemend__v2](./insert-image-into-pdf-using-pdffilemend__v2.cs) | Insert Image into PDF using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Demonstrates loading a PDF, inserting an image at specific coordinates with PdfFileMend, and savi... |
-| [insert-multiple-images-into-pdf](./insert-multiple-images-into-pdf.cs) | Insert Multiple Images into PDF Using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Shows how to bind an existing PDF, add images to specific pages at defined coordinates, and save ... |
-| [overlay-gif-on-png-background-pdf](./overlay-gif-on-png-background-pdf.cs) | Overlay GIF on PNG Background in PDF using PdfFileMend | `PdfFileMend`, `CompositingParameters`, `BlendMode` | Demonstrates how to bind an existing PDF, add a PNG as a background on page three, and overlay a ... |
-| [overlay-png-on-pdf-page](./overlay-png-on-pdf-page.cs) | Overlay PNG on Specific PDF Page Using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Demonstrates binding an existing PDF with PdfFileMend, creating compositing parameters, and overl... |
-| ... | | | *and 7 more files* |
+| [insert-multiple-images-into-pdf](./insert-multiple-images-into-pdf.cs) | Insert Multiple Images into PDF using PdfFileMend | `PdfFileMend`, `BindPdf`, `AddImage` | Shows how to bind an existing PDF, add several images to specific pages with coordinates, and sav... |
+| [overlay-gif-on-png-background-pdf](./overlay-gif-on-png-background-pdf.cs) | Overlay GIF on PNG Using PdfFileMend (Page 3) | `Document`, `Page`, `PdfFileMend` | Demonstrates how to bind a PDF with PdfFileMend, add a full‑page PNG as a background, and overlay... |
+| [overlay-png-on-pdf-page](./overlay-png-on-pdf-page.cs) | Overlay PNG on PDF Page Using CompositingParameters | `PdfFileMend`, `BindPdf`, `AddImage` | Shows how to bind an existing PDF with PdfFileMend, overlay a PNG image onto a specific page usin... |
+| ... | | | *and 6 more files* |
 
 ## Category Statistics
-- Total examples: 37
+- Total examples: 36
 
 ## Category-Specific Tips
 
@@ -125,5 +124,5 @@ tool.Save("output.pdf");
 - Review code examples in this folder for facades-images patterns
 
 <!-- AUTOGENERATED:START -->
-Updated: 2026-11-28 | Run: `20261128_020000_8f409b`
+Updated: 2026-12-31 | Run: `20261231_181553_c0dae8`
 <!-- AUTOGENERATED:END -->

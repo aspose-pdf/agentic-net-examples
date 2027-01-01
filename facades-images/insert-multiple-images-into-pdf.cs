@@ -1,9 +1,9 @@
-// Insert Multiple Images into PDF Using PdfFileMend
+// Insert Multiple Images into PDF using PdfFileMend
 //
-// Shows how to bind an existing PDF, add images to specific pages at defined coordinates, and save
-// the modified document using Aspose.Pdf's PdfFileMend facade.
+// Shows how to bind an existing PDF, add several images to specific pages with coordinates, and
+// save the modified document using Aspose.Pdf.Facades.PdfFileMend.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades images), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,43 +22,35 @@ class Program
             return;
         }
 
-        // PdfFileMend does not implement IDisposable, so no using block is needed
-        PdfFileMend mend = new PdfFileMend();
-
-        // Bind the source PDF
+        // PdfFileMend does not implement IDisposable, so we instantiate it directly.
+        var mend = new PdfFileMend();
         mend.BindPdf(sourcePath);
 
-        // Insert images on different pages
-        InsertImageIfExists(mend, "image1.jpg", 1, 100, 500, 300, 700);
-        InsertImageIfExists(mend, "image2.png", 2, 50, 400, 250, 600);
-        InsertImageIfExists(mend, "image3.tif", 3, 150, 200, 350, 400);
-
-        // Save the modified PDF
-        mend.Save(outputPath);
-
-        Console.WriteLine($"Images inserted and saved to '{outputPath}'.");
-    }
-
-    static void InsertImageIfExists(PdfFileMend mend, string imagePath, int pageNumber,
-                                    double llx, double lly, double urx, double ury)
-    {
-        if (!File.Exists(imagePath))
+        // Add images to specific pages. The AddImage method expects the page number and the
+        // lower‑left (llx, lly) and upper‑right (urx, ury) coordinates of the rectangle where
+        // the image will be placed. Here we calculate the upper‑right coordinates from the
+        // desired width and height.
+        try
         {
-            Console.Error.WriteLine($"Image not found: {imagePath} (skipped)");
+            // image1: width = 200, height = 150
+            mend.AddImage("image1.jpg", 1, 100f, 500f, 100f + 200f, 500f + 150f);
+
+            // image2: width = 300, height = 200
+            mend.AddImage("image2.png", 2, 50f, 400f, 50f + 300f, 400f + 200f);
+
+            // image3: width = 250, height = 250
+            mend.AddImage("image3.tif", 3, 150f, 250f, 150f + 250f, 250f + 250f);
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error inserting images: {ex.Message}");
             return;
         }
 
-        // PdfFileMend.AddImage expects a Stream for the image, a single int page number,
-        // and float coordinates.
-        using (FileStream imgStream = File.OpenRead(imagePath))
-        {
-            mend.AddImage(
-                imgStream,
-                pageNumber,
-                (float)llx,
-                (float)lly,
-                (float)urx,
-                (float)ury);
-        }
+        // Save the modified PDF and release resources.
+        mend.Save(outputPath);
+        mend.Close();
+
+        Console.WriteLine($"Images inserted and saved to '{outputPath}'.");
     }
 }

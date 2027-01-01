@@ -1,9 +1,9 @@
-// Add and Replace Image in PDF using PdfFileMend
+// Add and Replace Image in PDF using PdfFileMend and PdfContentEditor
 //
-// Shows how to bind a PDF, add an image at specific page coordinates, and replace it by adding
-// another image at the same location using Aspose.Pdf.Facades.PdfFileMend.
+// Shows how to bind a PDF, insert an image at specific page coordinates with PdfFileMend, then
+// replace that image at the same location using PdfContentEditor, and finally save the updated PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades images), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,15 +13,17 @@ class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputPdf = "output.pdf";
+        // Input and output file paths
+        const string inputPdfPath = "input.pdf";
+        const string outputPdfPath = "output.pdf";
         const string imagePath = "image.png";
-        const string replacementImagePath = "image.png"; // use same file for demo or a different one
+        // (Optional) second image to demonstrate replacement – can be the same file
+        const string replacementImagePath = "image.png";
 
-        // Verify required files exist
-        if (!File.Exists(inputPdf))
+        // Verify that required files exist
+        if (!File.Exists(inputPdfPath))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
             return;
         }
         if (!File.Exists(imagePath))
@@ -35,31 +37,50 @@ class Program
             return;
         }
 
-        // PdfFileMend does NOT implement IDisposable, so we instantiate it directly
-        var mend = new PdfFileMend();
-        mend.BindPdf(inputPdf);
+        try
+        {
+            // -----------------------------------------------------------------
+            // 1. Add the original image to the PDF using PdfFileMend
+            // -----------------------------------------------------------------
+            var mend = new PdfFileMend();
+            mend.BindPdf(inputPdfPath);
 
-        // Page number is 1‑based (Aspose.Pdf uses 1‑based indexing)
-        int pageNumber = 1;
+            // Page number and rectangle coordinates (float values, points)
+            int pageNumber = 1;
+            float llx = 100f; // lower‑left X
+            float lly = 500f; // lower‑left Y
+            float urx = 300f; // upper‑right X
+            float ury = 700f; // upper‑right Y
 
-        // Define image placement rectangle (lower‑left and upper‑right coordinates) as floats
-        float llx = 100f; // lower‑left X
-        float lly = 500f; // lower‑left Y
-        float urx = 300f; // upper‑right X
-        float ury = 700f; // upper‑right Y
+            // AddImage(string path, int page, float llx, float lly, float urx, float ury)
+            mend.AddImage(imagePath, pageNumber, llx, lly, urx, ury);
 
-        // Add the first image at the specified location
-        // PdfFileMend provides an overload that accepts a file path directly
-        mend.AddImage(imagePath, pageNumber, llx, lly, urx, ury);
+            // Save to a temporary file that will be used for the replacement step
+            const string tempPdfPath = "temp_intermediate.pdf";
+            mend.Save(tempPdfPath);
+            mend.Close();
 
-        // "Replace" the image by adding another one at the same coordinates.
-        // The new image is drawn on top of the previous one, effectively replacing it.
-        mend.AddImage(replacementImagePath, pageNumber, llx, lly, urx, ury);
+            // -----------------------------------------------------------------
+            // 2. Replace the image at the same location using PdfContentEditor
+            //    ReplaceImage works by image index on the page (1‑based). Since we
+            //    added only one image, its index is 1.
+            // -----------------------------------------------------------------
+            var editor = new PdfContentEditor();
+            editor.BindPdf(tempPdfPath);
+            // ReplaceImage(pageNumber, imageIndex, newImagePath)
+            editor.ReplaceImage(pageNumber, 1, replacementImagePath);
+            editor.Save(outputPdfPath);
+            editor.Close();
 
-        // Save the modified PDF
-        mend.Save(outputPdf);
-        mend.Close(); // optional – releases internal resources
+            // Clean up the intermediate file (optional)
+            if (File.Exists(tempPdfPath))
+                File.Delete(tempPdfPath);
 
-        Console.WriteLine($"Modified PDF saved to '{outputPdf}'.");
+            Console.WriteLine($"PDF successfully processed and saved to '{outputPdfPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

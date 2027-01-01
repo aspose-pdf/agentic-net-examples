@@ -1,9 +1,9 @@
-// Remove Image from Specific PDF Page Using PdfContentEditor
+// Remove Specific Image from PDF Using PdfContentEditor
 //
-// Demonstrates how to bind a PDF, delete an image located at given coordinates on page 40, and save
-// the cleaned document using Aspose.Pdf's PdfContentEditor.
+// Shows how to bind a PDF with PdfContentEditor, delete an image located at given coordinates on a
+// particular page, and save the cleaned document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades images), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,20 +23,18 @@ class Program
             return;
         }
 
-        // Create PdfContentEditor (does not implement IDisposable)
-        PdfContentEditor editor = new PdfContentEditor();
+        // PdfContentEditor does not implement IDisposable, so we instantiate it directly.
+        var editor = new PdfContentEditor();
 
-        // Bind the source PDF file
+        // Load (bind) the PDF document.
         editor.BindPdf(inputPath);
 
-        // Define a rectangle around the image location (350,350) to (360,360)
-        // DeleteImage expects an int[] with four coordinates: left, bottom, right, top
-        int[] rect = new int[] { 350, 350, 360, 360 };
+        // Remove the image located on page 40.
+        // DeleteImage expects a page number and an int[] that defines the image bounds: [llx, lly, urx, ury].
+        int[] imageRect = new int[] { 350, 350, 360, 360 }; // left‑lower‑x, left‑lower‑y, upper‑right‑x, upper‑right‑y
+        editor.DeleteImage(40, imageRect);
 
-        // Delete the image on page 40 that intersects the rectangle
-        editor.DeleteImage(40, rect);
-
-        // Save the modified PDF to a new file
+        // Save the cleaned PDF.
         editor.Save(outputPath);
 
         Console.WriteLine($"Image removed and saved to '{outputPath}'.");

@@ -1,12 +1,13 @@
 // Insert Image into PDF using PdfFileMend
 //
 // Demonstrates loading a PDF, inserting an image at specific coordinates with PdfFileMend, and
-// saving the modified document.
+// saving the modified PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades images), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -14,45 +15,51 @@ class Program
     static void Main()
     {
         const string inputPdf  = "input.pdf";
-        const string imagePath = "logo.png";
+        const string imagePath = "image.jpg";
         const string outputPdf = "output.pdf";
 
+        // Verify that the source PDF and image exist
         if (!File.Exists(inputPdf))
         {
             Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
             return;
         }
-
         if (!File.Exists(imagePath))
         {
             Console.Error.WriteLine($"Image file not found: {imagePath}");
             return;
         }
 
-        // PdfFileMend implements IDisposable, so wrap it in a using block.
-        using (PdfFileMend mend = new PdfFileMend())
+        // PdfFileMend may implement IDisposable – we will dispose it manually
+        PdfFileMend mend = new PdfFileMend();
+        try
         {
-            // Load the source PDF.
+            // Load the PDF into the mend object
             mend.BindPdf(inputPdf);
 
-            // Define image placement coordinates (lower‑left and upper‑right corners).
-            // Example: place the image at (100, 500) with a width of 200 and height of 100.
-            int llx = 100; // lower‑left X
-            int lly = 500; // lower‑left Y
-            int urx = 300; // upper‑right X (llx + width)
-            int ury = 600; // upper‑right Y (lly + height)
+            // Define the page number and coordinates where the image will be placed
+            int    pageNumber = 1;   // first page (1‑based indexing)
+            float  llx        = 100f; // lower‑left X
+            float  lly        = 500f; // lower‑left Y
+            float  urx        = 300f; // upper‑right X
+            float  ury        = 700f; // upper‑right Y
 
-            // Add the image to page 1 (pages are 1‑based in Aspose.Pdf).
-            // Use a FileStream for the image because the overload expects a Stream.
+            // Open the image as a stream – AddImage expects a Stream, not a file path
             using (FileStream imgStream = File.OpenRead(imagePath))
             {
-                mend.AddImage(imgStream, llx, lly, urx, ury, 1);
+                // Insert the image at the specified location
+                mend.AddImage(imgStream, pageNumber, llx, lly, urx, ury);
             }
 
-            // Save the modified PDF.
+            // Save the modified PDF
             mend.Save(outputPdf);
         }
+        finally
+        {
+            // Dispose if the class implements IDisposable; otherwise this is a harmless cast
+            (mend as IDisposable)?.Dispose();
+        }
 
-        Console.WriteLine($"Image inserted and saved to '{outputPdf}'.");
+        Console.WriteLine($"Image inserted and PDF saved to '{outputPdf}'.");
     }
 }

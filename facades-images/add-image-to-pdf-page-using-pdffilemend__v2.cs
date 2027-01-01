@@ -1,58 +1,75 @@
-// Add Image to Specific PDF Page Using PdfFileMend
+// Add Image to Specific PDF Page Preserving Aspect Ratio
 //
-// Demonstrates loading a PDF, inserting an image onto page six with PdfFileMend while specifying a
-// placement rectangle, and saving the modified document.
+// Shows how to load a PDF, compute an image's height to maintain its original aspect ratio, and
+// insert the image onto page six using Aspose.Pdf.Facades.PdfFileMend.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades images), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf; // required for CompositingParameters and BlendMode
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
+        const string inputPdf  = "input.pdf";
         const string outputPdf = "output.pdf";
         const string imagePath = "image.jpg";
 
-        // Verify that the required files exist.
+        // Target page (1‑based indexing)
+        const int targetPage = 6;
+
+        // Position where the image will be placed (lower‑left corner)
+        const double x = 100; // points from the left
+        const double y = 100; // points from the bottom
+
+        // Desired width; height will be calculated to keep the original aspect ratio
+        const double width = 200;
+
         if (!File.Exists(inputPdf))
         {
             Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
             return;
         }
+
         if (!File.Exists(imagePath))
         {
             Console.Error.WriteLine($"Image file not found: {imagePath}");
             return;
         }
 
-        // PdfFileMend is a facade class; it does not implement IDisposable.
+        // Determine height that preserves the image's aspect ratio
+        double height;
+        // Fully qualify System.Drawing.Image to avoid ambiguity with Aspose.Pdf.Image
+        using (System.Drawing.Image img = System.Drawing.Image.FromFile(imagePath))
+        {
+            double aspect = (double)img.Height / img.Width; // height / width
+            height = width * aspect;
+        }
+
+        // PdfFileMend works with a bound Document instance.
         PdfFileMend mend = new PdfFileMend();
+        using (Document doc = new Document(inputPdf))
+        {
+            // Bind the source PDF to the PdfFileMend instance.
+            mend.BindPdf(doc);
 
-        // Load the source PDF.
-        mend.BindPdf(inputPdf);
+            // Add the image to the specified page. The overload expects an int[] of page numbers.
+            // Coordinates and dimensions are passed as floats (points).
+            mend.AddImage(
+                imagePath,
+                new int[] { targetPage },
+                (float)x,
+                (float)y,
+                (float)width,
+                (float)height);
 
-        // Define the rectangle where the image will be placed (lower‑left corner + size).
-        float llx = 100f;   // lower‑left X coordinate
-        float lly = 100f;   // lower‑left Y coordinate
-        float width = 200f; // desired width
-        float height = 200f; // desired height
+            // Save the modified PDF.
+            mend.Save(outputPdf);
+        }
 
-        // CompositingParameters requires a BlendMode in its constructor.
-        // No PreserveAspectRatio property exists; the image will be scaled to the rectangle.
-        var compParams = new CompositingParameters(BlendMode.Normal);
-
-        // Add the image to page 6. The overload expects:
-        //   (string imagePath, int[] pageNumbers, float x, float y, float width, float height, CompositingParameters)
-        mend.AddImage(imagePath, new int[] { 6 }, llx, lly, width, height, compParams);
-
-        // Save the modified PDF.
-        mend.Save(outputPdf);
-
-        Console.WriteLine($"Image added to page 6 and saved as '{outputPdf}'.");
+        Console.WriteLine($"Image added to page {targetPage} (preserving aspect ratio) and saved as '{outputPdf}'.");
     }
 }

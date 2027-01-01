@@ -1,22 +1,23 @@
-// Convert Specific PDF Pages to PNG Images
+// Convert Specific PDF Pages to PNG Using PdfFileMend and PdfConverter
 //
-// Demonstrates loading a PDF with Aspose.Pdf, extracting pages 42 and 43, and saving each as a
-// separate PNG image.
+// Shows how to bind a PDF with PdfFileMend and then convert pages 42 and 43 into separate PNG
+// images using PdfConverter.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades images), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades images), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using System.Drawing.Imaging;
+using Aspose.Pdf.Facades;
 using Aspose.Pdf.Devices;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdf = "input.pdf";
-        const string outputImage42 = "page_42.png";
-        const string outputImage43 = "page_43.png";
+        const string inputPdf   = "input.pdf";
+        const string outputPng42 = "page_42.png";
+        const string outputPng43 = "page_43.png";
 
         if (!File.Exists(inputPdf))
         {
@@ -24,45 +25,36 @@ class Program
             return;
         }
 
-        try
+        // Bind the PDF using PdfFileMend (no IDisposable implementation)
+        PdfFileMend mend = new PdfFileMend();
+        mend.BindPdf(inputPdf);
+        // No structural changes are made, so we do not call Save on mend.
+
+        // Convert pages 42 and 43 to PNG using PdfConverter
+        PdfConverter converter = new PdfConverter();
+        converter.BindPdf(inputPdf);
+
+        // Set the page range we are interested in
+        converter.StartPage = 42;
+        converter.EndPage   = 43;
+        // Optional: set resolution (dots per inch)
+        converter.Resolution = new Resolution(150);
+
+        // Prepare the conversion
+        converter.DoConvert();
+
+        // Export each page as a PNG image
+        int pageNumber = converter.StartPage;
+        while (converter.HasNextImage())
         {
-            // Convert page 42 to PNG
-            ConvertPageToPng(inputPdf, 42, outputImage42);
-
-            // Convert page 43 to PNG
-            ConvertPageToPng(inputPdf, 43, outputImage43);
-
-            Console.WriteLine($"Pages saved as images: {outputImage42}, {outputImage43}");
+            string outPath = pageNumber == 42 ? outputPng42 : outputPng43;
+            converter.GetNextImage(outPath, ImageFormat.Png);
+            Console.WriteLine($"Page {pageNumber} saved as {outPath}");
+            pageNumber++;
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
-    }
 
-    private static void ConvertPageToPng(string pdfPath, int pageNumber, string outputPath)
-    {
-        // Load the PDF document.
-        Document pdfDocument = new Document(pdfPath);
-
-        // Ensure the requested page exists.
-        if (pageNumber < 1 || pageNumber > pdfDocument.Pages.Count)
-            throw new ArgumentOutOfRangeException(nameof(pageNumber), "Page number is out of range.");
-
-        // Set the desired resolution (e.g., 300 DPI).
-        Resolution resolution = new Resolution(300);
-
-        // Create a concrete PNG device (devices are NOT disposable, so no using block).
-        PngDevice pngDevice = new PngDevice(resolution)
-        {
-            // Optional: make background transparent.
-            TransparentBackground = true
-        };
-
-        // Save the selected page as a PNG file.
-        using (FileStream imageStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
-        {
-            pngDevice.Process(pdfDocument.Pages[pageNumber], imageStream);
-        }
+        // Release resources
+        converter.Close();
+        mend.Close();
     }
 }
