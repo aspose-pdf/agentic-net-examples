@@ -1,9 +1,9 @@
-// Add Footer Image to PDF Using PdfFileStamp
+// Add Footer Image Stamp to PDF Using PdfFileStamp
 //
-// Demonstrates binding a PDF, creating a stamp from an image stream, positioning it 30 points above
-// the bottom edge, and saving the stamped document.
+// Demonstrates binding a PDF, creating an image stamp from a TIF file via FileStream, positioning
+// it 30 points from the bottom of each page, and saving the stamped PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// Aspose.PDF for .NET 26.12.0 example (Facades headers and footers), compile-tested before
 // publishing.
 
 using System;
@@ -14,40 +14,43 @@ class Program
 {
     static void Main()
     {
-        const string inputPdfPath = "input.pdf";
-        const string outputPdfPath = "output.pdf";
-        const string stampImagePath = "stamp.tif";
+        const string inputPdf   = "input.pdf";
+        const string stampImage = "stamp.tif";
+        const string outputPdf  = "output.pdf";
 
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
             return;
         }
-        if (!File.Exists(stampImagePath))
+        if (!File.Exists(stampImage))
         {
-            Console.Error.WriteLine($"Stamp image not found: {stampImagePath}");
+            Console.Error.WriteLine($"Stamp image not found: {stampImage}");
             return;
         }
 
-        // Bind the source PDF.
-        var pdfStamp = new PdfFileStamp();
-        pdfStamp.BindPdf(inputPdfPath);
-
-        // Create a stamp from the image stream.
-        using (FileStream imgStream = File.OpenRead(stampImagePath))
+        // Bind the source PDF
+        using (var fileStamp = new PdfFileStamp())
         {
-            var stamp = new Stamp();
-            stamp.BindImage(imgStream);          // use the image as stamp content
+            fileStamp.BindPdf(inputPdf);
 
-            // Position the stamp 30 points above the bottom edge.
-            // SetOrigin expects coordinates measured from the lower‑left corner.
-            stamp.SetOrigin(0, 30); // X = 0 (left), Y = 30 (bottom margin)
+            // Create a Facade Stamp that uses the image stream
+            var stamp = new Aspose.Pdf.Facades.Stamp();
+            using (FileStream imgStream = File.OpenRead(stampImage))
+            {
+                stamp.BindImage(imgStream); // image becomes the stamp content
+            }
 
-            // Apply the stamp to all pages.
-            pdfStamp.AddStamp(stamp);
+            // Position the stamp at the bottom of each page (left‑aligned, 30 pt margin)
+            stamp.SetOrigin(0, 30); // X = 0 (left), Y = 30 points from bottom
+
+            // Apply the stamp to all pages (default). No need to set Pages array.
+            fileStamp.AddStamp(stamp);
+
+            // Save the stamped PDF
+            fileStamp.Save(outputPdf);
         }
 
-        // Save the stamped PDF.
-        pdfStamp.Save(outputPdfPath);
+        Console.WriteLine($"Stamped PDF saved to '{outputPdf}'.");
     }
 }

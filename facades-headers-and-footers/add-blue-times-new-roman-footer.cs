@@ -1,16 +1,15 @@
-// Add Blue Times New Roman Footer to PDF
+// Add Blue Times New Roman Footer to PDF using PdfFileStamp
 //
-// Demonstrates binding an existing PDF with PdfFileStamp, creating a blue Times New Roman footer
-// using FormattedText, adding it to each page with a 30‑point bottom margin, and saving the result.
+// Demonstrates binding a PDF with PdfFileStamp, creating a blue Times New Roman footer via
+// FormattedText with a 30‑point bottom margin, and saving the stamped document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// Aspose.PDF for .NET 26.12.0 example (Facades headers and footers), compile-tested before
 // publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
-using Aspose.Pdf.Text;
+using System.Drawing; // for Color
 
 class Program
 {
@@ -21,41 +20,30 @@ class Program
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"File not found: {inputPath}");
+            Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // Create a PdfFileStamp instance (does NOT implement IDisposable)
-        PdfFileStamp stamp = new PdfFileStamp();
+        // Bind the PDF to the stamp processor and add a blue Times New Roman footer
+        using (var pdfStamp = new PdfFileStamp())
+        {
+            pdfStamp.BindPdf(inputPath);
 
-        // Bind the existing PDF document to the stamp object
-        stamp.BindPdf(inputPath);
+            // FormattedText constructor: (text, System.Drawing.Color, fontNameOrStyle, EncodingType, bool embedded, float size)
+            var footer = new FormattedText(
+                "Confidential – Footer Text",
+                Color.Blue,
+                "Times New Roman",
+                EncodingType.Winansi,
+                false,          // embedded flag
+                12);            // font size
 
-        // Prepare formatted text for the footer.
-        // Use fully‑qualified System.Drawing.Color to avoid ambiguity.
-        // Use Aspose.Pdf.Facades.FontStyle (TimesRoman) – the constructor expects a FontStyle, not a font name string.
-        // The constructor signature is:
-        //   FormattedText(string text, System.Drawing.Color textColor, FontStyle fontStyle,
-        //                 EncodingType encoding, bool embedFont, float fontSize, float lineSpacing)
-        FormattedText footer = new FormattedText(
-            "Confidential – Footer Text",          // text
-            System.Drawing.Color.Blue,               // text color (System.Drawing.Color)
-            FontStyle.TimesRoman,                    // Times New Roman style
-            EncodingType.Winansi,                    // encoding
-            false,                                   // embed font flag
-            12f,                                     // font size
-            0f);                                     // line spacing (0 = default)
+            // Add the footer with a bottom margin of 30 points
+            pdfStamp.AddFooter(footer, 30f);
 
-        // Add the footer to every page with a bottom margin of 30 points.
-        // AddFooter centers the text horizontally by default, so no extra alignment property is needed.
-        stamp.AddFooter(footer, 30f);
+            pdfStamp.Save(outputPath);
+        }
 
-        // Save the modified PDF
-        stamp.Save(outputPath);
-
-        // Release resources held by PdfFileStamp
-        stamp.Close();
-
-        Console.WriteLine($"PDF saved with footer to '{outputPath}'.");
+        Console.WriteLine($"Stamped PDF saved to '{outputPath}'.");
     }
 }

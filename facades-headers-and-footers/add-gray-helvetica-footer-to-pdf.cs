@@ -1,14 +1,14 @@
-// Add Gray Helvetica Footer to PDF Using PdfFileStamp
+// Add Gray Helvetica Footer to PDF using PdfFileStamp
 //
-// Demonstrates loading a PDF with PdfFileStamp, creating a gray Helvetica footer via FormattedText,
-// applying it with a 10‑point bottom margin, and saving the result.
+// Demonstrates loading a PDF with PdfFileStamp, creating a gray Helvetica footer via FormattedText
+// with a 10‑point bottom margin, and saving the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// Aspose.PDF for .NET 26.12.0 example (Facades headers and footers), compile-tested before
 // publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
+using System.Drawing;
 using Aspose.Pdf.Facades;
 using Aspose.Pdf.Text;
 
@@ -25,28 +25,26 @@ class Program
             return;
         }
 
-        // Load the PDF with PdfFileStamp and add a footer
-        using (PdfFileStamp stamp = new PdfFileStamp())
-        {
-            // Bind the source PDF file
-            stamp.BindPdf(inputPath);
+        // PdfFileStamp does NOT implement IDisposable, so we manage it manually.
+        var stamp = new PdfFileStamp();
+        stamp.BindPdf(inputPath);
 
-            // Create formatted text for the footer. Use fully‑qualified System.Drawing.Color to avoid
-            // ambiguity and the FontStyle enum (not a string) for the font.
-            var footer = new FormattedText(
-                "Confidential Footer",          // text
-                System.Drawing.Color.Gray,       // text colour (System.Drawing.Color)
-                FontStyle.Helvetica,            // font style enum from Aspose.Pdf.Facades
-                EncodingType.Winansi,            // encoding enum
-                false,                           // embed the font?
-                12f);                            // font size
+        // FormattedText is immutable – all styling must be supplied via the constructor.
+        // Parameters: (text, textColor, fontName, encoding, embed, fontSize)
+        var footerText = new FormattedText(
+            "Confidential – Footer Text",
+            Color.Gray,               // System.Drawing.Color
+            "Helvetica",            // font name from built‑in repository
+            EncodingType.Winansi,
+            false,                    // do not embed the font
+            12);                      // font size in points
 
-            // Add the footer to each page with a bottom margin of 10 points
-            stamp.AddFooter(footer, 10f);
+        // Add the footer with a bottom margin of 10 points.
+        stamp.AddFooter(footerText, 10);
 
-            // Save the modified PDF
-            stamp.Save(outputPath);
-        }
+        // Save and release resources.
+        stamp.Save(outputPath);
+        stamp.Close();
 
         Console.WriteLine($"Footer added and saved to '{outputPath}'.");
     }

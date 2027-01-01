@@ -1,61 +1,71 @@
-// Add SVG Header Image to PDF Using ImageStamp
+// Add Header Image to PDF Using PdfFileStamp
 //
-// Shows how to load a PDF, create an ImageStamp from an SVG file via FileStream, set a top margin
-// of 25 points, apply the stamp as a centered header on every page, and save the modified document.
+// Demonstrates how to bind a PDF with PdfFileStamp, attach an SVG header image via FileStream,
+// position it with a top margin of 25 units, and save the stamped document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// Aspose.PDF for .NET 26.12.0 example (Facades headers and footers), compile-tested before
 // publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Drawing;
+using Aspose.Pdf.Facades;
 
 class Program
 {
     static void Main()
     {
-        const string inputPdfPath  = "input.pdf";
-        const string outputPdfPath = "output.pdf";
-        const string headerSvgPath = "diagram.svg";
+        const string inputPdf = "input.pdf";
+        const string outputPdf = "output.pdf";
+        const string headerSvg = "diagram.svg";
 
-        // Verify input files exist
-        if (!File.Exists(inputPdfPath))
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input PDF not found: {inputPdfPath}");
+            Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
             return;
         }
-        if (!File.Exists(headerSvgPath))
+        if (!File.Exists(headerSvg))
         {
-            Console.Error.WriteLine($"Header SVG not found: {headerSvgPath}");
+            Console.Error.WriteLine($"Header image not found: {headerSvg}");
             return;
         }
 
-        // Load the PDF document
-        Document pdfDocument = new Document(inputPdfPath);
-
-        // Create an ImageStamp from the SVG using a FileStream
-        using (FileStream svgStream = File.OpenRead(headerSvgPath))
+        // PdfFileStamp works directly on files and implements IDisposable.
+        using (PdfFileStamp fileStamp = new PdfFileStamp())
         {
-            ImageStamp headerStamp = new ImageStamp(svgStream)
-            {
-                // Center horizontally, place at the top of the page
-                HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment   = VerticalAlignment.Top,
-                // Top margin of 25 points (YIndent works with Top alignment)
-                YIndent = 25,
-                // Place the stamp in front of existing content
-                Background = false
-            };
+            // Bind the source PDF.
+            fileStamp.BindPdf(inputPdf);
 
-            // Add the stamp to every page of the PDF
-            foreach (Page page in pdfDocument.Pages)
+            // Create a Stamp object that will hold the header image.
+            Aspose.Pdf.Facades.Stamp headerStamp = new Aspose.Pdf.Facades.Stamp();
+
+            // Bind the SVG image using a FileStream.
+            using (FileStream imgStream = new FileStream(headerSvg, FileMode.Open, FileAccess.Read))
             {
-                page.AddStamp(headerStamp);
+                headerStamp.BindImage(imgStream);
             }
+
+            // Determine the page height to calculate the Y‑origin (top margin = 25).
+            float pageHeight;
+            using (Document tempDoc = new Document(inputPdf))
+            {
+                pageHeight = (float)tempDoc.Pages[1].PageInfo.Height;
+            }
+            // Set origin: X = 0 (left edge), Y = pageHeight - topMargin.
+            headerStamp.SetOrigin(0, pageHeight - 25);
+
+            // Apply the stamp only to the first page.
+            headerStamp.Pages = new[] { 1 };
+            // Ensure the stamp is placed in front of existing content.
+            headerStamp.IsBackground = false;
+
+            // Add the configured stamp to the PdfFileStamp.
+            fileStamp.AddStamp(headerStamp);
+
+            // Save the stamped PDF.
+            fileStamp.Save(outputPdf);
         }
 
-        // Save the stamped PDF to the output file
-        pdfDocument.Save(outputPdfPath);
+        Console.WriteLine($"Stamped PDF saved to '{outputPdf}'.");
     }
 }

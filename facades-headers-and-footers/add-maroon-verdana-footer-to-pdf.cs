@@ -1,16 +1,16 @@
-// Add Maroon Verdana Footer to PDF using PdfFileStamp
+// Add Maroon Verdana Footer to PDF with PdfFileStamp
 //
-// Demonstrates loading a PDF with PdfFileStamp, creating a maroon Verdana footer via FormattedText,
-// applying it with a 22‑point bottom margin, and saving the result.
+// Demonstrates loading a PDF, creating a FormattedText footer in maroon Verdana, adding it with a
+// bottom margin, and saving the result using the PdfFileStamp facade.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// Aspose.PDF for .NET 26.12.0 example (Facades headers and footers), compile-tested before
 // publishing.
 
 using System;
 using System.IO;
+using System.Drawing; // needed for System.Drawing.Color
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
-using Aspose.Pdf.Text;
+using Aspose.Pdf.Facades; // FormattedText, FontStyle, EncodingType live here
 
 class Program
 {
@@ -18,6 +18,7 @@ class Program
     {
         const string inputPath = "input.pdf";
         const string outputPath = "output.pdf";
+        const string footerText = "Confidential";
 
         if (!File.Exists(inputPath))
         {
@@ -25,23 +26,29 @@ class Program
             return;
         }
 
-        // Create formatted text for the footer using the constructor that sets text, color, font, encoding, embed flag and size
-        FormattedText footer = new FormattedText(
-            "Maroon Verdana Footer",
-            System.Drawing.Color.FromArgb(128, 0, 0), // maroon color
-            "Verdana",
-            EncodingType.Winansi,
-            false,
-            12);
+        // Load the PDF document
+        Document doc = new Document(inputPath);
 
-        // Stamp the PDF with the footer. Use the AddFooter overload that accepts a bottom margin.
-        using (PdfFileStamp stamp = new PdfFileStamp())
-        {
-            stamp.BindPdf(inputPath);
-            stamp.AddFooter(footer, 22f); // 22 points bottom margin
-            stamp.Save(outputPath);
-        }
+        // Bind the PdfFileStamp facade to the loaded document
+        PdfFileStamp stamp = new PdfFileStamp(doc);
 
-        Console.WriteLine($"Stamped PDF saved to '{outputPath}'.");
+        // Build FormattedText – use the overload that accepts a font‑name string.
+        // System.Drawing.Color must be fully qualified because Aspose.Pdf also defines a Color type.
+        FormattedText ft = new FormattedText(
+            footerText,                     // text
+            System.Drawing.Color.Maroon,   // text colour (System.Drawing.Color)
+            "Verdana",                    // font name (string overload)
+            EncodingType.Winansi,          // encoding enum from Aspose.Pdf.Facades
+            false,                         // embed the font?
+            12f);                          // font size
+
+        // Add the footer with a bottom margin of 22 points
+        stamp.AddFooter(ft, 22f);
+
+        // Save the modified PDF
+        stamp.Save(outputPath);
+        stamp.Close();
+
+        Console.WriteLine($"Footer added and saved to '{outputPath}'.");
     }
 }

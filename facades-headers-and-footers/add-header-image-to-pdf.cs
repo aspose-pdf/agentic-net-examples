@@ -1,13 +1,14 @@
 // Add Header Image to PDF Using PdfFileStamp
 //
-// Demonstrates binding a PDF, inserting a header image from a FileStream with a top margin, and
-// saving the stamped document using Aspose.Pdf.Facades.PdfFileStamp.
+// Demonstrates how to bind a PDF, create an image stamp from a FileStream, position it as a header
+// with a top margin, and save the stamped document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// Aspose.PDF for .NET 26.12.0 example (Facades headers and footers), compile-tested before
 // publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -17,9 +18,8 @@ class Program
         const string inputPdf   = "input.pdf";
         const string outputPdf  = "output.pdf";
         const string bannerPath = "banner.jpg";
-        const int    topMargin  = 30; // distance from the top edge in points
+        const int    topMargin  = 30; // points from top edge
 
-        // Verify that required files exist.
         if (!File.Exists(inputPdf))
         {
             Console.Error.WriteLine($"Input PDF not found: {inputPdf}");
@@ -27,27 +27,33 @@ class Program
         }
         if (!File.Exists(bannerPath))
         {
-            Console.Error.WriteLine($"Header image not found: {bannerPath}");
+            Console.Error.WriteLine($"Banner image not found: {bannerPath}");
             return;
         }
 
-        // PdfFileStamp implements IDisposable, so wrap it in a using block.
-        using (PdfFileStamp stamp = new PdfFileStamp())
+        // Load the PDF to obtain page dimensions (all pages are assumed to have the same size).
+        Document doc = new Document(inputPdf);
+        Page firstPage = doc.Pages[1];
+        // PageInfo.Height returns a double; cast to float (or keep as double) for SetOrigin.
+        float yPos = (float)(firstPage.PageInfo.Height - topMargin);
+
+        // Create a stamp that contains the header image.
+        using (FileStream imgStream = File.OpenRead(bannerPath))
         {
-            // Bind the source PDF to the stamp object.
-            stamp.BindPdf(inputPdf);
+            // Fully qualify the Stamp type to avoid ambiguity between Aspose.Pdf.Stamp and Aspose.Pdf.Facades.Stamp.
+            Aspose.Pdf.Facades.Stamp imageStamp = new Aspose.Pdf.Facades.Stamp();
+            imageStamp.BindImage(imgStream);          // bind the image from the stream
+            imageStamp.SetOrigin(0, yPos);            // left‑edge, topMargin below the top edge
 
-            // Open the banner image as a FileStream and add it as a header.
-            using (FileStream imgStream = File.OpenRead(bannerPath))
+            // Apply the stamp to the PDF.
+            using (PdfFileStamp pdfStamp = new PdfFileStamp())
             {
-                // AddHeader takes the image stream and the top margin (in points).
-                stamp.AddHeader(imgStream, topMargin);
+                pdfStamp.BindPdf(inputPdf);
+                pdfStamp.AddStamp(imageStamp);
+                pdfStamp.Save(outputPdf);
             }
-
-            // Save the stamped PDF to the desired output path.
-            stamp.Save(outputPdf);
         }
 
-        Console.WriteLine($"Header image added and saved to '{outputPdf}'.");
+        Console.WriteLine($"Stamped PDF saved to '{outputPdf}'.");
     }
 }

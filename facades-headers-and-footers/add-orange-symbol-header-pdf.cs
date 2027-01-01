@@ -1,16 +1,16 @@
-// Add Orange Symbol Header to PDF with PdfFileStamp
+// Add Orange Symbol Header to PDF using PdfFileStamp
 //
-// Demonstrates loading a PDF, creating a formatted orange "Symbol" header using FormattedText,
-// adding it with a top margin via PdfFileStamp, and saving the result.
+// Shows how to load a PDF with PdfFileStamp, create an orange Symbol‑font header using
+// FormattedText, add it with a top margin, and save the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades headers and footers), compile-tested before
+// Aspose.PDF for .NET 26.12.0 example (Facades headers and footers), compile-tested before
 // publishing.
 
 using System;
 using System.IO;
+using System.Drawing; // needed for System.Drawing.Color
 using Aspose.Pdf;
-using Aspose.Pdf.Facades;
-using Aspose.Pdf.Text;
+using Aspose.Pdf.Facades; // FormattedText, FontStyle, EncodingType
 
 class Program
 {
@@ -25,29 +25,38 @@ class Program
             return;
         }
 
-        // Load the PDF into a Document first (PdfFileStamp expects a Document instance)
-        Document doc = new Document(inputPath);
-
-        // Use PdfFileStamp facade to modify the document
-        using (PdfFileStamp stamp = new PdfFileStamp(doc))
+        try
         {
-            // Use the FormattedText overload that accepts a font name (string).
-            // System.Drawing.Color is explicitly qualified to avoid ambiguity with Aspose.Pdf.Color.
-            FormattedText header = new FormattedText(
-                "Symbol",                     // text
-                System.Drawing.Color.Orange,   // text color (System.Drawing.Color)
-                "Helvetica",                  // font name
-                EncodingType.Winansi,          // encoding
-                false,                         // isBold
-                12f);                          // font size
+            // PdfFileStamp implements IDisposable, so wrap it in a using block
+            using (PdfFileStamp stamp = new PdfFileStamp())
+            {
+                // Load the source PDF
+                stamp.BindPdf(inputPath);
 
-            // Add the header with a top margin of 7 points
-            stamp.AddHeader(header, 7);
+                // Prepare formatted text for the header.
+                // Use the string‑based overload to specify the Symbol font.
+                // System.Drawing.Color must be fully qualified because Aspose.Pdf also defines a Color type.
+                FormattedText header = new FormattedText(
+                    "Sample Header",
+                    System.Drawing.Color.Orange, // colour of the text
+                    "Symbol",                    // font name (Symbol)
+                    EncodingType.Winansi,        // encoding
+                    false,                        // do not embed the font
+                    12f                           // font size
+                );
 
-            // Save the modified PDF
-            stamp.Save(outputPath);
+                // Add the header with a top margin of 7 points
+                stamp.AddHeader(header, 7f);
+
+                // Save the modified PDF
+                stamp.Save(outputPath);
+            }
+
+            Console.WriteLine($"Header added and saved to '{outputPath}'.");
         }
-
-        Console.WriteLine($"Stamped PDF saved to '{outputPath}'.");
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }
