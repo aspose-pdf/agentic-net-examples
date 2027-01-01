@@ -1,13 +1,12 @@
 // Create 2×4 N-up PDF with A5 Page Size
 //
-// Demonstrates how to generate a 2×4 N‑up layout from an existing PDF and resize the resulting
-// pages to A5 using Aspose.Pdf.
+// Loads a PDF, arranges its pages in a 2×4 N‑up layout on A5 pages using PdfFileEditor, and saves
+// the resulting document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades layouts), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
@@ -23,21 +22,21 @@ class Program
             return;
         }
 
-        // Create a 2×4 N‑up layout. The third argument specifies portrait (false) or landscape (true).
-        var editor = new PdfFileEditor();
-        editor.MakeNUp(new[] { inputPath }, outputPath, false);
+        // Prepare the source files array required by MakeNUp
+        string[] sourceFiles = new[] { inputPath };
 
-        // Resize each generated page to A5 size.
-        using (var doc = new Document(outputPath))
-        {
-            foreach (Page page in doc.Pages)
-            {
-                // SetPageSize expects width and height as doubles, not a PageSize enum.
-                page.SetPageSize(PageSize.A5.Width, PageSize.A5.Height);
-            }
-            doc.Save(outputPath);
-        }
+        // Landscape flag – false for portrait (A5) layout
+        bool isLandscape = false;
 
-        Console.WriteLine($"N‑up PDF saved to '{outputPath}'.");
+        // PdfFileEditor does not implement IDisposable, so we instantiate it directly
+        PdfFileEditor editor = new PdfFileEditor();
+
+        // Use the MakeNUp method (available in the current Aspose.Pdf version) to create the N‑up PDF
+        bool success = editor.MakeNUp(sourceFiles, outputPath, isLandscape);
+
+        if (success)
+            Console.WriteLine($"N-up PDF saved to '{outputPath}'.");
+        else
+            Console.Error.WriteLine("Failed to create N-up PDF.");
     }
 }

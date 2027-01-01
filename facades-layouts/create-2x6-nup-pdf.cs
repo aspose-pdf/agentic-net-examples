@@ -1,9 +1,9 @@
-// Create 2×6 N-up PDF with PdfFileEditor
+// Create 2×6 N-up PDF using PdfFileEditor
 //
-// Shows how to load a PDF and use Aspose.Pdf.Facades.PdfFileEditor.MakeNUp to produce a 2×6 N‑up
-// layout saved as a new PDF file.
+// Shows how to load a PDF, apply a 2×6 N‑up layout with Aspose.Pdf.Facades.PdfFileEditor, and save
+// the resulting document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades layouts), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,23 +13,24 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "documentA.pdf";
+        const string inputPath  = "documentA.pdf";
         const string outputPath = "nup_2x6.pdf";
 
+        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // PdfFileEditor does NOT implement IDisposable, so we instantiate it directly.
-        PdfFileEditor editor = new PdfFileEditor();
+        // PdfFileEditor does NOT implement IDisposable, so we instantiate it directly
+        var editor = new PdfFileEditor();
 
-        // Use MakeNUp (the correct API) to create an N‑up layout.
-        // It expects an array of source PDF file paths, the output path, and a flag indicating
-        // whether the resulting pages should be in landscape orientation.
+        // Create a 2×6 N‑up layout using the correct MakeNUp method.
+        // MakeNUp expects an array of source PDF file paths and a landscape flag.
+        // For a single source PDF we pass a one‑element array.
         string[] sourceFiles = new[] { inputPath };
-        bool isLandscape = false; // change to true if a landscape layout is required
+        bool isLandscape = true; // landscape gives a wider sheet suitable for 2×6 layout
         bool success = editor.MakeNUp(sourceFiles, outputPath, isLandscape);
 
         if (success)

@@ -1,9 +1,9 @@
-// Create 2×3 N‑up PDF with A5 Page Size
+// Create 2×3 N‑up PDF on A5 Pages
 //
-// Demonstrates how to use Aspose.Pdf.Facades.PdfFileEditor to generate an N‑up PDF (2 columns × 3
-// rows) from a source document, saving the result as an A5‑sized PDF.
+// Shows how to load a PDF and generate a 2‑by‑3 N‑up layout on A5‑sized pages using
+// Aspose.Pdf.Facades.PdfFileEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades layouts), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,18 +22,15 @@ class Program
             return;
         }
 
-        // PdfFileEditor does not implement IDisposable, so we instantiate it directly.
+        // PdfFileEditor does not implement IDisposable; instantiate directly.
         PdfFileEditor editor = new PdfFileEditor();
 
-        // The MakeNUp method creates an N‑up PDF. It accepts an array of source files,
-        // the output path, and a flag indicating whether the resulting pages should be
-        // in landscape orientation. The version of Aspose.Pdf referenced does not expose
-        // the NUpOptions class, so we rely on the default layout (which matches the
-        // requested 2 columns × 3 rows when the source PDF has enough pages). If a
-        // specific layout is required, a newer library version that provides NUpOptions
-        // should be used.
+        // The current Aspose.Pdf version does not expose NUpOptions or a direct NUp method.
+        // Use the MakeNUp method instead. It accepts an array of source PDF file paths and a
+        // flag indicating whether the resulting pages should be in landscape orientation.
+        // For a 2×3 layout on A5 pages we use portrait orientation (isLandscape = false).
         string[] sourceFiles = new[] { inputPath };
-        bool isLandscape = false; // A5 portrait orientation
+        bool isLandscape = false; // portrait orientation for A5 pages
         editor.MakeNUp(sourceFiles, outputPath, isLandscape);
 
         Console.WriteLine($"N‑up PDF saved to '{outputPath}'.");

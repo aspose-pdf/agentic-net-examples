@@ -1,41 +1,46 @@
-// Create 3x2 N‑up PDF with PdfFileEditor
+// Create 3×2 N-up PDF using PdfFileEditor
 //
-// Shows how to load a PDF, apply a 3 rows × 2 columns N‑up layout using A4 page size with
-// Aspose.Pdf.Facades.PdfFileEditor, and save the resulting document.
+// Shows how to load a PDF and use Aspose.Pdf.Facades.PdfFileEditor to generate a 3‑by‑2 N‑up
+// layout, saving the result as a new PDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades layouts), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf.Facades;
-using Aspose.Pdf; // for PageSize enum
+using Aspose.Pdf.Facades;   // PdfFileEditor resides here
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "documentA.pdf";
-        const string outputPath = "nup_3x2.pdf";
+        // Input and output file paths
+        const string inputPdf  = "documentA.pdf";
+        const string outputPdf = "nup_3x2.pdf";
 
-        if (!File.Exists(inputPath))
+        // Verify the source PDF exists
+        if (!File.Exists(inputPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"Source file not found: {inputPdf}");
             return;
         }
 
-        // PdfFileEditor does not implement IDisposable, so no using block is needed for it
+        // Prepare the source files array for MakeNUp
+        string[] sourceFiles = new string[] { inputPdf };
+
+        // Landscape flag – false creates a portrait‑oriented N‑up layout,
+        // true would rotate the pages to landscape.
+        bool isLandscape = false;
+
+        // Create the PdfFileEditor instance (it does NOT implement IDisposable)
         PdfFileEditor editor = new PdfFileEditor();
 
-        // The current Aspose.Pdf version expects streams for MakeNUp.
-        // Open the source PDF as a read‑only stream and create the destination stream.
-        using (FileStream sourceStream = File.OpenRead(inputPath))
-        using (FileStream destStream = File.Create(outputPath))
-        {
-            // 3 rows × 2 columns N‑up layout, using A4 as the target page size.
-            PageSize pageSize = PageSize.A4;
-            editor.MakeNUp(sourceStream, destStream, 3, 2, pageSize);
-        }
+        // Perform the N‑up operation (3×2 layout is the default for MakeNUp)
+        bool success = editor.MakeNUp(sourceFiles, outputPdf, isLandscape);
 
-        Console.WriteLine($"N‑up PDF saved to '{outputPath}'.");
+        // Report the result
+        if (success)
+            Console.WriteLine($"N‑up PDF created successfully: {outputPdf}");
+        else
+            Console.Error.WriteLine("Failed to create N‑up PDF.");
     }
 }

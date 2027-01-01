@@ -1,9 +1,9 @@
-// Create 7×1 N‑up PDF with A5 Page Size
+// Create 7×1 N-up PDF with A5 Page Size
 //
-// Shows how to generate a 7‑by‑1 N‑up layout from a source PDF and then resize each resulting page
-// to A5 using Aspose.Pdf.
+// Loads a PDF, uses PdfFileEditor.MakeNUp to arrange pages in a 7‑by‑1 N‑up layout, then resizes
+// each resulting page to A5 before saving.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades layouts), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,20 +23,22 @@ class Program
             return;
         }
 
-        // Create a 7×1 N‑up layout (portrait) using PdfFileEditor.
-        PdfFileEditor editor = new PdfFileEditor();
+        // Older Aspose.Pdf versions expose N‑up via PdfFileEditor.MakeNUp.
+        // MakeNUp takes an array of source files, the output path and a flag indicating
+        // whether the resulting pages should be landscape. It does not accept NUpOptions.
+        var editor = new PdfFileEditor();
         string[] sourceFiles = new[] { inputPath };
-        bool isLandscape = false; // false => portrait (rows > columns)
+        bool isLandscape = false; // 7 rows × 1 column fits a portrait layout.
         editor.MakeNUp(sourceFiles, outputPath, isLandscape);
 
-        // Adjust each page size to A5. SetPageSize expects width and height doubles.
-        Document result = new Document(outputPath);
-        foreach (Page page in result.Pages)
+        // After the N‑up operation, set each page to the desired A5 size.
+        var doc = new Document(outputPath);
+        foreach (Page page in doc.Pages)
         {
-            // Use the Width and Height properties of the PageSize enum.
-            page.SetPageSize((double)PageSize.A5.Width, (double)PageSize.A5.Height);
+            page.PageInfo.Width = PageSize.A5.Width;
+            page.PageInfo.Height = PageSize.A5.Height;
         }
-        result.Save(outputPath);
+        doc.Save(outputPath);
 
         Console.WriteLine($"N‑up PDF saved to '{outputPath}'.");
     }

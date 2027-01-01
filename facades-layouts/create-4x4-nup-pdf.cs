@@ -1,9 +1,9 @@
-// Create 4x4 N‑up PDF using PdfFileEditor
+// Create 4x4 N-up PDF Layout
 //
-// Loads a PDF, arranges its pages in a 4×4 N‑up layout with PdfFileEditor, and saves the result as
-// a new PDF.
+// Shows how to load a PDF and use Aspose.Pdf.Facades.PdfFileEditor to generate a 4×4 N‑up layout,
+// then save the resulting document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades layouts), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -24,15 +24,14 @@ class Program
 
         try
         {
-            // PdfFileEditor does NOT implement IDisposable, so we instantiate it directly.
-            PdfFileEditor editor = new PdfFileEditor();
+            // PdfFileEditor does not implement IDisposable; instantiate directly.
+            var editor = new PdfFileEditor();
 
-            // Aspose.Pdf.Facades does not provide an NUp method. The correct API is MakeNUp,
-            // which accepts an array of source PDF file paths, the output path, and a flag
-            // indicating whether the resulting pages should be landscape.
-            // For a single‑source 4×4 N‑up layout we pass the source file in an array.
+            // MakeNUp creates an N‑up layout. The method accepts an array of source PDFs
+            // and a flag indicating whether the resulting pages should be landscape.
+            // For a 4×4 layout the landscape orientation is typically used.
             string[] sourceFiles = new[] { inputPath };
-            bool isLandscape = false; // change to true if a landscape orientation is required
+            bool isLandscape = true; // 4×4 N‑up fits better in landscape mode
             editor.MakeNUp(sourceFiles, outputPath, isLandscape);
 
             Console.WriteLine($"N‑up PDF saved to '{outputPath}'.");

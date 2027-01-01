@@ -1,9 +1,9 @@
-// Create 1×7 N-up PDF using PdfFileEditor
+// Create 1×7 N-up PDF with PdfFileEditor
 //
-// Demonstrates loading a PDF, applying a 1‑by‑7 N‑up layout with PdfFileEditor, and saving the
-// resulting document.
+// Demonstrates how to load a PDF and generate a 1×7 N‑up layout using Aspose.Pdf's PdfFileEditor,
+// then save the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades layouts), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,21 +22,24 @@ class Program
             return;
         }
 
-        // PdfFileEditor does not implement IDisposable; instantiate directly.
-        PdfFileEditor editor = new PdfFileEditor();
-
-        // MakeNUp expects an array of source PDF file paths and a landscape flag.
-        // For a single‑source 1×7 layout we pass the single file and set landscape as needed.
-        string[] sourceFiles = new[] { inputPath };
-        bool isLandscape = false; // change to true if a landscape layout is required
-
-        bool success = editor.MakeNUp(sourceFiles, outputPath, isLandscape);
-        if (!success)
+        try
         {
-            Console.Error.WriteLine("Failed to create N‑up PDF.");
-            return;
-        }
+            // PdfFileEditor does NOT implement IDisposable; do NOT wrap in a using block.
+            var editor = new PdfFileEditor();
 
-        Console.WriteLine($"N‑up PDF saved to '{outputPath}'.");
+            // MakeNUp expects an array of source PDFs, the output path and a landscape flag.
+            // For a 1×7 layout we use a single source PDF and set landscape to false (portrait).
+            string[] sourceFiles = new[] { inputPath };
+            bool success = editor.MakeNUp(sourceFiles, outputPath, false);
+
+            if (success)
+                Console.WriteLine($"N‑up PDF saved to '{outputPath}'.");
+            else
+                Console.Error.WriteLine("N‑up operation failed.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error during N‑up operation: {ex.Message}");
+        }
     }
 }

@@ -1,9 +1,9 @@
-// Create 2x4 N-up PDF with PdfFileEditor
+// Create 2×4 N-up PDF with PdfFileEditor
 //
-// Shows how to use Aspose.Pdf.Facades.PdfFileEditor to generate a 2‑by‑4 N‑up layout from an
-// existing PDF and save the result.
+// Shows how to load a PDF, apply a 2×4 N‑up layout using Aspose.Pdf.Facades.PdfFileEditor, and save
+// the resulting document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades layouts), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,28 +13,36 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "documentA.pdf";
+        const string inputPath  = "documentA.pdf";
         const string outputPath = "nup_2x4.pdf";
 
-        // Verify the source PDF exists
+        // Verify the source file exists
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"Source file not found: {inputPath}");
             return;
         }
 
-        // PdfFileEditor does NOT implement IDisposable; instantiate directly
-        PdfFileEditor editor = new PdfFileEditor();
+        try
+        {
+            // PdfFileEditor does NOT implement IDisposable – do NOT use a using block
+            var editor = new PdfFileEditor();
 
-        // Use MakeNUp (the correct API) – it expects an array of source files,
-        // the output path, and a flag indicating whether the layout should be landscape.
-        string[] sourceFiles = new[] { inputPath };
-        bool isLandscape = false; // change to true if a landscape N‑up is required
-        bool success = editor.MakeNUp(sourceFiles, outputPath, isLandscape);
+            // MakeNUp expects an array of source PDF file paths and a landscape flag.
+            // For a single‑source N‑up layout we pass an array with one element.
+            // The method returns a bool indicating success.
+            string[] sourceFiles = new[] { inputPath };
+            bool isLandscape = false; // false = portrait orientation (default)
+            bool success = editor.MakeNUp(sourceFiles, outputPath, isLandscape);
 
-        if (success)
-            Console.WriteLine($"N‑up PDF saved to '{outputPath}'.");
-        else
-            Console.Error.WriteLine("Failed to create N‑up PDF.");
+            if (success)
+                Console.WriteLine($"N‑up PDF saved to '{outputPath}'.");
+            else
+                Console.Error.WriteLine("N‑up operation failed.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error during N‑up operation: {ex.Message}");
+        }
     }
 }

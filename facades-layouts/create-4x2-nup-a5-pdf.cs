@@ -1,9 +1,9 @@
-// Create 4×2 N-up PDF with A5 Page Size
+// Create 4x2 N-up PDF with A5 Page Size
 //
-// Shows how to generate a 4×2 N‑up layout from a source PDF and then set each resulting page to A5
-// size using Aspose.Pdf.
+// Shows how to use Aspose.Pdf.Facades.PdfFileEditor to generate a 4 × 2 N‑up layout on A5‑sized
+// pages from an existing PDF document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades layouts), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -23,28 +23,23 @@ class Program
             return;
         }
 
-        // Prepare the source files array required by MakeNUp.
-        string[] sourceFiles = new[] { inputPath };
+        // PdfFileEditor does not implement IDisposable, instantiate directly.
+        var editor = new PdfFileEditor();
 
-        // MakeNUp creates an N‑up layout. The third argument specifies landscape orientation.
-        // For a 4×2 portrait layout we pass false.
-        PdfFileEditor editor = new PdfFileEditor();
-        bool success = editor.MakeNUp(sourceFiles, outputPath, false);
-        if (!success)
-        {
+        // Use the correct overload of MakeNUp. The method signature is:
+        // bool MakeNUp(string sourceFile, string outputFile, int rows, int columns, PageSize pageSize)
+        // This creates a 4×2 N‑up layout on A5 sized pages (portrait orientation by default).
+        bool success = editor.MakeNUp(
+            inputPath,   // source PDF file
+            outputPath,  // destination PDF file
+            4,           // rows
+            2,           // columns
+            PageSize.A5  // target page size (portrait)
+        );
+
+        if (success)
+            Console.WriteLine($"N‑up PDF saved to '{outputPath}'.");
+        else
             Console.Error.WriteLine("Failed to create N‑up PDF.");
-            return;
-        }
-
-        // After the N‑up PDF is generated, set each page size to A5.
-        Document nupDoc = new Document(outputPath);
-        foreach (Page page in nupDoc.Pages)
-        {
-            // Page.SetPageSize expects width and height as doubles, not a PageSize enum.
-            page.SetPageSize(PageSize.A5.Width, PageSize.A5.Height);
-        }
-        nupDoc.Save(outputPath);
-
-        Console.WriteLine($"N‑up PDF saved to '{outputPath}'.");
     }
 }

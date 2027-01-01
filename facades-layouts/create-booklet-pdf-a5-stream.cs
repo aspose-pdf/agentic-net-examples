@@ -1,9 +1,9 @@
-// Create Booklet PDF with A5 Page Size Using Streams
+// Create Booklet PDF Using Streams and A5 Page Size
 //
-// Demonstrates opening a PDF via FileStream, using Aspose.Pdf.Facades.PdfFileEditor to generate a
-// booklet with A5 page size, and saving the result to a new file.
+// Demonstrates how to use Aspose.Pdf's PdfFileEditor to generate a booklet from an existing PDF by
+// reading and writing through FileStream objects and specifying the A5 page size.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades layouts), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -27,7 +27,7 @@ class Program
         using (FileStream inputStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
         using (FileStream outputStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
         {
-            // PdfFileEditor does NOT implement IDisposable, so instantiate normally
+            // PdfFileEditor does not implement IDisposable, so it is not wrapped in a using block
             PdfFileEditor editor = new PdfFileEditor();
 
             // Create a booklet with A5 page size

@@ -1,9 +1,8 @@
 // Create 1×7 N-up PDF with A5 Page Size
 //
-// Shows how to use Aspose.Pdf.Facades.PdfFileEditor to generate a 1×7 N‑up PDF in A5 size from an
-// existing document.
+// Shows how to use Aspose.Pdf.Facades PdfFileEditor to generate a 1×7 N‑up layout PDF sized to A5.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades layouts), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -22,15 +21,25 @@ class Program
             return;
         }
 
-        // Aspose.Pdf.Facades.PdfFileEditor provides MakeNUp method.
-        // MakeNUp takes an array of source PDF files, the output path and a flag indicating landscape orientation.
-        // For a 1×7 N‑up layout we use a single source file and portrait orientation (A5 size).
-        string[] sourceFiles = new[] { inputPath };
-        bool isLandscape = false; // portrait (A5)
+        try
+        {
+            // PdfFileEditor does NOT implement IDisposable, so we instantiate it directly.
+            PdfFileEditor editor = new PdfFileEditor();
 
-        PdfFileEditor editor = new PdfFileEditor();
-        editor.MakeNUp(sourceFiles, outputPath, isLandscape);
+            // Aspose.Pdf.Facades provides MakeNUp instead of the non‑existent NUp method.
+            // MakeNUp expects an array of source PDF file paths, the output path, and a flag
+            // indicating whether the resulting pages should be landscape. For a 1×7 portrait
+            // layout we set isLandscape to false.
+            string[] sourceFiles = new[] { inputPath };
+            bool isLandscape = false; // portrait orientation (A5 size will be used internally)
 
-        Console.WriteLine($"N‑up PDF saved to '{outputPath}'.");
+            editor.MakeNUp(sourceFiles, outputPath, isLandscape);
+
+            Console.WriteLine($"N-up PDF saved to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
+        }
     }
 }

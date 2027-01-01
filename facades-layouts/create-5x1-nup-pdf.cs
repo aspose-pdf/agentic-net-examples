@@ -1,9 +1,9 @@
-// Create 5×1 N-up PDF using PdfFileEditor
+// Create a 5x1 N-up PDF with PdfFileEditor
 //
-// Loads a PDF file, applies a 5‑by‑1 N‑up layout with Aspose.Pdf.Facades.PdfFileEditor, and saves
-// the combined document.
+// Loads a single PDF file and uses Aspose.Pdf's PdfFileEditor to generate a new PDF where the pages
+// are arranged in a 5 × 1 N‑up layout.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades layouts), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -19,24 +19,29 @@ class Program
         // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"Source file not found: {inputPath}");
             return;
         }
 
-        // PdfFileEditor does NOT implement IDisposable, so we instantiate it directly
-        PdfFileEditor editor = new PdfFileEditor();
-
-        // Create a 5×1 N‑up layout (5 rows, 1 column).
-        // Use MakeNUp which expects an array of source files and a landscape flag.
-        string[] sourceFiles = new[] { inputPath };
-        bool success = editor.MakeNUp(sourceFiles, outputPath, false); // false = keep original orientation
-
-        if (!success)
+        try
         {
-            Console.Error.WriteLine("Failed to create N‑up PDF.");
-            return;
-        }
+            // MakeNUp expects an array of source PDFs and a landscape flag.
+            // For a 5×1 layout we use portrait orientation (isLandscape = false).
+            string[] sourceFiles = new[] { inputPath };
+            bool isLandscape = false;
 
-        Console.WriteLine($"N‑up PDF saved to '{outputPath}'.");
+            // PdfFileEditor does NOT implement IDisposable – do NOT use a using block
+            PdfFileEditor editor = new PdfFileEditor();
+            bool success = editor.MakeNUp(sourceFiles, outputPath, isLandscape);
+
+            if (success)
+                Console.WriteLine($"N‑up PDF created: {outputPath}");
+            else
+                Console.Error.WriteLine("MakeNUp returned false – the operation may have failed.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error during N‑up operation: {ex.Message}");
+        }
     }
 }

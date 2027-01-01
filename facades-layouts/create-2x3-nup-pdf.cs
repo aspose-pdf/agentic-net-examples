@@ -1,9 +1,9 @@
-// Create 2×3 N-up PDF with PdfFileEditor
+// Create 2×3 N-up PDF using PdfFileEditor
 //
-// Shows how to load a PDF, generate a 2×3 N‑up layout using Aspose.Pdf.Facades.PdfFileEditor, and
-// save the resulting document.
+// Shows how to generate a 2‑by‑3 N‑up layout from a source PDF by using
+// Aspose.Pdf.Facades.PdfFileEditor.MakeNUp.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades layouts), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades layouts), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,28 +13,36 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "documentA.pdf";
+        const string inputPath  = "documentA.pdf";
         const string outputPath = "nup_2x3.pdf";
 
+        // Verify the source PDF exists
         if (!File.Exists(inputPath))
         {
             Console.Error.WriteLine($"Input file not found: {inputPath}");
             return;
         }
 
-        // PdfFileEditor does not implement IDisposable, so we instantiate it directly.
+        // PdfFileEditor works with file paths directly; no need to load a Document first
+        string[] sourceFiles = new string[] { inputPath };
+
+        // Create the editor (it does NOT implement IDisposable, so no using block)
         PdfFileEditor editor = new PdfFileEditor();
 
-        // Use MakeNUp instead of the non‑existent NUp method.
-        // MakeNUp expects an array of source PDF file paths, the destination path,
-        // and a flag indicating whether the resulting N‑up layout should be landscape.
-        string[] sourceFiles = new[] { inputPath };
-        bool isLandscape = false; // set to true if a landscape orientation is required
+        // Landscape flag – false for portrait orientation (2 columns × 3 rows)
+        bool isLandscape = false;
+
+        // Perform the N‑up operation. The available API is MakeNUp(sourceFiles, outputPath, isLandscape)
+        // which creates a tiled page layout. The method returns a bool indicating success.
         bool success = editor.MakeNUp(sourceFiles, outputPath, isLandscape);
 
         if (success)
-            Console.WriteLine($"N‑up PDF saved to '{outputPath}'.");
+        {
+            Console.WriteLine($"N‑up PDF created successfully: {outputPath}");
+        }
         else
+        {
             Console.Error.WriteLine("Failed to create N‑up PDF.");
+        }
     }
 }
