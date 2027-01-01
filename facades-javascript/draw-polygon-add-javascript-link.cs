@@ -1,76 +1,77 @@
-// Draw Polygon and Attach JavaScript Link in PDF
+// Draw Polygon and Add JavaScript Link to PDF
 //
-// Loads an existing PDF, draws a blue polygon using the low‑level Graph API, and adds a clickable
-// area that runs JavaScript to set a variable, then saves the result.
+// Loads a PDF, draws a filled triangle using Aspose.Pdf's Graph and Line objects, attaches a
+// clickable link annotation that runs JavaScript to set a variable, and saves the result.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades javascript), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades javascript), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations;          // JavascriptAction, LinkAnnotation, HighlightingMode
-using Aspose.Pdf.Drawing;            // Graph, Line, Color
+using Aspose.Pdf.Drawing;          // Graph, Line, etc.
+using Aspose.Pdf.Annotations;      // LinkAnnotation, JavascriptAction
 
 class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
         {
-            Console.Error.WriteLine($"Input file not found: {inputPath}");
+            Console.Error.WriteLine($"File not found: {inputPath}");
             return;
         }
 
-        // ---------- Load the PDF ----------
+        // Load the PDF document
         Document doc = new Document(inputPath);
-        Page page = doc.Pages[1]; // work on the first page (adjust as needed)
+        Page page = doc.Pages[1]; // work on the first page
 
-        // ---------- Draw a polygon using the low‑level Graph API ----------
-        // Create a Graph that covers the whole page (or at least the area we need)
-        var graph = new Graph(page.PageInfo.Width, page.PageInfo.Height)
+        // ------------------------------------------------------------
+        // 1. Draw a filled polygon (triangle) using a Graph container
+        // ------------------------------------------------------------
+        // Create a Graph that covers the whole page
+        Graph graph = new Graph(page.PageInfo.Width, page.PageInfo.Height);
+
+        // Define the polygon points (closed shape). The last point repeats the first to close it.
+        float[] polygonPoints = new float[]
         {
-            Left = 0,
-            Top = 0
+            100f, 500f,   // point 1
+            200f, 500f,   // point 2
+            150f, 600f,   // point 3
+            100f, 500f    // back to point 1 to close the shape
         };
 
-        // A polygon is a closed Line. The first point is repeated at the end to close the shape.
-        var polygon = new Line(new float[]
-        {
-            100, 500,   // point 1
-            200, 600,   // point 2
-            300, 500,   // point 3
-            200, 400,   // point 4
-            100, 500    // back to point 1 to close
-        })
-        {
-            // Styling: blue stroke, 2‑pt width, no fill (transparent)
-            GraphInfo =
-            {
-                Color = Color.Blue,
-                LineWidth = 2,
-                FillColor = Color.Transparent // transparent fill = no fill
-            }
-        };
+        // In Aspose.Pdf a polygon is represented by a Line shape with a FillColor.
+        Line polygon = new Line(polygonPoints);
+        polygon.GraphInfo.FillColor = Color.Yellow;   // interior fill
+        polygon.GraphInfo.Color = Color.Black;        // stroke color
+        polygon.GraphInfo.LineWidth = 2f;              // stroke width
 
-        // Add the polygon shape to the graph and the graph to the page.
+        // Add the polygon to the graph and the graph to the page
         graph.Shapes.Add(polygon);
         page.Paragraphs.Add(graph);
 
-        // ---------- Attach a JavaScript link using the core Document API ----------
-        // Define a rectangle that covers the polygon area (llx, lly, urx, ury)
-        var linkRect = new Aspose.Pdf.Rectangle(100, 400, 300, 600);
-        var jsLink = new LinkAnnotation(page, linkRect)
-        {
-            Action = new JavascriptAction("var myVar = 42;"), // sets a variable in the PDF JavaScript context
-            Highlighting = HighlightingMode.Push // optional visual feedback
-        };
-        page.Annotations.Add(jsLink);
+        // ------------------------------------------------------------
+        // 2. Attach a JavaScript link that sets a variable
+        // ------------------------------------------------------------
+        string javaScript = "var myVar = 'Hello from JavaScript';";
 
-        // Save the final PDF with both the polygon and the JavaScript link
+        // Define the clickable rectangle (lower‑left x,y, upper‑right x,y)
+        Aspose.Pdf.Rectangle linkRect = new Aspose.Pdf.Rectangle(100, 500, 200, 550);
+
+        // Create a link annotation and assign a JavascriptAction
+        LinkAnnotation link = new LinkAnnotation(page, linkRect)
+        {
+            Action = new JavascriptAction(javaScript)
+        };
+        page.Annotations.Add(link);
+
+        // ------------------------------------------------------------
+        // 3. Save the modified PDF
+        // ------------------------------------------------------------
         doc.Save(outputPath);
-        Console.WriteLine($"PDF with polygon and JavaScript link saved to '{outputPath}'.");
+        Console.WriteLine($"PDF saved to '{outputPath}'.");
     }
 }

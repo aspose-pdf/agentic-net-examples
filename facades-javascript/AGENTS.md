@@ -8,7 +8,7 @@ parent: ../agents.md
 
 # AGENTS - facades-javascript
 
-> **Facades javascript** in PDF using C# / .NET -- **10** verified, compile-tested examples for **Aspose.PDF for .NET** 26.11.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
+> **Facades javascript** in PDF using C# / .NET -- **10** verified, compile-tested examples for **Aspose.PDF for .NET** 26.12.0. Each `.cs` file is a standalone, build-validated console example, generated and runtime-checked by an AI agent before publishing.
 
 ## Persona
 
@@ -25,10 +25,10 @@ See the root [agents.md](../agents.md) for repository-wide conventions and bound
 
 - `using Aspose.Pdf;` (10/10 files) ← category-specific
 - `using Aspose.Pdf.Annotations;` (8/10 files) ← category-specific
+- `using Aspose.Pdf.Drawing;` (4/10 files)
 - `using Aspose.Pdf.Facades;` (3/10 files)
-- `using Aspose.Pdf.Drawing;` (2/10 files)
 - `using System;` (10/10 files)
-- `using System.IO;` (9/10 files)
+- `using System.IO;` (10/10 files)
 - `using System.Drawing;` (2/10 files)
 
 ## Common Code Pattern
@@ -46,16 +46,16 @@ tool.Save("output.pdf");
 
 | File | Title | Key APIs | Description |
 |------|-------|----------|-------------|
-| [add-clickable-rectangle-with-javascript-alert](./add-clickable-rectangle-with-javascript-alert.cs) | Add Clickable Rectangle with JavaScript Alert to PDF | `Document`, `Rectangle`, `SquareAnnotation` | Loads a PDF, draws a visible rectangle on the first page, and attaches a JavaScript action that s... |
-| [add-javascript-action-on-pdf-page-open](./add-javascript-action-on-pdf-page-open.cs) | Add JavaScript Action on PDF Page Open | `Document`, `Page`, `Actions` | Demonstrates loading a PDF, attaching a JavaScript alert to each page's Open action, and saving t... |
-| [add-javascript-linked-rectangles-to-pdf](./add-javascript-linked-rectangles-to-pdf.cs) | Add JavaScript-Linked Rectangles to PDF using PdfContentEdit... | `Document`, `PdfContentEditor`, `BindPdf` | Shows how to load a PDF, draw visible rectangles on specific pages, attach JavaScript actions to ... |
+| [add-clickable-rectangle-with-javascript-alert](./add-clickable-rectangle-with-javascript-alert.cs) | Add Clickable Rectangle with JavaScript to PDF | `Document`, `Page`, `Graph` | Loads a PDF, draws a rectangle on the first page, adds a JavaScript link that shows an alert when... |
+| [add-javascript-action-on-pdf-page-open](./add-javascript-action-on-pdf-page-open.cs) | Add JavaScript Open Action to PDF | `Document`, `JavascriptAction`, `OpenAction` | Demonstrates loading a PDF with Aspose.Pdf, attaching a JavaScript open‑action that runs when the... |
+| [add-javascript-linked-rectangles-to-pdf](./add-javascript-linked-rectangles-to-pdf.cs) | Add Interactive JavaScript Rectangles to PDF | `Document`, `Page`, `SquareAnnotation` | Demonstrates loading a PDF, drawing visible rectangle annotations, and attaching JavaScript link ... |
 | [add-javascript-open-action-to-pdf__v2](./add-javascript-open-action-to-pdf__v2.cs) | Add JavaScript Open Action to PDF | `Document`, `JavascriptAction`, `OpenAction` | Shows how to load a PDF with Aspose.Pdf, attach a JavaScript action that runs when the document i... |
-| [add-javascript-open-actions-to-pdf](./add-javascript-open-actions-to-pdf.cs) | Add JavaScript Open Actions to PDF Document and Pages | `Document`, `JavascriptAction`, `Page` | Demonstrates loading a PDF with Aspose.Pdf, adding a document‑level JavaScript action that runs o... |
-| [add-multiple-javascript-actions-to-pdf](./add-multiple-javascript-actions-to-pdf.cs) | Add Multiple JavaScript Actions to PDF | `Document`, `JavascriptAction`, `OpenAction` | Shows how to combine several JavaScript statements into a single OpenAction for a PDF document us... |
-| [add-rectangle-and-js-submit-link-to-pdf](./add-rectangle-and-js-submit-link-to-pdf.cs) | Add Rectangle and JavaScript Submit Link to PDF | `Document`, `Page`, `Rectangle` | Loads a PDF, draws a visible black rectangle on page two using a SquareAnnotation, overlays a Jav... |
-| [add-rectangle-with-javascript-action](./add-rectangle-with-javascript-action.cs) | Add Rectangle with JavaScript Action to PDF | `Document`, `Page`, `Graph` | Shows how to load a PDF, draw a styled rectangle on a page, attach a JavaScript link to the same ... |
-| [draw-polygon-add-javascript-link](./draw-polygon-add-javascript-link.cs) | Draw Polygon and Attach JavaScript Link in PDF | `Document`, `Page`, `Graph` | Loads an existing PDF, draws a blue polygon using the low‑level Graph API, and adds a clickable a... |
-| [draw-rectangle-add-javascript-mailto-link](./draw-rectangle-add-javascript-mailto-link.cs) | Draw Rectangle and Add JavaScript Mailto Link to PDF | `Document`, `Page`, `Rectangle` | Loads an existing PDF, draws a rectangular annotation on the first page, attaches a JavaScript ac... |
+| [add-javascript-open-actions-to-pdf](./add-javascript-open-actions-to-pdf.cs) | Add Open-Action JavaScript to PDF | `Document`, `JavascriptAction`, `OpenAction` | Shows how to load a PDF with Aspose.Pdf, assign a JavaScript action that runs when the document i... |
+| [add-multiple-javascript-actions-to-pdf](./add-multiple-javascript-actions-to-pdf.cs) | Add Multiple JavaScript Actions to PDF | `PdfContentEditor`, `BindPdf`, `Save` | Demonstrates binding a PDF with PdfContentEditor, combining several JavaScript snippets into a si... |
+| [add-rectangle-and-js-submit-link-to-pdf](./add-rectangle-and-js-submit-link-to-pdf.cs) | Add JavaScript Submit Link and Visual Rectangle to PDF Page | `Document`, `Page`, `Graph` | Demonstrates loading a PDF, drawing a visual rectangle on page two using a Graph object, and over... |
+| [add-rectangle-with-javascript-action](./add-rectangle-with-javascript-action.cs) | Create JavaScript Calculation Link with Rectangle in PDF | `PdfContentEditor`, `BindPdf`, `CreateSquareCircle` | Demonstrates loading a PDF, drawing a visible rectangle, attaching a JavaScript action that sums ... |
+| [draw-polygon-add-javascript-link](./draw-polygon-add-javascript-link.cs) | Draw Polygon and Add JavaScript Link to PDF | `Document`, `Page`, `Graph` | Loads a PDF, draws a filled triangle using Aspose.Pdf's Graph and Line objects, attaches a clicka... |
+| [draw-rectangle-add-javascript-mailto-link](./draw-rectangle-add-javascript-mailto-link.cs) | Draw Shape and Add JavaScript Mailto Link to PDF | `Document`, `Page`, `Graph` | Loads a PDF, draws a red rectangle on the first page using a Graph, adds a JavaScript link that o... |
 
 ## Category Statistics
 - Total examples: 10
@@ -69,5 +69,5 @@ tool.Save("output.pdf");
 - Review code examples in this folder for facades-javascript patterns
 
 <!-- AUTOGENERATED:START -->
-Updated: 2026-11-28 | Run: `20261128_025445_546778`
+Updated: 2026-12-31 | Run: `20261231_185009_716336`
 <!-- AUTOGENERATED:END -->

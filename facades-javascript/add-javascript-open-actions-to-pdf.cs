@@ -1,10 +1,9 @@
-// Add JavaScript Open Actions to PDF Document and Pages
+// Add Open-Action JavaScript to PDF
 //
-// Demonstrates loading a PDF with Aspose.Pdf, adding a document‑level JavaScript action that runs
-// on opening the file, attaching page‑level JavaScript actions for each page, and saving the
-// modified document.
+// Shows how to load a PDF with Aspose.Pdf, assign a JavaScript action that runs when the document
+// is opened, and save the modified file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades javascript), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades javascript), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -15,7 +14,7 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.pdf";
+        const string inputPath  = "input.pdf";
         const string outputPath = "output.pdf";
 
         if (!File.Exists(inputPath))
@@ -26,24 +25,20 @@ class Program
 
         try
         {
-            // Load the PDF document inside a using block for deterministic disposal
+            // Load the PDF inside a using block for deterministic disposal
             using (Document doc = new Document(inputPath))
             {
-                // Add a document‑level JavaScript action that runs when the PDF is opened
-                doc.OpenAction = new JavascriptAction("app.alert('Document opened');");
+                // JavaScript that runs when the document is opened
+                string js = "app.alert('Document opened');";
 
-                // Iterate over all pages (1‑based indexing) and add a page‑open JavaScript action
-                for (int i = 1; i <= doc.Pages.Count; i++)
-                {
-                    Page page = doc.Pages[i];
-                    page.Actions.OnOpen = new JavascriptAction($"app.alert('Page {i} opened');");
-                }
+                // Assign the script to the document's OpenAction
+                doc.OpenAction = new JavascriptAction(js);
 
                 // Save the modified PDF
                 doc.Save(outputPath);
             }
 
-            Console.WriteLine($"PDF saved with actions to '{outputPath}'.");
+            Console.WriteLine($"PDF saved with open-action script to '{outputPath}'.");
         }
         catch (Exception ex)
         {

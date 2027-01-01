@@ -1,14 +1,15 @@
-// Draw Rectangle and Add JavaScript Mailto Link to PDF
+// Draw Shape and Add JavaScript Mailto Link to PDF
 //
-// Loads an existing PDF, draws a rectangular annotation on the first page, attaches a JavaScript
-// action that opens a mailto URL when clicked, and saves the modified document.
+// Loads a PDF, draws a red rectangle on the first page using a Graph, adds a JavaScript link that
+// opens a mailto URL when clicked, and saves the modified document.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades javascript), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades javascript), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
-using Aspose.Pdf.Annotations;
+using Aspose.Pdf.Annotations; // contains JavascriptAction, LinkAnnotation, etc.
+using Aspose.Pdf.Drawing;   // Graph, Rectangle, Color, etc.
 
 class Program
 {
@@ -23,42 +24,37 @@ class Program
             return;
         }
 
-        // Load the PDF document with deterministic disposal
-        using (Document doc = new Document(inputPath))
+        // Load the PDF.
+        var doc = new Document(inputPath);
+        Page page = doc.Pages[1]; // work with the first page
+
+        // ------------------------------------------------------------
+        // 1. Draw a red rectangle shape on the page using a Graph.
+        // ------------------------------------------------------------
+        var graph = new Graph(page.PageInfo.Width, page.PageInfo.Height);
+        var drawRect = new Aspose.Pdf.Drawing.Rectangle(100f, 500f, 200f, 50f);
+        drawRect.GraphInfo.Color = Color.Red;                 // border color
+        drawRect.GraphInfo.LineWidth = 1f;                    // border thickness
+        drawRect.GraphInfo.FillColor = Color.Transparent;    // transparent fill
+        graph.Shapes.Add(drawRect);
+        page.Paragraphs.Add(graph);
+
+        // ------------------------------------------------------------
+        // 2. Add a JavaScript link that opens a mailto URL when clicked.
+        // ------------------------------------------------------------
+        var linkRect = new Aspose.Pdf.Rectangle(100, 500, 300, 550);
+        string javaScript = "app.launchURL('mailto:someone@example.com');";
+        var link = new LinkAnnotation(page, linkRect)
         {
-            // Work with the first page (page numbers are 1‑based)
-            Page page = doc.Pages[1];
+            Action = new JavascriptAction(javaScript) // correct class name (lower‑case 's')
+        };
+        link.Color = Color.Red; // optional visible border
+        page.Annotations.Add(link);
 
-            // Rectangle coordinates (lower‑left x/y, upper‑right x/y)
-            double llx = 100, lly = 500, urx = 300, ury = 550;
-            var rect = new Aspose.Pdf.Rectangle(llx, lly, urx, ury);
-
-            // ------------------------------------------------------------
-            // 1. Draw a rectangle – use a SquareAnnotation.
-            // ------------------------------------------------------------
-            var square = new SquareAnnotation(page, rect)
-            {
-                Color = Color.Black // border colour
-                // FillColor property is not available in this version of Aspose.PDF, so it is omitted.
-            };
-            // Set border thickness (default is 1, but shown explicitly)
-            square.Border = new Border(square) { Width = 1 };
-            page.Annotations.Add(square);
-
-            // ------------------------------------------------------------
-            // 2. Add a JavaScript link that opens a mailto URL when clicked.
-            // ------------------------------------------------------------
-            var jsAction = new JavascriptAction("app.launchURL('mailto:someone@example.com');");
-            var link = new LinkAnnotation(page, rect)
-            {
-                Action = jsAction
-            };
-            page.Annotations.Add(link);
-
-            // Save the modified PDF
-            doc.Save(outputPath);
-        }
-
+        // ------------------------------------------------------------
+        // 3. Save the modified PDF.
+        // ------------------------------------------------------------
+        doc.Save(outputPath);
         Console.WriteLine($"PDF saved to '{outputPath}'.");
     }
 }
