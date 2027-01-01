@@ -1,9 +1,8 @@
 // Concatenate Multiple PDFs into a Single Document
 //
-// Demonstrates how to merge five PDF files into one using
-// Aspose.Pdf.Facades.PdfFileEditor.Concatenate and save the result locally.
+// Demonstrates how to merge five PDF files into one PDF using Aspose.Pdf.Facades.PdfFileEditor.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,7 +12,7 @@ class Program
 {
     static void Main()
     {
-        // Paths of the PDFs to concatenate
+        // Input PDF files to concatenate
         string[] inputFiles = new string[]
         {
             "file1.pdf",
@@ -23,7 +22,7 @@ class Program
             "file5.pdf"
         };
 
-        // Verify that each input file exists
+        // Verify that all input files exist
         foreach (string path in inputFiles)
         {
             if (!File.Exists(path))
@@ -33,17 +32,17 @@ class Program
             }
         }
 
-        // Destination file for the merged PDF
-        const string outputFile = "merged.pdf";
+        // Output file path
+        const string outputPath = "merged.pdf";
 
-        // PdfFileEditor does NOT implement IDisposable – do NOT wrap in a using block
+        // PdfFileEditor does NOT implement IDisposable, so no using block
         PdfFileEditor editor = new PdfFileEditor();
 
         try
         {
             // Concatenate the PDFs into a single document
-            editor.Concatenate(inputFiles, outputFile);
-            Console.WriteLine($"Successfully concatenated PDFs to '{outputFile}'.");
+            editor.Concatenate(inputFiles, outputPath);
+            Console.WriteLine($"Successfully concatenated PDFs to '{outputPath}'.");
         }
         catch (Exception ex)
         {

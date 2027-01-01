@@ -1,9 +1,9 @@
-// Merge PDFs without Bookmarks Using PdfFileEditor
+// Merge PDFs without Outlines using PdfFileEditor
 //
 // Demonstrates how to concatenate two PDF files while disabling the copying of outlines (bookmarks)
-// using Aspose.Pdf.Facades.PdfFileEditor.
+// using Aspose.Pdf's PdfFileEditor class.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,32 +13,29 @@ class Program
 {
     static void Main()
     {
+        // Input PDF file paths
         const string firstPdf  = "first.pdf";
         const string secondPdf = "second.pdf";
+
+        // Output PDF file path
         const string outputPdf = "merged.pdf";
 
-        // Ensure the source files exist
-        if (!File.Exists(firstPdf))
+        // Verify that both source files exist
+        if (!File.Exists(firstPdf) || !File.Exists(secondPdf))
         {
-            Console.Error.WriteLine($"File not found: {firstPdf}");
-            return;
-        }
-        if (!File.Exists(secondPdf))
-        {
-            Console.Error.WriteLine($"File not found: {secondPdf}");
+            Console.Error.WriteLine("One or both input PDF files were not found.");
             return;
         }
 
-        // PdfFileEditor does not implement IDisposable, so we instantiate it directly
+        // PdfFileEditor does NOT implement IDisposable, so we instantiate it directly
         PdfFileEditor editor = new PdfFileEditor();
 
         // Disable copying of outlines (bookmarks) from the source PDFs
         editor.CopyOutlines = false;
 
-        // Concatenate the PDFs and save the result
-        string[] sourceFiles = new[] { firstPdf, secondPdf };
-        editor.Concatenate(sourceFiles, outputPdf);
+        // Concatenate the two PDFs and save the result to the output path
+        editor.Concatenate(firstPdf, secondPdf, outputPdf);
 
-        Console.WriteLine($"PDFs concatenated successfully to '{outputPdf}'.");
+        Console.WriteLine($"Successfully concatenated PDFs to '{outputPdf}' with outlines disabled.");
     }
 }

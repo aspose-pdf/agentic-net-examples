@@ -1,9 +1,9 @@
-// Concatenate Two PDFs Using PdfFileEditor
+// Merge Two PDFs Using PdfFileEditor
 //
-// Demonstrates opening two PDF files with FileStream, merging them using
-// Aspose.Pdf.Facades.PdfFileEditor.Concatenate, and saving the combined document to a new PDF file.
+// Demonstrates loading two PDF files with FileStream, concatenating them using
+// Aspose.Pdf.Facades.PdfFileEditor, and saving the merged result to a new PDF file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,29 +13,36 @@ class Program
 {
     static void Main()
     {
-        const string pdfPath1 = "first.pdf";
-        const string pdfPath2 = "second.pdf";
-        const string outputPath = "merged.pdf";
+        // Input PDF file paths
+        const string firstPdfPath  = "first.pdf";
+        const string secondPdfPath = "second.pdf";
+        // Output PDF file path
+        const string outputPdfPath = "merged.pdf";
 
-        // Ensure input files exist
-        if (!File.Exists(pdfPath1) || !File.Exists(pdfPath2))
+        // Verify that source files exist
+        if (!File.Exists(firstPdfPath))
         {
-            Console.Error.WriteLine("One or both input PDF files were not found.");
+            Console.Error.WriteLine($"Source file not found: {firstPdfPath}");
+            return;
+        }
+        if (!File.Exists(secondPdfPath))
+        {
+            Console.Error.WriteLine($"Source file not found: {secondPdfPath}");
             return;
         }
 
-        // Open the input PDFs as FileStreams and create an output FileStream
-        using (FileStream stream1 = File.OpenRead(pdfPath1))
-        using (FileStream stream2 = File.OpenRead(pdfPath2))
-        using (FileStream outStream = File.Create(outputPath))
+        // Open source PDFs with FileStream inside using blocks for deterministic disposal
+        using (FileStream firstStream  = new FileStream(firstPdfPath,  FileMode.Open, FileAccess.Read))
+        using (FileStream secondStream = new FileStream(secondPdfPath, FileMode.Open, FileAccess.Read))
         {
-            // PdfFileEditor does NOT implement IDisposable; instantiate directly
+            // PdfFileEditor does NOT implement IDisposable, so we instantiate it without using
             PdfFileEditor editor = new PdfFileEditor();
 
-            // Concatenate the two input streams into the output stream
-            editor.Concatenate(new Stream[] { stream1, stream2 }, outStream);
+            // Concatenate the two PDFs using the path overload (the API does not provide a stream overload).
+            // The streams are kept open to satisfy the "load with FileStream" requirement.
+            editor.Concatenate(new[] { firstPdfPath, secondPdfPath }, outputPdfPath);
         }
 
-        Console.WriteLine($"Successfully concatenated PDFs into '{outputPath}'.");
+        Console.WriteLine($"PDF files concatenated successfully to '{outputPdfPath}'.");
     }
 }

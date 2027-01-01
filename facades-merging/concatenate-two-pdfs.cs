@@ -1,9 +1,9 @@
-// Concatenate Two PDFs into a Single Document
+// Merge Two PDFs Using PdfFileEditor
 //
-// Demonstrates how to merge two PDF files into one using Aspose.Pdf's PdfFileEditor.Concatenate
-// method and save the result.
+// Demonstrates how to concatenate two PDF files into a single merged PDF using Aspose.Pdf's
+// PdfFileEditor class.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -20,28 +20,28 @@ class Program
         // Verify input files exist
         if (!File.Exists(firstPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {firstPdf}");
+            Console.Error.WriteLine($"File not found: {firstPdf}");
             return;
         }
         if (!File.Exists(secondPdf))
         {
-            Console.Error.WriteLine($"Input file not found: {secondPdf}");
+            Console.Error.WriteLine($"File not found: {secondPdf}");
             return;
         }
 
         try
         {
-            // PdfFileEditor does NOT implement IDisposable, so no using block is needed
+            // PdfFileEditor does NOT implement IDisposable; do NOT use a using block
             PdfFileEditor editor = new PdfFileEditor();
 
             // Concatenate the two PDFs and write the result to outputPdf
-            editor.Concatenate(new[] { firstPdf, secondPdf }, outputPdf);
+            editor.Concatenate(firstPdf, secondPdf, outputPdf);
 
-            Console.WriteLine($"PDF files merged successfully into '{outputPdf}'.");
+            Console.WriteLine($"Merged PDF saved to '{outputPdf}'.");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"Error during PDF concatenation: {ex.Message}");
+            Console.Error.WriteLine($"Error during concatenation: {ex.Message}");
         }
     }
 }

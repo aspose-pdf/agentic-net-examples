@@ -1,10 +1,10 @@
 // Concatenate PDFs from Streams using PdfFileEditor
 //
-// Demonstrates how to merge two PDF files by reading them as streams, concatenating them with
-// Aspose.Pdf.Facades.PdfFileEditor, and outputting the result to a MemoryStream (and optionally a
-// file).
+// Demonstrates how to merge two PDF files by passing their FileStreams to PdfFileEditor.Concatenate
+// and outputting the result to a MemoryStream (and optionally a file). All streams are properly
+// disposed.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -14,37 +14,34 @@ class Program
 {
     static void Main()
     {
-        // Paths to the source PDF files
-        const string inputPath1 = "first.pdf";
-        const string inputPath2 = "second.pdf";
+        // Input PDF file paths
+        const string firstPdfPath  = "first.pdf";
+        const string secondPdfPath = "second.pdf";
 
-        // Verify that both source files exist
-        if (!File.Exists(inputPath1) || !File.Exists(inputPath2))
+        // Verify that both input files exist
+        if (!File.Exists(firstPdfPath) || !File.Exists(secondPdfPath))
         {
             Console.Error.WriteLine("One or both input PDF files were not found.");
             return;
         }
 
-        // Open the source files as read‑only streams and create an output memory stream
-        using (FileStream stream1 = File.OpenRead(inputPath1))
-        using (FileStream stream2 = File.OpenRead(inputPath2))
+        // PdfFileEditor does NOT implement IDisposable, so do NOT wrap it in a using block
+        PdfFileEditor editor = new PdfFileEditor();
+
+        // Open the input files as streams and create an output MemoryStream.
+        // Using statements ensure all streams are closed/disposed after the block.
+        using (FileStream firstStream  = File.OpenRead(firstPdfPath))
+        using (FileStream secondStream = File.OpenRead(secondPdfPath))
         using (MemoryStream outputStream = new MemoryStream())
         {
-            // PdfFileEditor does not implement IDisposable, so instantiate directly
-            PdfFileEditor editor = new PdfFileEditor();
+            // Concatenate the two PDF streams into the output memory stream
+            editor.Concatenate(new Stream[] { firstStream, secondStream }, outputStream);
 
-            // Concatenate the two input streams into the output memory stream
-            Stream[] sources = new Stream[] { stream1, stream2 };
-            editor.Concatenate(sources, outputStream);
-
-            // Reset the output stream position if you need to read from it
-            outputStream.Position = 0;
-
-            // Optionally write the concatenated PDF to a file for verification
-            const string resultPath = "merged.pdf";
-            File.WriteAllBytes(resultPath, outputStream.ToArray());
-            Console.WriteLine($"Merged PDF saved to '{resultPath}'.");
+            // Optionally, write the concatenated PDF to a physical file for verification
+            File.WriteAllBytes("merged.pdf", outputStream.ToArray());
         }
-        // All streams are disposed automatically by the using blocks
+
+        // No further cleanup required for PdfFileEditor
+        Console.WriteLine("PDF concatenation completed successfully.");
     }
 }

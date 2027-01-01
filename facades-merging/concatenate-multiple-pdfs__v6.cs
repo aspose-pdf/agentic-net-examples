@@ -1,24 +1,35 @@
-// Concatenate Multiple PDFs into a Single Document
+// Concatenate PDF Streams and Save Merged PDF
 //
-// Demonstrates merging several PDF files by opening them as streams and using
-// Aspose.Pdf.Facades.PdfFileEditor.Concatenate to create a merged PDF.
+// Demonstrates how to merge multiple PDF files by loading them into memory streams and using
+// Aspose.Pdf.Facades.PdfFileEditor.Concatenate to produce a single merged PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.IO;
+using Aspose.Pdf;
 using Aspose.Pdf.Facades;
 
 class Program
 {
+    // Concatenates an array of PDF streams into a single PDF written to the output stream.
+    // Uses Aspose.Pdf.Facades.PdfFileEditor which does NOT implement IDisposable.
+    static void ConcatenatePdfStreams(Stream[] sourcePdfStreams, Stream outputPdfStream)
+    {
+        // Create the editor (no using block needed).
+        PdfFileEditor editor = new PdfFileEditor();
+
+        // The Concatenate method accepts an array of input streams and an output stream.
+        // It reads each source PDF from the provided streams and writes the merged PDF to the output stream.
+        editor.Concatenate(sourcePdfStreams, outputPdfStream);
+    }
+
     static void Main()
     {
-        // Input PDF file paths – replace with your actual files or streams
-        string[] pdfFiles = { "first.pdf", "second.pdf", "third.pdf" };
-        const string mergedOutputPath = "merged.pdf";
-
-        // Verify that all source files exist
-        foreach (string path in pdfFiles)
+        // Example PDF file paths to be concatenated.
+        string[] pdfPaths = { "first.pdf", "second.pdf", "third.pdf" };
+        // Validate that all source files exist.
+        foreach (string path in pdfPaths)
         {
             if (!File.Exists(path))
             {
@@ -27,33 +38,39 @@ class Program
             }
         }
 
-        // Open source files as read‑only streams
-        FileStream[] sourceStreams = new FileStream[pdfFiles.Length];
+        // Load each PDF file into a MemoryStream.
+        // Using blocks ensure the file streams are disposed promptly.
+        MemoryStream[] sourceStreams = new MemoryStream[pdfPaths.Length];
         try
         {
-            for (int i = 0; i < pdfFiles.Length; i++)
+            for (int i = 0; i < pdfPaths.Length; i++)
             {
-                sourceStreams[i] = new FileStream(pdfFiles[i], FileMode.Open, FileAccess.Read);
+                using (FileStream fs = File.OpenRead(pdfPaths[i]))
+                {
+                    // Copy file content into a MemoryStream that will stay open for concatenation.
+                    sourceStreams[i] = new MemoryStream();
+                    fs.CopyTo(sourceStreams[i]);
+                    sourceStreams[i].Position = 0; // Reset position for reading.
+                }
             }
 
-            // Create the output stream for the merged PDF
-            using (FileStream outputStream = new FileStream(mergedOutputPath, FileMode.Create, FileAccess.Write))
+            // Prepare the output stream where the merged PDF will be written.
+            using (FileStream outputFile = File.Create("merged.pdf"))
             {
-                // PdfFileEditor does NOT implement IDisposable – do NOT wrap it in a using block
-                PdfFileEditor editor = new PdfFileEditor();
-
-                // Concatenate the source streams into the output stream
-                editor.Concatenate(sourceStreams, outputStream);
+                // Call the concatenation helper.
+                ConcatenatePdfStreams(sourceStreams, outputFile);
+                // Ensure all data is flushed to the file.
+                outputFile.Flush();
             }
 
-            Console.WriteLine($"PDF files concatenated successfully into '{mergedOutputPath}'.");
+            Console.WriteLine("PDF files have been successfully concatenated into 'merged.pdf'.");
         }
         finally
         {
-            // Ensure all source streams are closed even if an exception occurs
-            foreach (FileStream fs in sourceStreams)
+            // Dispose all MemoryStreams used for the source PDFs.
+            foreach (var ms in sourceStreams)
             {
-                fs?.Dispose();
+                ms?.Dispose();
             }
         }
     }

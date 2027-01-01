@@ -1,9 +1,9 @@
 // Concatenate Multiple PDFs into a Single Document
 //
-// Demonstrates how to merge several PDF files into one combined PDF using Aspose.Pdf's
-// PdfFileEditor.Concatenate method.
+// Demonstrates how to merge three separate PDF files into one combined PDF using
+// Aspose.Pdf.Facades.PdfFileEditor.Concatenate.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -13,9 +13,10 @@ class Program
 {
     static void Main()
     {
-        // Input PDF files to concatenate
+        // Input PDF files to be concatenated
         string[] inputFiles = { "first.pdf", "second.pdf", "third.pdf" };
-        const string outputFile = "combined.pdf";
+        // Output combined PDF file
+        string outputFile = "combined.pdf";
 
         // Ensure all source files exist before proceeding
         foreach (string file in inputFiles)
@@ -29,13 +30,13 @@ class Program
 
         try
         {
-            // PdfFileEditor does not implement IDisposable; instantiate directly
+            // PdfFileEditor does NOT implement IDisposable; instantiate directly
             PdfFileEditor editor = new PdfFileEditor();
 
-            // Concatenate the PDFs into a single output file
+            // Concatenate the PDFs into the specified output file
             editor.Concatenate(inputFiles, outputFile);
 
-            Console.WriteLine($"PDF files concatenated successfully to '{outputFile}'.");
+            Console.WriteLine($"Successfully created '{outputFile}'.");
         }
         catch (Exception ex)
         {

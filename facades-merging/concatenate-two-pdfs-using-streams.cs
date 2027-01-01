@@ -1,10 +1,9 @@
 // Concatenate Two PDFs Using Streams
 //
-// Shows how to merge two PDF files into a single document by opening them as file streams and
-// calling Aspose.Pdf.Facades.PdfFileEditor.Concatenate, then writing the merged PDF to an output
-// stream.
+// Shows how to merge two PDF files into a single document by opening them as read‑only streams and
+// using Aspose.Pdf.Facades.PdfFileEditor.Concatenate to write the merged PDF to an output stream.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.IO;
@@ -30,18 +29,18 @@ class Program
             return;
         }
 
-        // Open input streams and output stream inside using blocks for deterministic disposal
-        using (FileStream stream1 = File.OpenRead(inputPath1))
-        using (FileStream stream2 = File.OpenRead(inputPath2))
-        using (FileStream outStream = File.Create(outputPath))
+        // Open input PDFs as read‑only streams and output PDF as write‑only stream
+        using (FileStream stream1 = new FileStream(inputPath1, FileMode.Open, FileAccess.Read))
+        using (FileStream stream2 = new FileStream(inputPath2, FileMode.Open, FileAccess.Read))
+        using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
         {
-            // PdfFileEditor does NOT implement IDisposable, so no using block for it
+            // PdfFileEditor does NOT implement IDisposable; instantiate normally
             PdfFileEditor editor = new PdfFileEditor();
 
-            // Concatenate the two PDF streams into the output stream
+            // Concatenate the two input streams into the output stream
             editor.Concatenate(new Stream[] { stream1, stream2 }, outStream);
         }
 
-        Console.WriteLine($"PDFs concatenated successfully to '{outputPath}'.");
+        Console.WriteLine($"Merged PDF saved to '{outputPath}'.");
     }
 }

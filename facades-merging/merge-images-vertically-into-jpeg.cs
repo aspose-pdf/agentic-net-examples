@@ -1,87 +1,78 @@
-// Merge Images Vertically into a JPEG
+// Merge Multiple Images Vertically into a JPEG
 //
-// Shows how to open image files as streams, collect them in a List<Stream>, and use Aspose.Pdf's
+// The example reads image files from a folder as FileStreams, adds them to a List<Stream>, and uses
 // PdfConverter.MergeImages to combine the images vertically into a single JPEG file.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
-using System.IO;
 using System.Collections.Generic;
-using Aspose.Pdf.Facades;            // PdfConverter facade
-using Aspose.Pdf.Devices;            // ImageMergeMode enum
-using Aspose.Pdf.Drawing;            // ImageFormat enum
+using System.IO;
+using Aspose.Pdf.Facades;          // PdfConverter, ImageMergeMode
+using Aspose.Pdf.Drawing;          // ImageFormat (Aspose enum)
 
 class Program
 {
     static void Main()
     {
-        // Folder containing the source images
-        const string imagesFolder = @"C:\Images";
-        // Output JPEG file that will contain the vertically merged image
-        const string outputJpeg = @"C:\Merged\merged.jpg";
+        // Folder containing source images
+        const string imagesFolder = "Images";
+        // Output merged JPEG file
+        const string outputPath = "merged.jpg";
 
-        // Validate folder existence
         if (!Directory.Exists(imagesFolder))
         {
             Console.Error.WriteLine($"Folder not found: {imagesFolder}");
             return;
         }
 
-        // Collect all image file paths (you can adjust the filter as needed)
-        string[] imageFiles = Directory.GetFiles(imagesFolder, "*.*", SearchOption.TopDirectoryOnly);
-        if (imageFiles.Length == 0)
-        {
-            Console.Error.WriteLine("No image files found in the specified folder.");
-            return;
-        }
-
-        // List to hold opened streams; they will be disposed after merging
+        // Collect FileStreams for each image file
         List<Stream> imageStreams = new List<Stream>();
-
         try
         {
-            // Open each image as a FileStream and add to the list
-            foreach (string imgPath in imageFiles)
+            foreach (string filePath in Directory.GetFiles(imagesFolder))
             {
-                // Only process files that are recognized image formats (optional safety check)
-                string ext = System.IO.Path.GetExtension(imgPath).ToLowerInvariant();
-                if (ext == ".jpg" || ext == ".jpeg" || ext == ".png" || ext == ".bmp" || ext == ".gif")
-                {
-                    FileStream fs = new FileStream(imgPath, FileMode.Open, FileAccess.Read);
-                    imageStreams.Add(fs);
-                }
+                // Accept common image extensions only
+                string ext = System.IO.Path.GetExtension(filePath).ToLowerInvariant();
+                if (ext != ".jpg" && ext != ".jpeg" && ext != ".png" && ext != ".bmp" && ext != ".gif")
+                    continue;
+
+                // Open the file as a read‑only stream and add to the list
+                FileStream fs = new FileStream(filePath, FileMode.Open, FileAccess.Read);
+                imageStreams.Add(fs);
             }
 
             if (imageStreams.Count == 0)
             {
-                Console.Error.WriteLine("No supported image files found to merge.");
+                Console.Error.WriteLine("No supported image files found in the folder.");
                 return;
             }
 
-            // Use the static MergeImages method to merge images vertically into a single JPEG
-            using (Stream merged = PdfConverter.MergeImages(
+            // Merge images vertically into a single JPEG.
+            // MergeImages returns a Stream that contains the merged image data.
+            using (Stream mergedStream = PdfConverter.MergeImages(
                 imageStreams,
                 ImageFormat.Jpeg,          // Aspose.Pdf.Drawing.ImageFormat
                 ImageMergeMode.Vertical,
-                null,   // horizontal spacing (not used for vertical merge)
-                null)) // vertical spacing (optional, null = default)
+                null,                      // horizontal size – not used for vertical merge
+                null))                     // vertical size – not used for vertical merge
+            using (FileStream outFile = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
             {
-                // Write the merged JPEG to the target file
-                using (FileStream outFs = new FileStream(outputJpeg, FileMode.Create, FileAccess.Write))
-                {
-                    merged.CopyTo(outFs);
-                }
+                mergedStream.CopyTo(outFile);
             }
 
-            Console.WriteLine($"Images merged successfully into: {outputJpeg}");
+            Console.WriteLine($"Merged image saved to '{outputPath}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error: {ex.Message}");
         }
         finally
         {
-            // Ensure all opened streams are properly closed
-            foreach (Stream s in imageStreams)
+            // Ensure all opened streams are properly disposed
+            foreach (var stream in imageStreams)
             {
-                s.Dispose();
+                stream.Dispose();
             }
         }
     }

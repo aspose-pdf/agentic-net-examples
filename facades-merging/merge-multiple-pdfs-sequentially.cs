@@ -1,58 +1,59 @@
-// Merge Multiple PDFs Sequentially
+// Append Multiple PDFs into a Single Document
 //
-// Shows how to combine three PDF files into a single document by copying the first file and
-// appending the others using Aspose.Pdf's Document and Pages.Insert methods.
+// Demonstrates how to merge three PDF files sequentially by loading the first as a base document
+// and appending the remaining PDFs using Aspose.Pdf's page insertion API.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.IO;
-using Aspose.Pdf;               // Document for page manipulation
+using Aspose.Pdf;
 
 class Program
 {
     static void Main()
     {
-        // Input PDF files – ensure they exist before proceeding
         const string pdf1 = "first.pdf";
         const string pdf2 = "second.pdf";
         const string pdf3 = "third.pdf";
-
-        // Output file that will contain all pages sequentially
         const string outputPdf = "merged.pdf";
 
-        // Validate input files
+        // Verify that all source files exist
         if (!File.Exists(pdf1) || !File.Exists(pdf2) || !File.Exists(pdf3))
         {
-            Console.Error.WriteLine("One or more source PDF files are missing.");
+            Console.Error.WriteLine("One or more input PDF files were not found.");
             return;
         }
 
-        // Initialise the output file with the first PDF (copy it so the file exists).
-        File.Copy(pdf1, outputPdf, true);
+        try
+        {
+            // Load the first PDF as the base document.
+            Document merged = new Document(pdf1);
 
-        // Append the remaining PDFs using Document.Pages.Insert (recommended over PdfFileEditor.Append).
-        AppendAllPages(pdf2, outputPdf);
-        AppendAllPages(pdf3, outputPdf);
+            // Append the remaining PDFs.
+            AppendPdf(merged, pdf2);
+            AppendPdf(merged, pdf3);
 
-        Console.WriteLine($"Successfully merged PDFs into '{outputPdf}'.");
+            // Save the merged result.
+            merged.Save(outputPdf);
+            Console.WriteLine($"Successfully merged PDFs into '{outputPdf}'.");
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Error during PDF merge: {ex.Message}");
+        }
     }
 
     /// <summary>
-    /// Appends every page of <paramref name="sourcePdf"/> to <paramref name="destPdf"/>.
-    /// Uses Document.Pages.Insert which works with all recent Aspose.PDF versions.
+    /// Appends all pages of the source PDF to the destination document.
     /// </summary>
-    private static void AppendAllPages(string sourcePdf, string destPdf)
+    /// <param name="destination">The document that will receive the pages.</param>
+    /// <param name="sourcePath">Path to the PDF whose pages should be appended.</param>
+    private static void AppendPdf(Document destination, string sourcePath)
     {
-        // Load the destination (already contains previous pages) and the source document.
-        var destDoc = new Document(destPdf);
-        var srcDoc = new Document(sourcePdf);
-
+        // Load the source document.
+        Document src = new Document(sourcePath);
         // Insert the source pages at the end of the destination document.
-        // target.Pages.Count is 1‑based, so we insert after the last page.
-        destDoc.Pages.Insert(destDoc.Pages.Count + 1, srcDoc.Pages);
-
-        // Save back to the same file.
-        destDoc.Save(destPdf);
+        destination.Pages.Insert(destination.Pages.Count + 1, src.Pages);
     }
 }

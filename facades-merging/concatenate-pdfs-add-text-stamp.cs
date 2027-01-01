@@ -1,59 +1,66 @@
-// Concatenate PDFs and Add Text Stamp
+// Merge PDFs and Apply a Text Stamp
 //
-// Demonstrates how to merge two PDF files using PdfFileEditor, then place a custom text stamp on
-// the first page and save the result.
+// The example concatenates two PDF files using PdfFileEditor, then loads the merged document, adds
+// a centered semi‑transparent text stamp to the first page, and saves the final PDF.
 //
-// Aspose.PDF for .NET 26.11.0 example (Facades merging), compile-tested before publishing.
+// Aspose.PDF for .NET 26.12.0 example (Facades merging), compile-tested before publishing.
 
 using System;
 using System.IO;
 using Aspose.Pdf;
 using Aspose.Pdf.Facades;
+using Aspose.Pdf.Text; // needed for TextState, FontStyles, Color
 
 class Program
 {
     static void Main()
     {
-        const string pdf1 = "first.pdf";
-        const string pdf2 = "second.pdf";
-        const string concatenatedPath = "concatenated.pdf";
-        const string finalPath = "final.pdf";
-        const string stampText = "Confidential";
+        // Input PDF files to concatenate
+        const string firstPdf  = "first.pdf";
+        const string secondPdf = "second.pdf";
 
-        // Verify that both source PDFs exist
-        if (!File.Exists(pdf1) || !File.Exists(pdf2))
+        // Temporary merged file and final output file
+        const string mergedPdf = "merged.pdf";
+        const string finalPdf  = "final.pdf";
+
+        // Verify source files exist
+        if (!File.Exists(firstPdf) || !File.Exists(secondPdf))
         {
-            Console.Error.WriteLine("One or both input PDF files were not found.");
+            Console.Error.WriteLine("One or both source PDF files are missing.");
             return;
         }
 
-        // Concatenate the two PDFs using PdfFileEditor (does NOT implement IDisposable)
+        // Concatenate PDFs using PdfFileEditor (no using – not IDisposable)
         PdfFileEditor editor = new PdfFileEditor();
-        editor.Concatenate(pdf1, pdf2, concatenatedPath);
+        editor.Concatenate(firstPdf, secondPdf, mergedPdf);
 
-        // Open the concatenated PDF, add a text stamp to the first page, and save the result
-        using (Document doc = new Document(concatenatedPath))
+        // Load the merged PDF, add a text stamp to the first page, and save
+        using (Document doc = new Document(mergedPdf))
         {
             // Create a text stamp with custom content
-            TextStamp textStamp = new TextStamp(stampText)
+            TextStamp stamp = new TextStamp("Custom Text")
             {
+                // Position the stamp in the center of the page
                 HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment   = VerticalAlignment.Top,
-                Background          = false,
-                Opacity             = 0.5
+                VerticalAlignment   = VerticalAlignment.Center,
+                // Optional styling
+                Background = true,
+                Opacity    = 0.5
             };
-            // Configure text appearance
-            textStamp.TextState.FontSize = 24;
-            textStamp.TextState.FontStyle = Aspose.Pdf.Text.FontStyles.Bold;
-            textStamp.TextState.ForegroundColor = Aspose.Pdf.Color.Red;
 
-            // Pages are 1‑based; add the stamp to the first page
-            doc.Pages[1].AddStamp(textStamp);
+            // Configure the stamp's text appearance via the read‑only TextState object
+            stamp.TextState.FontSize   = 24;
+            stamp.TextState.FontStyle  = FontStyles.Bold;
+            stamp.TextState.ForegroundColor = Color.FromRgb(0, 0, 1); // Blue
+
+            // Add the stamp only to the first page (pages are 1‑based)
+            doc.Pages[1].AddStamp(stamp);
 
             // Save the final PDF
-            doc.Save(finalPath);
+            doc.Save(finalPdf);
         }
 
-        Console.WriteLine($"PDFs concatenated and stamped. Output saved to '{finalPath}'.");
+        Console.WriteLine($"Concatenated PDF saved as '{mergedPdf}'.");
+        Console.WriteLine($"Final PDF with stamp saved as '{finalPdf}'.");
     }
 }
